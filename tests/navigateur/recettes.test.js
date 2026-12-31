@@ -22,7 +22,7 @@ describe('recettes', { concurrency: 3 }, () => {
     })
   }
   test('recommencer une recette, courses combinées', async (t) => {
-    const [navigateur, site] = await Promise.all([ouvrirNavigateur(), servir('dist', 4420)])
+    const [navigateur, site] = await Promise.all([ouvrirNavigateur(), servir('dist', 4490)])
     t.after(async () => { await navigateur.close(); await site.fermer() })
     const page = await (await navigateur.newContext(MOBILE)).newPage()
     page.setDefaultTimeout(10000)

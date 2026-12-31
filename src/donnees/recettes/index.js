@@ -19,5 +19,11 @@ import saumonFour from './saumon-four.js'
 import croqueMonsieur from './croque-monsieur.js'
 import sauceTomate from './sauce-tomate.js'
 import mousseChocolat from './mousse-chocolat.js'
+import lasagnesBolognaise from './lasagnes-bolognaise.js'
+import risottoChampignons from './risotto-champignons.js'
+import quicheLorraine from './quiche-lorraine.js'
+import boeufBourguignon from './boeuf-bourguignon.js'
+import tabouleSemoule from './taboule-semoule.js'
+import crepesSucrees from './crepes-sucrees.js'
 
-export const RECETTES = [haricotsBlancsTomate, poisChichesTomateEpices, soupePoisCasses, ratatouille, patesTomateBasilic, omeletteNatureBaveuse, rizPilaf, soupeLegumes, pouletRoti, gratinDauphinois, saladeLentilles, curryLegumesCoco, gateauYaourt, chiliConCarne, blanquetteVeau, saumonFour, croqueMonsieur, sauceTomate, mousseChocolat]
+export const RECETTES = [haricotsBlancsTomate, poisChichesTomateEpices, soupePoisCasses, ratatouille, patesTomateBasilic, omeletteNatureBaveuse, rizPilaf, soupeLegumes, pouletRoti, gratinDauphinois, saladeLentilles, curryLegumesCoco, gateauYaourt, chiliConCarne, blanquetteVeau, saumonFour, croqueMonsieur, sauceTomate, mousseChocolat, lasagnesBolognaise, risottoChampignons, quicheLorraine, boeufBourguignon, tabouleSemoule, crepesSucrees]

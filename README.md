@@ -41,7 +41,7 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 | `substitutions` | `{ ingredient, par, limites, allergenes }`, avec `quantite` et `unite` si le poids change |
 | `variantes` | `{ nom, texte }` |
 | `conservation` | `{ temperatureAmbiante, refrigerateur, congelation, rechauffage }` |
-| `capacites` | `{ nom, type: 'recipient' ou 'fournees', portionsMax, note }`, pour les avertissements |
+| `capacites` | `{ nom, type: 'recipient' ou 'fournees', portionsMax, note }`, pour les avertissements, ou `{ nom, type: 'pieces', parPortion, piece, pluriel }` pour ce qui cuit une pièce à la fois |
 | `moule` | `{ nom, diametre }` ou `{ nom, longueur, largeur }` en cm, et `note` : taille conseillée à épaisseur égale quand les portions changent |
 | `temps.selonMoule` | `true` si le temps de cuisson ne vaut que pour le moule rond de référence ; « {moule} » dans `ustensiles` suit alors les portions |
 | `conseilsPortions` | `[{ min, max, texte }]`, par exemple deux poulets pour 8 |
@@ -68,7 +68,7 @@ Le même ingrédient doit porter le même `nom` d'une recette à l'autre pour s'
 
 ### Étape
 
-`titre`, `texte`, `phase` (`preparation`, `cuisson`, `repos`), `ingredients`, `duree` (minutes ou `[min, max]`), `temperature` (`{ valeur, lieu }` en °C), `minuteur` (`true` ou minutes) ou `minuteurs` (`[{ nom, duree }]` si l'étape enchaîne plusieurs temps), `signe`, `regleTemps`, `recipient: true` pour rappeler à cette étape les conseils de moule et de portions.
+`titre`, `texte`, `phase` (`preparation`, `cuisson`, `repos`), `ingredients`, `duree` (minutes ou `[min, max]`), `temperature` (`{ valeur, lieu }` en °C), `minuteur` (`true` ou minutes) ou `minuteurs` (`[{ nom, duree }]` si l'étape enchaîne plusieurs temps), `signe`, `regleTemps`, `fournee: true` si l'étape est refaite à chaque fournée ou pièce (cuisson et total suivent), `recipient: true` pour rappeler à cette étape les conseils de moule et de portions.
 
 Dans `ingredients`, un identifiant reprend la quantité totale. Pour un ingrédient réparti sur plusieurs étapes : `{ id, quantite }` pour une part, `{ id, solde: true }` pour ce qui reste, `{ id, mention }` pour une simple précision.
 

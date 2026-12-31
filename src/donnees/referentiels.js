@@ -77,6 +77,8 @@ export const NOMS_COURSES = {
   'Huile de colza ou d\'olive': 'Huile d\'olive',
   'Jaune d\'œuf': 'Œufs',
   Farine: 'Farine T55',
+  Lardons: 'Lardons fumés',
+  Tomates: 'Tomates mûres',
   Lait: 'Lait entier',
   'Persil plat ou ciboulette': 'Ciboulette ou persil',
   'Pâte de curry jaune ou rouge': 'Pâte de curry sans poisson ni crevettes',

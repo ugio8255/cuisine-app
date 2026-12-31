@@ -3,8 +3,8 @@ import { ALLERGENES, DIFFICULTES, REGIMES } from '../donnees/referentiels.js'
 import { Avis, Liste, Portions } from '../champs.jsx'
 import { PORTIONS } from '../lib/etat.js'
 import { fmtPlage, fmtQuantite } from '../lib/format.js'
-import { avertissements, dureeEtape, recalculer, repereMoule, texteEtape, ustensilesPour } from '../lib/recalcul.js'
-import { CHAMPS_LEGUMES_SECS, allergenes, allergenesFacultatifs, allergenesPossibles, plageTotale } from '../lib/recettes.js'
+import { avertissements, dureeEtape, fournees, parFournee, recalculer, repereMoule, texteEtape, ustensilesPour } from '../lib/recalcul.js'
+import { CHAMPS_LEGUMES_SECS, allergenes, allergenesFacultatifs, allergenesPossibles, tempsPour } from '../lib/recettes.js'
 import { Etoile } from './Plats.jsx'
 
 const nomDe = (liste, id) => liste.find((x) => x.id === id)?.nom
@@ -27,7 +27,8 @@ export function Reperes({ r, n, etat, maj }) {
   const s = r.etapes[n]
   const portions = portionsDe(etat, r)
   const { duree, choix, surveiller } = dureeEtape(s, { portions, reference: r.portions, choix: etat.temps[cleEtape(r, n)] })
-  const moule = s.phase === 'cuisson' && repereMoule(r, portions)
+  const parFois = parFournee(r, s, portions)
+  const moule = s.recipient && repereMoule(r, portions)
   return (
     <>
       {s.regleTemps && (
@@ -36,7 +37,7 @@ export function Reperes({ r, n, etat, maj }) {
       )}
       {(duree || s.temperature) && (
         <p className="mesures">
-          {duree && <span className="duree">{fmtPlage(duree)}{moule && ` pour ${moule.repere} cm`}{surveiller && ' · à surveiller'}</span>}
+          {duree && <span className="duree">{fmtPlage(duree)}{moule && ` pour ${moule.repere} cm`}{parFois && ` par ${parFois}`}{surveiller && ' · à surveiller'}</span>}
           {s.temperature && <span>{s.temperature.lieu} : {s.temperature.valeur} °C</span>}
         </p>
       )}
@@ -67,6 +68,10 @@ export default function Fiche({ r, etat, maj }) {
   const groupes = [...new Set(r.ingredients.map((i) => i.groupe ?? ''))]
   const presents = allergenes(r), facultatifs = allergenesFacultatifs(r), possibles = allergenesPossibles(r)
   const moule = repereMoule(r, portions)
+  const { cuisson, total } = tempsPour(r, portions)
+  const fois = fournees(r, portions)
+  const pieces = r.capacites?.find((c) => c.type === 'pieces')
+  const serie = pieces ? `pour ${fois} ${pieces.pluriel}` : r.etapes.some((s) => s.fournee) && fois > 1 && `en ${fois} fournées`
   const temperatures = r.etapes.filter((s) => s.temperature)
 
   return (
@@ -79,8 +84,8 @@ export default function Fiche({ r, etat, maj }) {
         <Definitions paires={[
           ['Préparation', fmtPlage(r.temps.preparation)], ['Cuisson', moule
             ? `à surveiller dans un moule de ${moule.conseille} cm (repère : ${fmtPlage(r.temps.cuisson)} pour ${moule.repere} cm)`
-            : [fmtPlage(r.temps.cuisson), r.temps.precision].filter(Boolean).join(' ')],
-          ['Repos', fmtPlage(r.temps.repos)], ['Total', moule ? `selon la cuisson (repère : ${fmtPlage(plageTotale(r))} pour ${moule.repere} cm)` : fmtPlage(plageTotale(r))],
+            : [fmtPlage(cuisson), r.temps.precision, serie].filter(Boolean).join(' ')],
+          ['Repos', fmtPlage(r.temps.repos)], ['Total', moule ? `selon la cuisson (repère : ${fmtPlage(total)} pour ${moule.repere} cm)` : fmtPlage(total)],
           ['Difficulté', nomDe(DIFFICULTES, r.difficulte)],
           ['Régime', REGIMES.filter((x) => r.regimes[x.id]).map((x) => x.nom).join(', ')],
           ['Étiquettes', r.etiquettes?.join(', ')],

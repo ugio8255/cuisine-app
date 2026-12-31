@@ -18,7 +18,13 @@ const SAUMON = 'Pavés de saumon au four, citron et aneth'
 const CROQUE = 'Croque-monsieur'
 const SAUCE = 'Sauce tomate maison'
 const MOUSSE = 'Mousse au chocolat'
-const TOMATE = [HARICOTS, POIS_CHICHES, RATATOUILLE, PATES, CHILI, SAUCE]
+const LASAGNES = 'Lasagnes à la bolognaise'
+const RISOTTO = 'Risotto aux champignons'
+const QUICHE = 'Quiche lorraine'
+const BOURGUIGNON = 'Bœuf bourguignon'
+const TABOULE = 'Taboulé de semoule aux herbes'
+const CREPES = 'Crêpes sucrées'
+const TOMATE = [HARICOTS, POIS_CHICHES, RATATOUILLE, PATES, CHILI, SAUCE, LASAGNES, BOURGUIGNON, TABOULE]
 const POIVRE = ['0,5 g', '1 g', '1,8 g']
 
 export const ATTENDUS = [
@@ -189,7 +195,7 @@ export const ATTENDUS = [
   },
   {
     id: 'omelette-nature-baveuse', nom: OMELETTE, categorie: 'Œufs', reference: 2,
-    recherches: { omelette: [OMELETTE], oeufs: [OMELETTE, GATEAU, MOUSSE] },
+    recherches: { omelette: [OMELETTE], oeufs: [OMELETTE, GATEAU, MOUSSE, QUICHE, CREPES] },
     quantites: {
       Œufs: ['6', '12', '24'],
       Beurre: ['20 g', '40 g', '80 g'],
@@ -212,7 +218,7 @@ export const ATTENDUS = [
   },
   {
     id: 'riz-pilaf', nom: RIZ, categorie: 'Céréales',
-    recherches: { 'riz pilaf': [RIZ], basmati: [RIZ], riz: [RIZ] },
+    recherches: { 'riz pilaf': [RIZ], basmati: [RIZ], riz: [RIZ, RISOTTO] },
     quantites: {
       'Riz basmati ou long grain': ['125 g', '250 g', '500 g'],
       'Bouillon de légumes': ['188 ml', '375 ml', '750 ml'],
@@ -237,7 +243,7 @@ export const ATTENDUS = [
   },
   {
     id: 'soupe-legumes', nom: SOUPE_LEGUMES, categorie: 'Soupes',
-    recherches: { 'soupe de légumes': [SOUPE, SOUPE_LEGUMES], poireau: [SOUPE_LEGUMES, BLANQUETTE], carottes: [SOUPE, SOUPE_LEGUMES, LENTILLES, CURRY, BLANQUETTE] },
+    recherches: { 'soupe de légumes': [SOUPE, SOUPE_LEGUMES], poireau: [SOUPE_LEGUMES, BLANQUETTE], carottes: [SOUPE, SOUPE_LEGUMES, LENTILLES, CURRY, BLANQUETTE, LASAGNES, BOURGUIGNON] },
     quantites: {
       Carottes: ['100 g', '200 g', '400 g'],
       Poireau: ['75 g', '150 g', '300 g'],
@@ -419,7 +425,7 @@ export const ATTENDUS = [
   },
   {
     id: 'chili-con-carne', nom: CHILI, categorie: 'Viandes',
-    recherches: { chili: [CHILI], 'boeuf hache': [CHILI], 'haricots rouges': [CHILI] },
+    recherches: { chili: [CHILI], 'boeuf hache': [CHILI, LASAGNES], 'haricots rouges': [CHILI] },
     quantites: {
       'Bœuf haché': ['250 g', '500 g', '1 kg'],
       'Haricots rouges en conserve': ['240 g', '480 g', '960 g'],
@@ -455,7 +461,7 @@ export const ATTENDUS = [
   },
   {
     id: 'blanquette-veau', nom: BLANQUETTE, categorie: 'Plats mijotés',
-    recherches: { blanquette: [BLANQUETTE], veau: [BLANQUETTE], champignons: [BLANQUETTE] },
+    recherches: { blanquette: [BLANQUETTE], veau: [BLANQUETTE], champignons: [BLANQUETTE, RISOTTO, BOURGUIGNON] },
     quantites: {
       'Veau à blanquette': ['400 g', '800 g', '1,6 kg'],
       Carottes: ['100 g', '200 g', '400 g'],
@@ -502,6 +508,11 @@ export const ATTENDUS = [
       'Sel fin': ['2 g', '4 g', '7 g'],
       'Poivre noir moulu': ['0,3 g', '0,5 g', '0,9 g'],
     },
+    conseils: { 2: null, 4: null, 8: /Plat à four : cuire en 2 fois, 4 portions au plus/ },
+    affiche: {
+      4: [/Cuisson 12 min à 16 min selon l'épaisseur Repos/, /Total 39 min à 43 min/],
+      8: [/Cuisson 24 min à 32 min selon l'épaisseur en 2 fournées/, /Total 51 min à 59 min/, /12 min par fournée · à surveiller/],
+    },
     choix: ['Épaisseur des pavés', '3,5 cm', '15 min à 16 min', '15:00'],
     temps: ['15 min', '12 min', '2 min'],
     cuisson: [12, 16], textes: ["12 min à 16 min selon l'épaisseur", '39 min à 43 min', 'Poissons', '50 à 55 °C à cœur', '24 heures en boîte fermée', 'sont des quantités de départ'],
@@ -530,6 +541,10 @@ export const ATTENDUS = [
       'Poivre noir moulu': ['0,3 g', '0,5 g', '0,9 g'],
     },
     conseils: { 2: null, 4: null, 8: /cuire en 2 fois, 4 portions au plus/ },
+    affiche: {
+      4: [/Cuisson 15 min à 17 min Repos/, /Total 32 min à 34 min/],
+      8: [/Cuisson 25 min à 29 min en 2 fournées/, /Total 42 min à 46 min/, /10 min à 12 min par fournée · à surveiller/],
+    },
     temps: ['5 min', '10 min à 12 min', '2 min'],
     cuisson: [15, 17], textes: ['15 min à 17 min', '32 min à 34 min', 'Gluten, Lait', 'à consommer aussitôt', 'sont des quantités de départ'],
     sources: ['https://cequonmangecesoir.fr/recettes/croque-monsieur/', 'https://www.cuisineo.com/recettes/croque-monsieur.html'],
@@ -589,5 +604,196 @@ export const ATTENDUS = [
       ['Réfrigérer', '4:00:00', []],
     ],
     courses: ['Beurre facultatif 30 g', 'Œufs 6', 'Chocolat noir 200 g', 'Sucre 30 g', 'Sel fin 1 g'],
+  },
+  {
+    id: 'lasagnes-bolognaise', nom: LASAGNES, categorie: 'Pâtes et riz',
+    recherches: { lasagnes: [LASAGNES], bolognaise: [LASAGNES] },
+    quantites: {
+      "Huile d'olive": ['15 ml', '30 ml', '60 ml'],
+      'Oignon jaune': ['60 g', '120 g', '240 g'],
+      Carottes: ['40 g', '80 g', '160 g'],
+      'Céleri branche': ['25 g', '50 g', '100 g'],
+      Ail: ['1 gousse', '2 gousses', '4 gousses'],
+      'Bœuf haché': ['250 g', '500 g', '1 kg'],
+      'Tomates concassées avec leur jus': ['200 g', '400 g', '800 g'],
+      'Concentré de tomate': ['10 g', '20 g', '40 g'],
+      Beurre: ['25 g', '50 g', '100 g'],
+      Farine: ['25 g', '50 g', '100 g'],
+      Lait: ['300 ml', '600 ml', '1,2 l'],
+      'Muscade râpée': ['0,3 g', '0,5 g', '0,9 g'],
+      'Feuilles de lasagnes sèches': ['125 g', '250 g', '500 g'],
+      'Parmesan râpé': ['30 g', '60 g', '120 g'],
+      'Sel fin': ['4 g', '8 g', '14 g'],
+      'Poivre noir moulu': POIVRE,
+    },
+    conseils: { 2: /environ 18 × 13 cm/, 4: null, 8: /environ 35 × 25 cm/ },
+    affiche: { 2: [/Plat à four de 18 × 13 cm/], 4: [/Plat à four de 25 × 18 cm/], 8: [/Plat à four de 35 × 25 cm/] },
+    temps: ['6 min', '8 min', '30 min', '2 min', '5 min', '35 min à 40 min', '10 min'],
+    cuisson: [86, 91], textes: ['1 h 26 à 1 h 31', '2 h 01 à 2 h 06', 'Gluten, Lait, Céleri', 'Possibles selon le produit choisi', 'sauces assez liquides', '3 jours en boîte fermée', 'sont des quantités de départ'],
+    sources: ['https://www.cuisineo.com/recettes/lasagne.html', 'https://cequonmangecesoir.fr/recettes/lasagnes/'],
+    etapes: [
+      ['Cuire les légumes', '06:00', ["Huile d'olive : 30 ml", 'Oignon jaune : 120 g', 'Carottes : 80 g', 'Céleri branche : 50 g', 'Ail : 2 gousses']],
+      ['Dorer le bœuf', '08:00', ['Bœuf haché : 500 g']],
+      ['Mijoter la bolognaise', '30:00', ['Tomates concassées avec leur jus : 400 g', 'Concentré de tomate : 20 g', 'Sel fin : 8 g', 'Poivre noir moulu : 1 g']],
+      ['Préparer le roux', '02:00', ['Beurre : 50 g', 'Farine : 50 g']],
+      ['Épaissir la béchamel', '05:00', ['Lait : 600 ml', 'Muscade râpée : 0,5 g', 'Sel fin : 8 g']],
+      ['Monter en trois couches', null, ['Feuilles de lasagnes sèches : 250 g', 'Parmesan râpé : 60 g']],
+      ['Cuire au four', '35:00', []],
+      ['Laisser reposer', '10:00', []],
+    ],
+    courses: ['Ail 2 gousses', 'Carottes 80 g', 'Céleri branche 50 g', 'Oignon jaune 120 g', 'Bœuf haché 500 g', 'Beurre 50 g', 'Lait entier 600 ml', 'Parmesan râpé 60 g',
+      'Farine T55 50 g', 'Feuilles de lasagnes sèches 250 g', "Huile d'olive 30 ml", 'Concentré de tomate 20 g', 'Tomates concassées avec leur jus 400 g', 'Muscade râpée 0,5 g', 'Poivre noir moulu 1 g', 'Sel fin 8 g'],
+  },
+  {
+    id: 'risotto-champignons', nom: RISOTTO, categorie: 'Céréales',
+    recherches: { risotto: [RISOTTO], arborio: [RISOTTO] },
+    quantites: {
+      'Riz arborio ou carnaroli': ['160 g', '320 g', '640 g'],
+      'Bouillon de légumes': ['0,6 l', '1,2 l', '2,4 l'],
+      'Oignon jaune': ['50 g', '100 g', '200 g'],
+      Ail: ['1 gousse', '1 gousse', '2 gousses'],
+      'Vin blanc sec': ['50 ml', '100 ml', '200 ml'],
+      "Huile d'olive": ['15 ml', '30 ml', '60 ml'],
+      'Champignons de Paris': ['200 g', '400 g', '800 g'],
+      Beurre: ['25 g', '50 g', '100 g'],
+      'Parmesan râpé': ['30 g', '60 g', '120 g'],
+      'Sel fin': ['3 g', '6 g', '11 g'],
+      'Poivre noir moulu': POIVRE,
+      'Persil plat': ['5 g', '10 g', '20 g'],
+    },
+    temps: ['8 min', '4 min', '2 min', '2 min', '18 min à 20 min', '2 min'],
+    cuisson: [34, 36], textes: ['34 min à 36 min', '51 min à 53 min', 'Lait, Sulfites (ingrédient facultatif)', 'Possibles selon le produit choisi : Gluten, Céleri', 'Ne pas rincer le riz', '24 heures en boîte fermée', 'sont des quantités de départ'],
+    sources: ['https://www.cuisineo.com/recettes/risotto-champignons.html', 'https://cequonmangecesoir.fr/recettes/risotto-aux-champignons/'],
+    etapes: [
+      ['Sauter les champignons', '08:00', ["Huile d'olive : 15 ml", 'Champignons de Paris : 400 g']],
+      ["Faire suer l'oignon", '04:00', ["Huile d'olive : 15 ml", 'Oignon jaune : 100 g', 'Ail : 1 gousse']],
+      ['Nacrer le riz', '02:00', ['Riz arborio ou carnaroli : 320 g']],
+      ['Évaporer le vin', '02:00', ['Vin blanc sec : 100 ml']],
+      ['Mouiller louche par louche', '18:00', ['Bouillon de légumes : 1,2 l']],
+      ['Lier et laisser reposer', '02:00', ['Beurre : 50 g', 'Parmesan râpé : 60 g', 'Champignons de Paris : 400 g', 'Sel fin : 6 g', 'Poivre noir moulu : 1 g', 'Persil plat : 10 g']],
+    ],
+    courses: ['Ail 1 gousse', 'Champignons de Paris 400 g', 'Oignon jaune 100 g', 'Persil plat facultatif 10 g', 'Beurre 50 g', 'Parmesan râpé 60 g', 'Bouillon de légumes (ou eau) 1,2 l', "Huile d'olive 30 ml", 'Riz arborio ou carnaroli 320 g',
+      'Poivre noir moulu 1 g', 'Sel fin 6 g', 'Vin blanc sec facultatif 100 ml'],
+  },
+  {
+    id: 'quiche-lorraine', nom: QUICHE, categorie: 'Gratins et tartes salées',
+    recherches: { quiche: [QUICHE], lardons: [QUICHE, BOURGUIGNON], 'pate brisee': [QUICHE] },
+    quantites: {
+      'Pâte brisée': ['125 g', '250 g', '500 g'],
+      'Lardons fumés': ['100 g', '200 g', '400 g'],
+      Œufs: ['2', '3', '6'],
+      'Crème liquide entière': ['100 ml', '200 ml', '400 ml'],
+      Lait: ['50 ml', '100 ml', '200 ml'],
+      'Muscade râpée': ['0,3 g', '0,5 g', '0,9 g'],
+      'Poivre noir moulu': POIVRE,
+      'Sel fin': ['1 g', '2 g', '3,5 g'],
+    },
+    conseils: { 2: /environ 18 cm de diamètre/, 4: null, 8: /deux moules de 26 cm.*environ 37 cm de diamètre/ },
+    affiche: {
+      2: [/Cuisson à surveiller dans un moule de 18 cm \(repère : 40 min à 45 min pour 26 cm\)/, /Ustensiles Moule à tarte de 18 cm/, /35 min à 40 min pour 26 cm · à surveiller/, / 5 min · à surveiller/],
+      4: [/Cuisson 40 min à 45 min dans un moule de 26 cm/, /Total 1 h 10 à 1 h 15/, /Ustensiles Moule à tarte de 26 cm/],
+      8: [/Ustensiles Moule à tarte de 37 cm/],
+    },
+    temps: ['5 min', '35 min à 40 min', '10 min'],
+    cuisson: [40, 45], textes: ['Gluten, Œufs, Lait', 'centre juste pris', 'lardons sont salés', '3 jours en boîte fermée', "arrondis à l'unité", 'précuisent la pâte', 'sont des quantités de départ'],
+    sources: ['https://www.cuisineo.com/recettes/quiche-lorraine.html', 'https://cequonmangecesoir.fr/recettes/quiche-lorraine/'],
+    etapes: [
+      ['Foncer le moule', null, ['Pâte brisée : 250 g']],
+      ['Revenir les lardons', '05:00', ['Lardons fumés : 200 g']],
+      ["Préparer l'appareil", null, ['Œufs : 3', 'Crème liquide entière : 200 ml', 'Lait : 100 ml', 'Muscade râpée : 0,5 g', 'Poivre noir moulu : 1 g', 'Sel fin : 2 g']],
+      ['Cuire au four', '35:00', []],
+      ['Laisser reposer', '10:00', []],
+    ],
+    courses: ['Lardons fumés 200 g', 'Crème liquide entière 200 ml', 'Lait entier 100 ml', 'Œufs 3', 'Pâte brisée 250 g', 'Muscade râpée 0,5 g', 'Poivre noir moulu 1 g', 'Sel fin 2 g'],
+  },
+  {
+    id: 'boeuf-bourguignon', nom: BOURGUIGNON, categorie: 'Plats mijotés',
+    recherches: { bourguignon: [BOURGUIGNON], 'vin rouge': [LENTILLES, BOURGUIGNON], boeuf: [CHILI, LASAGNES, BOURGUIGNON] },
+    quantites: {
+      'Bœuf à mijoter': ['400 g', '800 g', '1,6 kg'],
+      Lardons: ['50 g', '100 g', '200 g'],
+      'Vin rouge': ['375 ml', '750 ml', '1,5 l'],
+      'Oignon jaune': ['75 g', '150 g', '300 g'],
+      Carottes: ['100 g', '200 g', '400 g'],
+      Ail: ['1 gousse', '2 gousses', '4 gousses'],
+      'Concentré de tomate': ['10 g', '20 g', '40 g'],
+      Farine: ['10 g', '20 g', '40 g'],
+      'Huile neutre': ['15 ml', '30 ml', '60 ml'],
+      'Bouquet garni': ['1', '1', '2'],
+      'Champignons de Paris': ['125 g', '250 g', '500 g'],
+      'Sel fin': ['4 g', '8 g', '14 g'],
+      'Poivre noir moulu': POIVRE,
+    },
+    conseils: { 2: null, 4: null, 8: /davantage de fournées/ },
+    temps: ['10 min', '6 min', '1 min', '2 h 15', '8 min', '15 min', '10 min'],
+    cuisson: [175, 175], textes: ['2 h 55', '3 h 40', 'Gluten, Sulfites', 'Ne pas faire bouillir fort', 'Meilleur réchauffé', '3 jours dans sa sauce', 'Les 2 h 30 de mijotage', 'sont des quantités de départ'],
+    sources: ['https://www.cuisineo.com/recettes/boeuf-bourguignon.html', 'https://cequonmangecesoir.fr/recettes/boeuf-bourguignon/'],
+    etapes: [
+      ['Dorer la viande', '10:00', ['Huile neutre : 20 ml', 'Bœuf à mijoter : 800 g']],
+      ['Revenir lardons et légumes', '06:00', ['Lardons : 100 g', 'Oignon jaune : 150 g', 'Carottes : 200 g', 'Ail : 2 gousses']],
+      ['Ajouter la farine', '01:00', ['Bœuf à mijoter : 800 g', 'Farine : 20 g']],
+      ['Mijoter à couvert', '2:15:00', ['Vin rouge : 750 ml', 'Concentré de tomate : 20 g', 'Bouquet garni : 1', 'Sel fin : 8 g', 'Poivre noir moulu : 1 g']],
+      ['Sauter les champignons', '08:00', ['Huile neutre : 10 ml', 'Champignons de Paris : 250 g']],
+      ['Finir le mijotage', '15:00', ['Champignons de Paris : 250 g']],
+      ['Laisser reposer', '10:00', []],
+    ],
+    courses: ['Ail 2 gousses', 'Bouquet garni 1', 'Carottes 200 g', 'Champignons de Paris 250 g', 'Oignon jaune 150 g', 'Bœuf à mijoter 800 g', 'Lardons fumés 100 g', 'Farine T55 20 g', 'Huile neutre 30 ml', 'Concentré de tomate 20 g',
+      'Poivre noir moulu 1 g', 'Sel fin 8 g', 'Vin rouge 750 ml'],
+  },
+  {
+    id: 'taboule-semoule', nom: TABOULE, categorie: 'Entrées et salades',
+    recherches: { taboule: [TABOULE], semoule: [TABOULE], concombre: [TABOULE] },
+    quantites: {
+      'Semoule de blé fine': ['125 g', '250 g', '500 g'],
+      'Eau bouillante': ['125 ml', '250 ml', '500 ml'],
+      "Huile d'olive": ['38 ml', '75 ml', '150 ml'],
+      Tomates: ['150 g', '300 g', '600 g'],
+      Concombre: ['100 g', '200 g', '400 g'],
+      'Oignon rouge': ['30 g', '60 g', '120 g'],
+      'Persil plat': ['15 g', '30 g', '60 g'],
+      'Menthe fraîche': ['7,5 g', '15 g', '30 g'],
+      'Jus de citron': ['30 ml', '60 ml', '120 ml'],
+      'Sel fin': ['3 g', '6 g', '11 g'],
+      'Poivre noir moulu': POIVRE,
+    },
+    temps: ['5 min', '30 min'],
+    cuisson: [0, 0], textes: ['35 min', '55 min', 'végétalien', 'Gluten', 'Égoutter les tomates', '48 heures en boîte fermée', 'sont des quantités de départ'],
+    sources: ['https://stephanelarue.com/ce-taboule-traditionnel-se-prepare-en-seulement-25-minutes/', 'https://100g.fr/recettes/taboule/'],
+    etapes: [
+      ['Gonfler la semoule', '05:00', ['Semoule de blé fine : 250 g', 'Eau bouillante : 250 ml', "Huile d'olive : 75 ml"]],
+      ['Égrener', null, []],
+      ['Couper légumes et herbes', null, ['Tomates : 300 g', 'Concombre : 200 g', 'Oignon rouge : 60 g', 'Persil plat : 30 g', 'Menthe fraîche : 15 g']],
+      ['Mélanger et réfrigérer', '30:00', ['Jus de citron : 60 ml', 'Sel fin : 6 g', 'Poivre noir moulu : 1 g']],
+    ],
+    courses: ['Concombre 200 g', 'Jus de citron 60 ml', 'Menthe fraîche 15 g', 'Oignon rouge 60 g', 'Persil plat 30 g', 'Tomates mûres 300 g', "Huile d'olive 75 ml", 'Semoule de blé fine 250 g', 'Poivre noir moulu 1 g', 'Sel fin 6 g'],
+  },
+  {
+    id: 'crepes-sucrees', nom: CREPES, categorie: 'Desserts',
+    recherches: { crepes: [CREPES], vanille: [GATEAU, CREPES] },
+    quantites: {
+      'Farine T55': ['125 g', '250 g', '500 g'],
+      Œufs: ['2', '3', '6'],
+      Lait: ['250 ml', '500 ml', '1 l'],
+      Sucre: ['15 g', '30 g', '60 g'],
+      Beurre: ['25 g', '50 g', '100 g'],
+      'Sel fin': ['1 g', '2 g', '3,5 g'],
+      'Vanille ou zeste de citron': ['au goût', 'au goût', 'au goût'],
+      'Beurre (poêle)': ['un peu', 'un peu', 'un peu'],
+    },
+    conseils: { 2: /environ 6 crêpes/, 4: /environ 12 crêpes, à cuire une par une/, 8: /environ 24 crêpes/ },
+    affiche: {
+      2: [/Cuisson 12 min pour 6 crêpes/, /Total 52 min/, /2 min par crêpe · à surveiller/],
+      4: [/Cuisson 24 min pour 12 crêpes/, /Total 1 h 04/],
+      8: [/Cuisson 48 min pour 24 crêpes/, /Total 1 h 28/],
+    },
+    temps: ['30 min', '2 min'],
+    cuisson: [24, 24], textes: ['Gluten, Œufs, Lait', "sert d'essai", '48 heures, empilées et filmées', 'fluide comme de la crème liquide', "arrondis à l'unité"],
+    sources: ['https://www.cuisineo.com/recettes/crepes.html', 'https://cequonmangecesoir.fr/recettes/pate-a-crepes/'],
+    etapes: [
+      ['Mélanger la pâte', null, ['Farine T55 : 250 g', 'Sucre : 30 g', 'Sel fin : 2 g', 'Œufs : 3', 'Lait : 500 ml', 'Beurre : 50 g', 'Vanille ou zeste de citron : au goût']],
+      ['Laisser reposer la pâte', '30:00', []],
+      ['Cuire les crêpes', ['01:00', '01:00'], ['Beurre : un peu']],
+    ],
+    courses: ['Beurre 50 g + un peu pour la poêle', 'Lait entier 500 ml', 'Œufs 3', 'Farine T55 250 g', 'Sucre 30 g', 'Vanille ou zeste de citron facultatif au goût', 'Sel fin 2 g'],
   },
 ]

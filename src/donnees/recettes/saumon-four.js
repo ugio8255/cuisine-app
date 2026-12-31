@@ -28,7 +28,7 @@ export default {
       texte: 'Poser les pavés dans le plat, peau en dessous. Ajouter l\'huile, le sel et le poivre, puis les rondelles de citron. Garder le reste du citron pour le service.',
     },
     {
-      titre: 'Cuire au four', phase: 'cuisson', minuteur: true, ingredients: [], temperature: { valeur: 180, lieu: 'Four à chaleur tournante' },
+      titre: 'Cuire au four', phase: 'cuisson', minuteur: true, recipient: true, fournee: true, ingredients: [], temperature: { valeur: 180, lieu: 'Four à chaleur tournante' },
       regleTemps: { critere: 'Épaisseur des pavés', reference: 0, valeurs: [{ nom: '2,5 cm', duree: 12 }, { nom: '3,5 cm', duree: [15, 16] }] },
       texte: 'Mesurer le pavé à l\'endroit le plus épais, choisir cette épaisseur ci-dessous, puis enfourner et lancer le minuteur.',
       signe: 'chair nacrée qui se sépare en lamelles, environ 50 à 55 °C à cœur selon le goût.',
@@ -47,6 +47,7 @@ export default {
     'Un dépôt blanc abondant sur le poisson signale une cuisson trop forte.',
     'Entre 50 et 55 °C à cœur, le poisson reste peu cuit : pour une personne fragile, le cuire davantage.',
   ],
+  capacites: [{ nom: 'Plat à four', type: 'fournees', portionsMax: 4, note: 'Une portion correspond à un pavé.' }],
   substitutions: [
     { ingredient: 'aneth', par: 'rien', limites: 'Le goût change, pas la cuisson.', allergenes: [] },
   ],

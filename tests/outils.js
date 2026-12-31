@@ -69,7 +69,7 @@ export async function verifierRecette(page, adresse, a) {
   await cartes.getByText(a.nom, { exact: true }).click()
   await page.getByRole('heading', { name: 'Ingrédients', exact: true }).waitFor()
 
-  const temps = async () => (await page.locator('.mesures .duree').allInnerTexts()).map((t) => net(t).replace(/( pour \d+ cm)?( · à surveiller)?$/, ''))
+  const temps = async () => (await page.locator('.mesures .duree').allInnerTexts()).map((t) => net(t).replace(/( pour \d+ cm| par [a-zéê]+)?( · à surveiller)?$/, ''))
   const ref = a.reference ?? 4
   let n = ref
   const essais = [2, 4, 8].map((p, i) => [i, p]).sort((x, y) => (y[1] === ref) - (x[1] === ref)) // référence d'abord

@@ -33,7 +33,7 @@ export default {
       texte: 'Beurrer légèrement une face de chaque tranche de pain : elle ira à l\'extérieur. Garnir la moitié des tranches de béchamel, de jambon et d\'emmental, puis refermer. Étaler le reste de béchamel dessus et finir avec l\'emmental.',
     },
     {
-      titre: 'Cuire au four', phase: 'cuisson', duree: [10, 12], minuteur: true, recipient: true, ingredients: [], temperature: { valeur: 200, lieu: 'Four' },
+      titre: 'Cuire au four', phase: 'cuisson', duree: [10, 12], minuteur: true, recipient: true, fournee: true, ingredients: [], temperature: { valeur: 200, lieu: 'Four' },
       texte: 'Poser les croques sur la plaque et enfourner.', signe: 'dessus doré, fromage fondu.',
     },
     {

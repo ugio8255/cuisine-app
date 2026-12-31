@@ -140,9 +140,12 @@ export function minuteursEtape(etape, contexte) {
 /** Moule ou plat de même épaisseur : la surface suit les portions, donc les côtés suivent leur racine carrée. */
 const coteMoule = (cm, recette, portions) => Math.round(cm * Math.sqrt(portions / recette.portions))
 
-/** Ustensiles pour ces portions : « {moule} » devient le moule rond à la taille conseillée. */
+const tailleMoule = (r, portions) => (r.moule.diametre ? `${coteMoule(r.moule.diametre, r, portions)} cm`
+  : `${coteMoule(r.moule.longueur, r, portions)} × ${coteMoule(r.moule.largeur, r, portions)} cm`)
+
+/** Ustensiles pour ces portions : « {moule} » devient le moule à la taille conseillée. */
 export const ustensilesPour = (r, portions) => (r.ustensiles ?? [])
-  .map((u) => u.replace('{moule}', () => `${r.moule.nom} de ${coteMoule(r.moule.diametre, r, portions)} cm`))
+  .map((u) => u.replace('{moule}', () => `${r.moule.nom} de ${tailleMoule(r, portions)}`))
 
 /** Temps de cuisson donné pour un seul moule : moule conseillé et moule du repère, si les portions ont changé. */
 export const repereMoule = (r, portions) => (r.temps.selonMoule && portions !== r.portions
@@ -160,8 +163,27 @@ function conseilMoule(recette, portions) {
 export const avertissements = (recette, portions) => [
   ...(recette.conseilsPortions ?? []).filter((c) => portions >= (c.min ?? 0) && portions <= (c.max ?? Infinity)).map((c) => c.texte),
   ...conseilMoule(recette, portions),
+  ...pieces(recette, portions),
   ...depassements(recette, portions),
 ]
+
+/** Nombre de cuissons successives : fournées, ou pièces cuites une par une. */
+export function fournees(recette, portions) {
+  const c = (recette.capacites ?? []).find((x) => ['fournees', 'pieces'].includes(x.type))
+  if (!c) return 1
+  return c.type === 'pieces' ? Math.ceil(portions * c.parPortion) : Math.ceil(portions / c.portionsMax)
+}
+
+/** Ce qui est cuit à chaque fois, si l'étape se répète : « par crêpe », « par fournée ». */
+export function parFournee(recette, etape, portions) {
+  if (!etape.fournee || fournees(recette, portions) < 2) return null
+  return recette.capacites.find((x) => x.type === 'pieces')?.piece ?? 'fournée'
+}
+
+const pieces = (recette, portions) => (recette.capacites ?? []).filter((c) => c.type === 'pieces').map((c) => {
+  const n = fournees(recette, portions)
+  return `${c.nom} : environ ${n} ${n > 1 ? c.pluriel : c.piece}, à cuire une par une.`
+})
 
 const depassements = (recette, portions) => (recette.capacites ?? [])
   .filter((c) => portions > c.portionsMax)

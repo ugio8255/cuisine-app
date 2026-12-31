@@ -1,7 +1,7 @@
 // Contrôle des recettes, menu, recherche et filtres.
 import { CATEGORIES } from '../donnees/categories.js'
 import { ALLERGENES, DIFFICULTES, RAYONS, REGIMES, UNITES } from '../donnees/referentiels.js'
-import { REGLES } from './recalcul.js'
+import { REGLES, fournees } from './recalcul.js'
 
 const texte = (x) => typeof x === 'string' && x.trim() !== ''
 const positif = (x) => Number.isFinite(x) && x > 0
@@ -80,10 +80,13 @@ export function defauts(r, categories = CATEGORIES) {
     exiger(ids.includes(s.ingredient) && texte(s.par) && texte(s.limites) && allergenesConnus(s.allergenes), 'substitution incomplète')
   }
   for (const c of liste(r.capacites)) {
-    exiger(texte(c.nom) && positif(c.portionsMax) && ['recipient', 'fournees'].includes(c.type), 'capacité invalide')
+    exiger(texte(c.nom) && (c.type === 'pieces' ? positif(c.parPortion) && texte(c.piece) && texte(c.pluriel)
+      : positif(c.portionsMax) && ['recipient', 'fournees'].includes(c.type)), 'capacité invalide')
   }
   exiger(liste(r.conseilsPortions).every((c) => texte(c.texte) && (c.min != null || c.max != null)), 'conseil de portions invalide')
-  exiger(!(r.temps?.selonMoule || liste(r.ustensiles).some((u) => `${u}`.includes('{moule}'))) || positif(r.moule?.diametre), 'diamètre du moule absent')
+  exiger(!r.temps?.selonMoule || positif(r.moule?.diametre), 'diamètre du moule absent')
+  exiger(!liste(r.ustensiles).some((u) => `${u}`.includes('{moule}')) || r.moule, 'moule absent')
+  exiger(!etapes.some((s) => s.fournee) || liste(r.capacites).some((c) => ['fournees', 'pieces'].includes(c.type)), 'fournée sans capacité')
   exiger(!r.moule || (texte(r.moule.nom) && texte(r.moule.note) && (positif(r.moule.diametre) || (positif(r.moule.longueur) && positif(r.moule.largeur)))), 'moule invalide')
   exiger(!r.legumesSecs || Object.keys(CHAMPS_LEGUMES_SECS).every((k) => texte(r.legumesSecs[k])), 'légumes secs : champs incomplets')
   return e
@@ -113,6 +116,14 @@ export const allergenesFacultatifs = (r) => allergenes(r)
 /** Total [min, max] ; les filtres retiennent le maximum. */
 export const plageTotale = ({ temps }) => (temps.total != null ? [temps.total, temps.total].flat().slice(0, 2)
   : [0, 1].map((i) => [temps.preparation, temps.cuisson, temps.repos].reduce((t, d) => t + (Array.isArray(d) ? d[i] : d), 0)))
+/** Cuisson et total pour ces portions : l'étape marquée « fournee » compte autant de fois qu'elle est refaite. */
+export function tempsPour(r, portions) {
+  const enPlus = fournees(r, portions) - fournees(r, r.portions)
+  const duree = liste(r.etapes).filter((s) => s.fournee).map((s) => [s.regleTemps ? s.regleTemps.valeurs.flatMap((v) => v.duree) : s.duree].flat())
+  const ajout = [0, -1].map((i) => enPlus * duree.reduce((t, d) => t + d.at(i), 0))
+  const plus = (d) => [[d].flat()[0] + ajout[0], [d].flat().at(-1) + ajout[1]]
+  return { cuisson: plus(r.temps.cuisson), total: plus(plageTotale(r)) }
+}
 export const tempsTotal = (r) => plageTotale(r)[1]
 
 export const normaliser = (s) => s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae')

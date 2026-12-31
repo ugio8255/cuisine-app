@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import { RECETTES } from '../src/donnees/recettes/index.js'
 import { composerListe } from '../src/lib/courses.js'
 import { fmtPlage, fmtQuantite } from '../src/lib/format.js'
-import { avertissements, dureeEtape, ingredientsEtape, minuteursEtape, recalculer, texteEtape } from '../src/lib/recalcul.js'
-import { defauts } from '../src/lib/recettes.js'
+import { avertissements, dureeEtape, fournees, ingredientsEtape, minuteursEtape, recalculer, texteEtape } from '../src/lib/recalcul.js'
+import { defauts, tempsPour } from '../src/lib/recettes.js'
 import { ATTENDUS } from './attendus.js'
 
 const net = (t) => t.replace(/[\s\u00a0\u202f]+/g, ' ')
@@ -31,7 +31,7 @@ for (const r of RECETTES) {
     }
     // Temps affichés = somme des étapes. Seule exception : les 30 min du poulet hors du réfrigérateur, signalées à part.
     const bornes = (d) => [d ?? 0].flat()
-    const somme = (phase) => [0, -1].map((i) => r.etapes.filter((s) => s.phase === phase).reduce((t, s) => t + bornes(s.regleTemps ? s.regleTemps.valeurs.flatMap((v) => v.duree) : s.duree).at(i), 0))
+    const somme = (phase) => [0, -1].map((i) => r.etapes.filter((s) => s.phase === phase).reduce((t, s) => t + bornes(s.regleTemps ? s.regleTemps.valeurs.flatMap((v) => v.duree) : s.duree).at(i) * (s.fournee ? fournees(r, r.portions) : 1), 0))
     const affiche = (d) => [bornes(d)[0], bornes(d).at(-1)]
     assert.deepEqual(somme('cuisson'), a.cuisson)
     assert.deepEqual(affiche(r.temps.cuisson), a.cuisson)
@@ -59,19 +59,33 @@ test('courses : bouillon de la soupe facultatif et recalculé, additionné à ce
 })
 test('courses combinées : une seule ligne d’huile, total juste', () => {
   const toutes = (portions) => RECETTES.map(({ id }) => ({ id, portions }))
-  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75 + 15 + 30, puis le double. Neutre : 30 + 30 + 20, puis le double.
-  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '375 ml + un filet pour servir', false], ['Huile neutre', '80 ml', false]])
-  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '750 ml + un filet pour servir', false], ['Huile neutre', '160 ml', false]])
+  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75 + 15 + 30 + 30 + 30 + 75, puis le double. Neutre : 30 + 30 + 20 + 30, puis le double.
+  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '510 ml + un filet pour servir', false], ['Huile neutre', '110 ml', false]])
+  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '1,02 l + un filet pour servir', false], ['Huile neutre', '220 ml', false]])
 })
 test('courses combinées : œufs, farine, lait, citron et poireau sur une seule ligne', () => {
   const toutes = RECETTES.map(({ id }) => ({ id, portions: 4 }))
-  // Œufs : 12 + 2 (gâteau) + 1 (blanquette) + 6. Farine : 105 + 40 + 20. Lait : 300 + 200.
-  assert.deepEqual(article(toutes, 'Œufs'), [['Œufs', '21', false]])
-  assert.deepEqual(article(toutes, 'Farine'), [['Farine T55', '165 g + un peu pour le moule', false]])
-  assert.deepEqual(article(toutes, 'Lait e'), [['Lait entier', '500 ml', false]])
+  // Œufs : 12 + 2 (gâteau) + 1 (blanquette) + 6 + 3 + 3. Farine : 105 + 40 + 20 + 50 + 20 + 250. Lait : 300 + 200 + 600 + 100 + 500.
+  assert.deepEqual(article(toutes, 'Œufs'), [['Œufs', '27', false]])
+  assert.deepEqual(article(toutes, 'Farine'), [['Farine T55', '485 g + un peu pour le moule', false]])
+  assert.deepEqual(article(toutes, 'Lait e'), [['Lait entier', '1,7 l', false]])
   assert.deepEqual(article(toutes, 'Citron'), [['Citron', '2', false]])
   assert.deepEqual(article(toutes, 'Poireau'), [['Poireau', '250 g', false]])
   assert.deepEqual(article(toutes, 'Eau'), [])
+})
+test('fournées : cuisson et total comptent chaque fournée', () => {
+  const pour = (id, portions) => { const t = tempsPour(RECETTES.find((r) => r.id === id), portions); return [t.cuisson, t.total] }
+  assert.deepEqual(pour('croque-monsieur', 4), [[15, 17], [32, 34]])
+  assert.deepEqual(pour('croque-monsieur', 5), [[25, 29], [42, 46]]) // 2 fournées dès 5
+  assert.deepEqual(pour('croque-monsieur', 12), [[35, 41], [52, 58]])
+  assert.deepEqual(pour('saumon-four', 8), [[24, 32], [51, 59]])
+  assert.deepEqual(pour('crepes-sucrees', 1), [[6, 6], [46, 46]])
+  assert.deepEqual(pour('soupe-legumes', 8), [[39, 39], [54, 54]]) // une seule casserole : inchangé
+})
+test('quantités confirmées : courgettes de la soupe, vinaigre de la salade', () => {
+  const q = (id, i) => { const x = RECETTES.find((r) => r.id === id).ingredients.find((y) => y.id === i); return [x.quantite, x.unite] }
+  assert.deepEqual(q('soupe-legumes', 'courgettes'), [200, 'g'])
+  assert.deepEqual(q('salade-lentilles', 'vinaigre'), [30, 'ml'])
 })
 test('pâtes : la réserve affichée est celle de l’étape 4, une partie va dans la sauce', () => {
   const r = RECETTES.find((x) => x.id === 'pates-tomate-basilic')
