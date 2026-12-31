@@ -30,6 +30,8 @@ export default function Cuisine({ r, etat, maj }) {
       <progress value={n + 1} max={r.etapes.length} aria-label="Avancement" />
       <section className="etape">
         <h2>{s.titre}</h2>
+        {/* En tête : visible sans défiler, même sur un petit téléphone. */}
+        {minutes && <Minuteur key={`${cle}-${minutes}`} cle={cle} nom={s.titre} minutes={minutes} etat={etat} maj={maj} />}
         {ingredients.length > 0 && (
           <div>
             <h3>Ingrédients de l'étape</h3>
@@ -42,7 +44,6 @@ export default function Cuisine({ r, etat, maj }) {
         )}
         <p className="grand">{s.texte}</p>
         <Reperes r={r} n={n} etat={etat} maj={maj} />
-        {minutes && <Minuteur key={`${cle}-${minutes}`} cle={cle} nom={s.titre} minutes={minutes} etat={etat} maj={maj} />}
         <Case coche={coches.includes(`${n}`)} onChange={() => basculer(`${n}`)}>Étape faite</Case>
       </section>
       <div className="commandes">

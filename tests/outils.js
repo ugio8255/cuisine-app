@@ -95,6 +95,8 @@ export async function verifierHaricots(page, adresse) {
   assert.equal(await page.locator('main a[href^="https://"]').count(), 3)
   for (; n > 4; n--) await bouton('Diminuer : Portions').click()
 
+  const ecran = page.viewportSize()
+  await page.setViewportSize({ width: 360, height: 640 }) // petit téléphone
   await page.getByRole('link', { name: 'Cuisiner pas à pas' }).click()
   const etapes = [
     ['Faire tremper les haricots', '12:00:00', ['Haricots cannellini secs 300 g', 'Eau froide pour le trempage 1,5 l']],
@@ -110,13 +112,23 @@ export async function verifierHaricots(page, adresse) {
     assert.equal(await page.locator('.etape h2').textContent(), titre)
     assert.deepEqual(Object.entries(await quantites('.etape .ligne')).map((x) => x.join(' ')), ingredients, titre)
     assert.deepEqual(await page.locator('.chrono').allTextContents(), chrono ? [chrono] : [], titre)
+    if (chrono) {
+      const visible = await page.evaluate(() => document.querySelector('.minuteur').getBoundingClientRect().bottom <= document.querySelector('.commandes').getBoundingClientRect().top)
+      assert.ok(visible, `minuteur visible sans défiler : ${titre}`)
+    }
+    if (i === 0) {
+      await bouton('Démarrer').click()
+      await page.locator('.chrono', { hasText: '11:59:5' }).waitFor()
+      await bouton('Remettre à zéro').click()
+    }
     await bouton(i < 6 ? 'Suivant' : 'Terminer').click()
   }
 
+  await page.setViewportSize(ecran)
   await bouton('Ajouter aux courses').click()
   await page.getByRole('link', { name: 'Voir la liste de courses' }).click()
   await page.getByRole('heading', { name: 'Conserves' }).waitFor()
   const articles = (await page.locator('.case').allInnerTexts()).map(net)
-  assert.deepEqual(articles, ['Ail 3 gousses', 'Sauge fraîche 10 feuilles', 'Haricots cannellini secs 300 g', "Huile d'olive extra-vierge 60 ml + un filet",
+  assert.deepEqual(articles, ['Ail 3 gousses', 'Sauge fraîche 10 feuilles', 'Haricots cannellini secs 300 g', "Huile d'olive extra-vierge 60 ml + un filet pour servir",
     'Tomates pelées avec leur jus 400 g', 'Poivre noir moulu 1 g', 'Sel fin 6 g'])
 }

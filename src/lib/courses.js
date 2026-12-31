@@ -19,7 +19,7 @@ export function composerListe(selection, recettes) {
       articles.set(cle, a)
       a.facultatif &&= !!ing.facultatif
       const { quantite: q } = recalculer(ing, portions, r.portions)
-      if (!q) { a.sansQuantite.add(ing.mesure ?? 'selon le goût'); continue }
+      if (!q) { a.sansQuantite.add(ing.mesure ? [ing.mesure, ing.preparation].filter(Boolean).join(' ') : 'selon le goût'); continue }
       const u = UNITES[q.unite]
       const unite = BASE[u.famille] ?? q.unite
       a.totaux[unite] = net((a.totaux[unite] ?? 0) + q.max * (u.facteur ?? 1))

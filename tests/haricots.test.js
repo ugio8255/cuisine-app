@@ -40,3 +40,9 @@ test('courses : sans les eaux', () => {
   assert.equal(noms.length, 7)
   assert.ok(!noms.some((n) => n.startsWith('Eau')))
 })
+test('courses : une seule ligne d’huile, quantité recalculée, filet pour servir', () => {
+  for (const [portions, ml] of [[2, 30], [4, 60], [8, 120]]) {
+    const huiles = composerListe([{ id: r.id, portions }], MENU).flatMap((x) => x.articles).filter((a) => a.nom.startsWith('Huile'))
+    assert.deepEqual(huiles.map((a) => a.quantite), [`${ml} ml + un filet pour servir`])
+  }
+})
