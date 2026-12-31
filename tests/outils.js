@@ -113,6 +113,15 @@ export async function verifierRecette(page, adresse, a) {
   }
 
   await page.setViewportSize(ecran)
+  if (a.choix) { // temps selon l'épaisseur : la fiche et le minuteur suivent
+    const [critere, valeur, duree, depart] = a.choix
+    await page.getByLabel(critere).selectOption(valeur)
+    await page.locator('.mesures .duree', { hasText: net(duree) }).waitFor()
+    await page.goto(`${adresse}#/cuisine/${a.id}`)
+    for (let i = 0; !(await page.getByLabel(critere).count()); i++) { assert.ok(i < a.etapes.length); await bouton('Suivant').click() }
+    assert.equal(await page.locator('.chrono').textContent(), depart)
+    await page.goto(`${adresse}#/recette/${a.id}`)
+  }
   await bouton('Ajouter aux courses').click()
   await page.getByRole('link', { name: 'Voir la liste de courses' }).click()
   await page.locator('.case').first().waitFor()

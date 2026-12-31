@@ -31,7 +31,7 @@ for (const r of RECETTES) {
     }
     // Temps affichés = somme des étapes. Seule exception : les 30 min du poulet hors du réfrigérateur, signalées à part.
     const bornes = (d) => [d ?? 0].flat()
-    const somme = (phase) => [0, -1].map((i) => r.etapes.filter((s) => s.phase === phase).reduce((t, s) => t + bornes(s.duree).at(i), 0))
+    const somme = (phase) => [0, -1].map((i) => r.etapes.filter((s) => s.phase === phase).reduce((t, s) => t + bornes(s.regleTemps ? s.regleTemps.valeurs.flatMap((v) => v.duree) : s.duree).at(i), 0))
     const affiche = (d) => [bornes(d)[0], bornes(d).at(-1)]
     assert.deepEqual(somme('cuisson'), a.cuisson)
     assert.deepEqual(affiche(r.temps.cuisson), a.cuisson)
@@ -59,9 +59,19 @@ test('courses : bouillon de la soupe facultatif et recalculé, additionné à ce
 })
 test('courses combinées : une seule ligne d’huile, total juste', () => {
   const toutes = (portions) => RECETTES.map(({ id }) => ({ id, portions }))
-  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75, puis le double. Neutre : 30 + 30, puis le double.
-  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '330 ml + un filet pour servir', false], ['Huile neutre', '60 ml', false]])
-  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '660 ml + un filet pour servir', false], ['Huile neutre', '120 ml', false]])
+  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75 + 15 + 30, puis le double. Neutre : 30 + 30 + 20, puis le double.
+  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '375 ml + un filet pour servir', false], ['Huile neutre', '80 ml', false]])
+  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '750 ml + un filet pour servir', false], ['Huile neutre', '160 ml', false]])
+})
+test('courses combinées : œufs, farine, lait, citron et poireau sur une seule ligne', () => {
+  const toutes = RECETTES.map(({ id }) => ({ id, portions: 4 }))
+  // Œufs : 12 + 2 (gâteau) + 1 (blanquette) + 6. Farine : 105 + 40 + 20. Lait : 300 + 200.
+  assert.deepEqual(article(toutes, 'Œufs'), [['Œufs', '21', false]])
+  assert.deepEqual(article(toutes, 'Farine'), [['Farine T55', '165 g + un peu pour le moule', false]])
+  assert.deepEqual(article(toutes, 'Lait e'), [['Lait entier', '500 ml', false]])
+  assert.deepEqual(article(toutes, 'Citron'), [['Citron', '2', false]])
+  assert.deepEqual(article(toutes, 'Poireau'), [['Poireau', '250 g', false]])
+  assert.deepEqual(article(toutes, 'Eau'), [])
 })
 test('pâtes : la réserve affichée est celle de l’étape 4, une partie va dans la sauce', () => {
   const r = RECETTES.find((x) => x.id === 'pates-tomate-basilic')

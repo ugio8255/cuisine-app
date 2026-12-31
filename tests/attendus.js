@@ -12,13 +12,19 @@ const GRATIN = 'Gratin dauphinois'
 const LENTILLES = "Salade de lentilles vertes à l'échalote"
 const CURRY = 'Curry de légumes au lait de coco'
 const GATEAU = 'Gâteau au yaourt'
-const TOMATE = [HARICOTS, POIS_CHICHES, RATATOUILLE, PATES]
+const CHILI = 'Chili con carne'
+const BLANQUETTE = 'Blanquette de veau'
+const SAUMON = 'Pavés de saumon au four, citron et aneth'
+const CROQUE = 'Croque-monsieur'
+const SAUCE = 'Sauce tomate maison'
+const MOUSSE = 'Mousse au chocolat'
+const TOMATE = [HARICOTS, POIS_CHICHES, RATATOUILLE, PATES, CHILI, SAUCE]
 const POIVRE = ['0,5 g', '1 g', '1,8 g']
 
 export const ATTENDUS = [
   {
     id: 'haricots-blancs-tomate', nom: HARICOTS, categorie: 'Légumineuses et légumes secs', couvrir: 2,
-    recherches: { haricots: [HARICOTS], tomate: TOMATE },
+    recherches: { haricots: [HARICOTS, CHILI], tomate: TOMATE },
     // Pour 2, 4 et 8 personnes.
     quantites: {
       'Haricots cannellini secs': ['150 g', '300 g', '600 g'],
@@ -183,7 +189,7 @@ export const ATTENDUS = [
   },
   {
     id: 'omelette-nature-baveuse', nom: OMELETTE, categorie: 'Œufs', reference: 2,
-    recherches: { omelette: [OMELETTE], oeufs: [OMELETTE, GATEAU] },
+    recherches: { omelette: [OMELETTE], oeufs: [OMELETTE, GATEAU, MOUSSE] },
     quantites: {
       Œufs: ['6', '12', '24'],
       Beurre: ['20 g', '40 g', '80 g'],
@@ -231,7 +237,7 @@ export const ATTENDUS = [
   },
   {
     id: 'soupe-legumes', nom: SOUPE_LEGUMES, categorie: 'Soupes',
-    recherches: { 'soupe de légumes': [SOUPE, SOUPE_LEGUMES], poireau: [SOUPE_LEGUMES], carottes: [SOUPE, SOUPE_LEGUMES, LENTILLES, CURRY] },
+    recherches: { 'soupe de légumes': [SOUPE, SOUPE_LEGUMES], poireau: [SOUPE_LEGUMES, BLANQUETTE], carottes: [SOUPE, SOUPE_LEGUMES, LENTILLES, CURRY, BLANQUETTE] },
     quantites: {
       Carottes: ['100 g', '200 g', '400 g'],
       Poireau: ['75 g', '150 g', '300 g'],
@@ -410,5 +416,178 @@ export const ATTENDUS = [
       ['Tiédir et démouler', '10:00', []],
     ],
     courses: ['Beurre un peu pour le moule', 'Œufs 3', 'Yaourt nature entier 125 g', 'Farine T55 210 g + un peu pour le moule', 'Huile neutre 60 ml', 'Levure chimique 5,5 g', 'Sucre 210 g', 'Sucre vanillé ou zeste de citron facultatif 7 g', 'Sel fin 1 g'],
+  },
+  {
+    id: 'chili-con-carne', nom: CHILI, categorie: 'Viandes',
+    recherches: { chili: [CHILI], 'boeuf hache': [CHILI], 'haricots rouges': [CHILI] },
+    quantites: {
+      'Bœuf haché': ['250 g', '500 g', '1 kg'],
+      'Haricots rouges en conserve': ['240 g', '480 g', '960 g'],
+      'Tomates concassées avec leur jus': ['200 g', '400 g', '800 g'],
+      'Oignon jaune': ['75 g', '150 g', '300 g'],
+      'Poivron rouge': ['75 g', '150 g', '300 g'],
+      Ail: ['1 gousse', '2 gousses', '4 gousses'],
+      'Concentré de tomate': ['13 g', '25 g', '50 g'],
+      Eau: ['100 à 130 ml', '200 ml', '340 à 400 ml'],
+      'Huile neutre': ['10 ml', '20 ml', '40 ml'],
+      'Cumin moulu': ['2 g', '4 g', '7 g'],
+      'Paprika doux': ['1,5 g', '3 g', '5,5 g'],
+      'Origan séché': ['0,5 g', '1 g', '1,8 g'],
+      'Piment de Cayenne': ['0,3 g', '0,5 g', '0,9 g'],
+      'Sel fin': ['3 g', '6 g', '11 g'],
+      'Poivre noir moulu': POIVRE,
+    },
+    conseils: { 2: null, 4: null, 8: /davantage de fournées/ },
+    temps: ['8 min', '6 min', '1 min', '25 min', '15 min', '5 min'],
+    cuisson: [55, 55], textes: ['55 min', '1 h 15', 'cuit à cœur', 'sont des quantités de départ', '3 jours en boîte fermée', 'Congélation'],
+    sources: ['https://www.cuisineo.com/recettes/chili-con-carne.html', 'https://cequonmangecesoir.fr/recettes/chili-con-carne/'],
+    etapes: [
+      ['Préparer', null, ['Oignon jaune : 150 g', 'Poivron rouge : 150 g', 'Ail : 2 gousses', 'Haricots rouges en conserve : 480 g']],
+      ['Dorer le bœuf', '08:00', ['Huile neutre : 10 ml', 'Bœuf haché : 500 g']],
+      ['Cuire oignon et poivron', '06:00', ['Huile neutre : 10 ml', 'Oignon jaune : 150 g', 'Poivron rouge : 150 g']],
+      ['Réveiller les épices', '01:00', ['Ail : 2 gousses', 'Concentré de tomate : 25 g', 'Cumin moulu : 4 g', 'Paprika doux : 3 g', 'Origan séché : 1 g', 'Piment de Cayenne : 0,5 g']],
+      ['Mijoter à demi couvert', '25:00', ['Tomates concassées avec leur jus : 400 g', 'Eau : 200 ml', 'Bœuf haché : 500 g', 'Sel fin : 6 g', 'Poivre noir moulu : 1 g']],
+      ['Ajouter les haricots', '15:00', ['Haricots rouges en conserve : 480 g']],
+      ['Laisser reposer', '05:00', []],
+    ],
+    courses: ['Ail 2 gousses', 'Oignon jaune 150 g', 'Poivron rouge 150 g', 'Bœuf haché 500 g', 'Huile neutre 20 ml', 'Concentré de tomate 25 g', 'Haricots rouges en conserve 480 g', 'Tomates concassées avec leur jus 400 g',
+      'Cumin moulu 4 g', 'Origan séché 1 g', 'Paprika doux 3 g', 'Piment de Cayenne 0,5 g', 'Poivre noir moulu 1 g', 'Sel fin 6 g'],
+  },
+  {
+    id: 'blanquette-veau', nom: BLANQUETTE, categorie: 'Plats mijotés',
+    recherches: { blanquette: [BLANQUETTE], veau: [BLANQUETTE], champignons: [BLANQUETTE] },
+    quantites: {
+      'Veau à blanquette': ['400 g', '800 g', '1,6 kg'],
+      Carottes: ['100 g', '200 g', '400 g'],
+      Poireau: ['50 g', '100 g', '200 g'],
+      'Oignon jaune': ['50 g', '100 g', '200 g'],
+      'Clous de girofle': ['1', '2', '4'],
+      'Céleri branche': ['25 g', '50 g', '100 g'],
+      'Bouquet garni': ['1', '1', '2'],
+      Eau: ['0,75 à 0,98 l', '1,5 l', '2,55 à 3 l'],
+      'Champignons de Paris': ['125 g', '250 g', '500 g'],
+      Beurre: ['30 g', '60 g', '120 g'],
+      Farine: ['20 g', '40 g', '80 g'],
+      'Bouillon de cuisson filtré': ['300 ml', '600 ml', '1,2 l'],
+      'Crème liquide entière': ['100 ml', '200 ml', '400 ml'],
+      "Jaune d'œuf": ['1', '1', '2'],
+      'Jus de citron': ['7,5 ml', '15 ml', '30 ml'],
+      'Sel fin': ['4 g', '8 g', '14 g'],
+      'Poivre noir moulu': POIVRE,
+    },
+    temps: ['2 min', '1 h 30', '8 min', '2 min', '5 min', '5 min'],
+    cuisson: [107, 107], textes: ['1 h 47', '2 h 17', 'Gluten, Œufs, Lait, Céleri', 'petit frémissement', 'hors du feu', '48 heures en boîte fermée', 'sont des quantités de départ'],
+    sources: ['https://lesptitsplatsdelaure.com/2026/12/23/blanquette-de-veau-traditionnelle/', 'https://cuisine-en-seine.fr/la-recette-facile-de-la-blanquette-de-veau-traditionnelle'],
+    etapes: [
+      ['Blanchir le veau', '02:00', ['Veau à blanquette : 800 g']],
+      ['Mijoter à couvert', '1:30:00', ['Veau à blanquette : 800 g', 'Carottes : 200 g', 'Poireau : 100 g', 'Oignon jaune : 100 g', 'Clous de girofle : 2', 'Céleri branche : 50 g', 'Bouquet garni : 1', 'Eau : 1,5 l', 'Sel fin : 8 g']],
+      ['Cuire les champignons', '08:00', ['Beurre : 20 g', 'Champignons de Paris : 250 g']],
+      ['Filtrer le bouillon', null, ['Bouillon de cuisson filtré : 600 ml']],
+      ['Préparer le roux blanc', '02:00', ['Beurre : 40 g', 'Farine : 40 g']],
+      ['Mouiller et épaissir', '05:00', ['Bouillon de cuisson filtré : 600 ml']],
+      ['Lier hors du feu', null, ['Crème liquide entière : 200 ml', "Jaune d'œuf : 1", 'Jus de citron : 15 ml', 'Poivre noir moulu : 1 g']],
+      ['Réunir et laisser reposer', '05:00', ['Veau à blanquette : 800 g', 'Champignons de Paris : 250 g']],
+    ],
+    courses: ['Bouquet garni 1', 'Carottes 200 g', 'Céleri branche 50 g', 'Champignons de Paris 250 g', 'Jus de citron 15 ml', 'Oignon jaune 100 g', 'Poireau 100 g', 'Veau à blanquette 800 g',
+      'Beurre 60 g', 'Crème liquide entière 200 ml', 'Œufs 1', 'Farine T55 40 g', 'Clous de girofle 2', 'Poivre noir moulu 1 g', 'Sel fin 8 g'],
+  },
+  {
+    id: 'saumon-four', nom: SAUMON, categorie: 'Poissons',
+    recherches: { saumon: [SAUMON], aneth: [SAUMON] },
+    quantites: {
+      'Pavés de saumon avec peau': ['2', '4', '8'],
+      Citron: ['½', '1', '2'],
+      "Huile d'olive": ['7,5 ml', '15 ml', '30 ml'],
+      'Aneth frais': ['5 g', '10 g', '20 g'],
+      'Sel fin': ['2 g', '4 g', '7 g'],
+      'Poivre noir moulu': ['0,3 g', '0,5 g', '0,9 g'],
+    },
+    choix: ['Épaisseur des pavés', '3,5 cm', '15 min à 16 min', '15:00'],
+    temps: ['15 min', '12 min', '2 min'],
+    cuisson: [12, 16], textes: ["12 min à 16 min selon l'épaisseur", '39 min à 43 min', 'Poissons', '50 à 55 °C à cœur', '24 heures en boîte fermée', 'sont des quantités de départ'],
+    sources: ['https://cequonmangecesoir.fr/recettes/saumon-au-four/', 'https://www.platetrecette.fr/pave-de-saumon-au-four/'],
+    etapes: [
+      ['Tempérer le saumon', '15:00', ['Pavés de saumon avec peau : 4']],
+      ['Assaisonner', null, ['Pavés de saumon avec peau : 4', "Huile d'olive : 15 ml", 'Sel fin : 4 g', 'Poivre noir moulu : 0,5 g', 'Citron : 1']],
+      ['Cuire au four', '12:00', []],
+      ['Laisser reposer', '02:00', []],
+      ['Finir et servir', null, ['Citron : 1', 'Aneth frais : 10 g']],
+    ],
+    courses: ['Aneth frais 10 g', 'Citron 1', 'Pavés de saumon avec peau 4', "Huile d'olive 15 ml", 'Poivre noir moulu 0,5 g', 'Sel fin 4 g'],
+  },
+  {
+    id: 'croque-monsieur', nom: CROQUE, categorie: 'Plats rapides',
+    recherches: { croque: [CROQUE], jambon: [CROQUE], emmental: [CROQUE] },
+    quantites: {
+      'Pain de mie': ['4 tranches', '8 tranches', '16 tranches'],
+      'Jambon blanc': ['2 tranches', '4 tranches', '8 tranches'],
+      'Emmental râpé': ['60 g', '120 g', '240 g'],
+      Beurre: ['20 g', '40 g', '80 g'],
+      Lait: ['100 ml', '200 ml', '400 ml'],
+      Farine: ['10 g', '20 g', '40 g'],
+      'Muscade râpée': ['0,3 g', '0,5 g', '0,9 g'],
+      'Sel fin': ['1 g', '2 g', '3,5 g'],
+      'Poivre noir moulu': ['0,3 g', '0,5 g', '0,9 g'],
+    },
+    conseils: { 2: null, 4: null, 8: /cuire en 2 fois, 4 portions au plus/ },
+    temps: ['5 min', '10 min à 12 min', '2 min'],
+    cuisson: [15, 17], textes: ['15 min à 17 min', '32 min à 34 min', 'Gluten, Lait', 'à consommer aussitôt', 'sont des quantités de départ'],
+    sources: ['https://cequonmangecesoir.fr/recettes/croque-monsieur/', 'https://www.cuisineo.com/recettes/croque-monsieur.html'],
+    etapes: [
+      ['Préparer la béchamel', ['02:00', '03:00'], ['Beurre : 20 g', 'Farine : 20 g', 'Lait : 200 ml', 'Muscade râpée : 0,5 g', 'Sel fin : 2 g', 'Poivre noir moulu : 0,5 g']],
+      ['Monter les croques', null, ['Beurre : 20 g', 'Pain de mie : 8 tranches', 'Jambon blanc : 4 tranches', 'Emmental râpé : 120 g']],
+      ['Cuire au four', '10:00', []],
+      ['Laisser reposer', '02:00', []],
+    ],
+    courses: ['Jambon blanc 4 tranches', 'Beurre 40 g', 'Emmental râpé 120 g', 'Lait entier 200 ml', 'Farine T55 20 g', 'Muscade râpée 0,5 g', 'Poivre noir moulu 0,5 g', 'Sel fin 2 g', 'Pain de mie 8 tranches'],
+  },
+  {
+    id: 'sauce-tomate', nom: SAUCE, categorie: 'Bases et sauces',
+    recherches: { 'sauce tomate': [SAUCE], 'tomates pelees': [HARICOTS, PATES, SAUCE] },
+    quantites: {
+      'Tomates pelées avec leur jus': ['400 g', '800 g', '1,6 kg'],
+      'Oignon jaune': ['50 g', '100 g', '200 g'],
+      Ail: ['1 gousse', '2 gousses', '4 gousses'],
+      "Huile d'olive": ['15 ml', '30 ml', '60 ml'],
+      'Sel fin': ['3 g', '6 g', '11 g'],
+      'Poivre noir moulu': POIVRE,
+      Sucre: ['2,5 g', '5 g', '10 g'],
+      'Basilic frais': ['5 g', '10 g', '20 g'],
+    },
+    conseils: { 2: /réduit plus vite/, 4: null, 8: /réduit plus lentement : prolonger/ },
+    temps: ['5 min', '1 min', '25 min à 30 min'],
+    cuisson: [31, 36], textes: ['31 min à 36 min', '41 min à 46 min', 'végétalien', 'environ 600 ml', 'nappe la cuillère', '4 jours en boîte fermée', '3 mois', 'sont des quantités de départ'],
+    sources: ['https://100g.fr/recettes/sauce-tomate/', 'https://www.annacuisine.com/sauce-tomate-maison-facile-recette-authentique/'],
+    etapes: [
+      ['Préparer', null, ['Oignon jaune : 100 g', 'Ail : 2 gousses', 'Tomates pelées avec leur jus : 800 g']],
+      ["Faire suer l'oignon", '05:00', ["Huile d'olive : 30 ml", 'Oignon jaune : 100 g']],
+      ["Ajouter l'ail", '01:00', ['Ail : 2 gousses']],
+      ['Mijoter à découvert', '25:00', ['Tomates pelées avec leur jus : 800 g', 'Sel fin : 6 g', 'Poivre noir moulu : 1 g']],
+      ['Goûter et finir', null, ['Sucre : 5 g', 'Basilic frais : 10 g']],
+    ],
+    courses: ['Ail 2 gousses', 'Basilic frais facultatif 10 g', 'Oignon jaune 100 g', "Huile d'olive 30 ml", 'Sucre facultatif 5 g', 'Tomates pelées avec leur jus 800 g', 'Poivre noir moulu 1 g', 'Sel fin 6 g'],
+  },
+  {
+    id: 'mousse-chocolat', nom: MOUSSE, categorie: 'Desserts',
+    recherches: { mousse: [MOUSSE], chocolat: [MOUSSE] },
+    quantites: {
+      'Chocolat noir': ['100 g', '200 g', '400 g'],
+      Œufs: ['3', '6', '12'],
+      Sucre: ['15 g', '30 g', '60 g'],
+      'Sel fin': ['0,5 g', '1 g', '1,8 g'],
+      Beurre: ['15 g', '30 g', '60 g'],
+    },
+    temps: ['5 min', '5 min à 10 min', '4 h'],
+    cuisson: [5, 5], textes: ['5 min au bain-marie', '4 h 05 à 4 h 10', '4 h 30 à 4 h 35', 'Lait (ingrédient facultatif)', '48 heures au plus', 'dans les 24 heures', 'Ne pas congeler', 'arrondis à l\'unité', 'femmes enceintes'],
+    sources: ['https://cequonmangecesoir.fr/recettes/mousse-au-chocolat/', 'https://mariefoodtips.com/mousses-au-chocolat-traditionnelle/'],
+    etapes: [
+      ['Fondre le chocolat', '05:00', ['Chocolat noir : 200 g', 'Beurre : 30 g']],
+      ['Laisser tiédir', '05:00', []],
+      ['Ajouter les jaunes', null, ['Œufs : 6']],
+      ['Monter les blancs', null, ['Œufs : 6', 'Sel fin : 1 g', 'Sucre : 30 g']],
+      ['Mélanger', null, []],
+      ['Réfrigérer', '4:00:00', []],
+    ],
+    courses: ['Beurre facultatif 30 g', 'Œufs 6', 'Chocolat noir 200 g', 'Sucre 30 g', 'Sel fin 1 g'],
   },
 ]

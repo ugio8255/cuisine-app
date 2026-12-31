@@ -21,7 +21,8 @@ test('catégories initiales, sans doublon', () => {
 test('menu réel : exactement les recettes prévues', () => {
   assert.deepEqual(MENU.map((r) => r.id), ['haricots-blancs-tomate', 'pois-chiches-tomate-epices',
     'soupe-pois-casses', 'ratatouille', 'pates-tomate-basilic', 'omelette-nature-baveuse', 'riz-pilaf',
-    'soupe-legumes', 'poulet-roti', 'gratin-dauphinois', 'salade-lentilles', 'curry-legumes-coco', 'gateau-yaourt'])
+    'soupe-legumes', 'poulet-roti', 'gratin-dauphinois', 'salade-lentilles', 'curry-legumes-coco', 'gateau-yaourt',
+    'chili-con-carne', 'blanquette-veau', 'saumon-four', 'croque-monsieur', 'sauce-tomate', 'mousse-chocolat'])
 })
 test('recettes réelles : complètes, sourcées, identifiants uniques', () => {
   for (const r of RECETTES) assert.deepEqual(defauts(r), [], r.id)
