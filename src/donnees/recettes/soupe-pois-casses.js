@@ -6,7 +6,7 @@ export default {
   categories: ['soupes'],
   etiquettes: ['pois cassés', 'soupe', 'légumineuse', 'végétalien'],
   portions: 4,
-  temps: { preparation: 15, cuisson: [50, 65], repos: 0 },
+  temps: { preparation: 15, cuisson: [51, 66], repos: 5 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: true, sansLactose: true },
   ustensiles: ['Passoire fine', 'Grande casserole ou cocotte', 'Cuillère en bois', 'Mixeur plongeant'],

@@ -33,7 +33,7 @@ export const ATTENDUS = [
       'Poivre noir moulu': ['0,5 g', '1 g', '1,8 g'],
     },
     temps: ['12 h', '10 min', '1 h 20 à 1 h 50', '2 min à 3 min', '5 min', '15 min à 25 min'],
-    textes: ['sont des points de départ'],
+    cuisson: [112, 153], textes: ['1 h 52 à 2 h 33', '14 h 07 à 14 h 48', 'sont des points de départ'],
     sources: ['https://www.ortosanfrediano.com/fagioli-all-uccelletto-ricetta/', 'https://www.soniaperonaci.it/fagioli-alluccelletto/',
       'https://www.lacuisinedujardin.com/recette/cuire-legumineuses-seches-trempage-temps-cuisson'],
     etapes: [
@@ -72,7 +72,7 @@ export const ATTENDUS = [
       'Coriandre fraîche': ['5 g', '10 g', '20 g'],
     },
     temps: ['12 h', '10 min', '50 min à 1 h 20', '8 min à 10 min', '8 min à 10 min', '20 min', '5 min'],
-    textes: ['sont des quantités de départ', '1 h 30 à 2 h 10', 'végétalien', 'Ne pas raccourcir cette ébullition', "par 200 ml d'eau", 'environ 600 g de pois chiches cuits', 'Aucun des 14 allergènes', "Vérifier l'étiquette des épices"],
+    cuisson: [96, 130], textes: ['sont des quantités de départ', '1 h 36 à 2 h 10', '12 h 05', '14 h 01 à 14 h 35', 'végétalien', 'Ne pas raccourcir cette ébullition', "par 200 ml d'eau", 'environ 600 g de pois chiches cuits', 'Aucun des 14 allergènes', "Vérifier l'étiquette des épices"],
     sources: ['https://www.mccormick.com/blogs/gourmet-recipes/chana-masala',
       'https://www.lacuisinedufarfadet.fr/carnet-du-farfadet/chana-masala-comment-mijoter-des-pois-chiches-a-l-indienne-sans-alcool/',
       'https://gustant.fr/blogs/carnet-ingredients/pois-chiche'],
@@ -107,7 +107,7 @@ export const ATTENDUS = [
       'Poivre noir moulu': POIVRE,
     },
     temps: ['6 min', '45 min à 1 h', '5 min'],
-    textes: ['50 min à 1 h 05', 'végétalien', 'Aucun trempage', 'sont des quantités de départ', 'Céleri (ingrédient facultatif)', '3 jours au plus'],
+    cuisson: [51, 66], textes: ['51 min à 1 h 06', '1 h 11 à 1 h 26', 'végétalien', 'Aucun trempage', 'sont des quantités de départ', 'Céleri (ingrédient facultatif)', '3 jours au plus'],
     sources: ['https://academieculinairedefrance.com/soupe-pois-casses', 'https://3bnutrition.fr/recettes-du-quotidien/soupe-pois-casses/'],
     etapes: [
       ['Trier et rincer', null, ['Pois cassés secs : 250 g']],
@@ -137,7 +137,7 @@ export const ATTENDUS = [
       'Basilic frais': ['5 g', '10 g', '20 g'],
     },
     temps: ['6 min à 8 min', '5 min', '9 min', '10 min', '30 min', '10 min'],
-    textes: ['végétalien', 'sont des quantités de départ', 'Aucun des 14 allergènes', '3 jours au plus', 'environ 600 g de tomates concassées'],
+    cuisson: [70, 72], textes: ['1 h 10 à 1 h 12', '1 h 35 à 1 h 37', 'végétalien', 'sont des quantités de départ', 'Aucun des 14 allergènes', '3 jours au plus', 'environ 600 g de tomates concassées'],
     sources: ['https://www.plat-equilibre.com/recette/ratatouille/', 'https://espace.rotisseurpro.fr/recettes/ratatouille'],
     etapes: [
       ['Couper les légumes', null, ['Aubergines : 500 g', 'Courgettes : 600 g', 'Poivrons rouge et jaune : 300 g', 'Oignon jaune : 150 g', 'Tomates mûres : 600 g']],
@@ -168,7 +168,7 @@ export const ATTENDUS = [
       'Parmesan râpé': ['20 g', '40 g', '80 g'],
     },
     temps: ['2 min', '18 min à 20 min', '1 min'],
-    textes: ['25 min à 30 min', 'Gluten, Lait (ingrédient facultatif)', 'végétalien sans le parmesan', 'sont des quantités de départ', '2 jours en boîte fermée', 'Ne pas rincer les pâtes'],
+    cuisson: [21, 23], textes: ['21 min à 23 min', '31 min à 33 min', 'pendant que la sauce mijote', 'Gluten, Lait (ingrédient facultatif)', 'végétalien sans le parmesan', 'sont des quantités de départ', '2 jours en boîte fermée', 'Ne pas rincer les pâtes'],
     sources: ['https://restaurant-lagrume.fr/pates-tomate-basilic-bien-liees/', 'https://simmerhaven.com/recipes/tomato-basil-pasta/'],
     etapes: [
       ["Préparer l'ail et les tomates", null, ['Ail : 2 gousses', 'Tomates pelées avec leur jus : 800 g']],
@@ -192,7 +192,7 @@ export const ATTENDUS = [
       'Ciboulette ou persil': ['5 g', '10 g', '20 g'],
     },
     temps: ['20 s', '1 min à 1 min 30', '30 s'],
-    textes: ['2 min à 3 min par omelette', 'cuire en 2 fois, 1 portion au plus', 'Œufs, Lait', 'sont des quantités de départ', 'Ne se conserve pas', 'couvrir la poêle 1 min'],
+    cuisson: [1.5, 2], textes: ['1 min 30 à 2 min par omelette', '8 min à 9 min', 'cuire en 2 fois, 1 portion au plus', 'Œufs, Lait', 'sont des quantités de départ', 'Ne se conserve pas', 'couvrir la poêle 1 min'],
     sources: ['https://gustant.fr/blogs/recettes-saison/omelette', 'https://cequonmangecesoir.fr/recettes/omelette/'],
     etapes: [
       ['Battre les œufs', '00:20', ['Œufs : 6', 'Sel fin : 2 g', 'Poivre noir moulu : 0,5 g']],
@@ -217,7 +217,7 @@ export const ATTENDUS = [
       'Poivre noir moulu': POIVRE,
     },
     temps: ['3 min', '2 min', '15 min à 18 min', '10 min'],
-    textes: ['20 min à 25 min', 'Possibles selon le produit choisi : Gluten, Céleri', "environ 30 ml d'huile d'olive", 'sont des quantités de départ', 'À consommer sous 24 h', '1,5 volume de liquide'],
+    cuisson: [20, 23], textes: ['20 min à 23 min', '40 min à 43 min', 'Possibles selon le produit choisi : Gluten, Céleri', "environ 30 ml d'huile d'olive", 'sont des quantités de départ', 'À consommer sous 24 h', '1,5 volume de liquide'],
     sources: ['https://aux-petits-chandeliers.fr/recette-riz-pilaf/', 'https://ouichefacademy.com/blog/bien-cuire-le-riz'],
     etapes: [
       ['Rincer le riz', null, ['Riz basmati ou long grain : 250 g', 'Bouillon de légumes : 375 ml']],
@@ -277,7 +277,7 @@ export const ATTENDUS = [
     },
     conseils: { 2: /demi-poulet ou des cuisses/, 4: null, 8: /deux poulets pour 8, chacun contrôlé à la sonde/ },
     temps: ['30 min', '1 h 10', '5 min à 10 min', '15 min'],
-    textes: ['1 h 20', '375 g cru par personne', 'au moins 74 °C', 'Ne pas le rincer', 'dans les 2 heures', '3 jours au plus', 'sont des quantités de départ'],
+    cuisson: [75, 80], textes: ['1 h 15 à 1 h 20', '1 h 45 à 1 h 50', '375 g cru par personne', 'au moins 74 °C', 'Ne pas le rincer', 'dans les 2 heures', '3 jours au plus', 'sont des quantités de départ'],
     sources: ['https://www.cuisineo.com/recettes/poulet-roti.html', 'https://www.tastygourmandise.com/recettes/poulet-roti-au-four/'],
     etapes: [
       ['Sortir et sécher le poulet', '30:00', ['Poulet prêt à cuire : 1,5 kg']],

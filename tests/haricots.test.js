@@ -12,7 +12,7 @@ test('haricots : au menu, dans sa catégorie, trois sources', () => {
   assert.deepEqual(filtrer(MENU, { categorie: 'legumes-secs', recherche: 'haricots tomate' }).map((x) => x.id), ['haricots-blancs-tomate'])
   assert.deepEqual(r.categories, ['legumes-secs'])
   assert.equal(r.sources.length, 3)
-  assert.deepEqual(plageTotale(r), [845, 885])
+  assert.deepEqual(plageTotale(r), [847, 888])
 })
 test('haricots : eaux en fourchette, jamais multipliées', () => {
   assert.deepEqual([calc('eau-trempage', 8), calc('eau-cuisson', 8)].map((q) => [q.min, q.max]), [[2.55, 3], [3.4, 4]])

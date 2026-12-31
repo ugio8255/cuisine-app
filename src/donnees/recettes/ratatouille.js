@@ -6,7 +6,7 @@ export default {
   categories: ['legumes'],
   etiquettes: ['végétalien', 'cuisine provençale'],
   portions: 4,
-  temps: { preparation: 25, cuisson: 60, repos: 0 },
+  temps: { preparation: 25, cuisson: [70, 72], repos: 0 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: true, sansLactose: true },
   ustensiles: ['Couteau et planche', 'Grande poêle', 'Cocotte avec couvercle', 'Cuillère en bois'],

@@ -4,7 +4,7 @@ export default {
   categories: ['legumes-secs'],
   etiquettes: ['cuisine toscane', 'cannellini'],
   portions: 4,
-  temps: { preparation: 15, cuisson: [110, 150], repos: 720 },
+  temps: { preparation: 15, cuisson: [112, 153], repos: 720 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: true, sansLactose: true },
   ustensiles: ['Grand saladier', 'Passoire', 'Grande casserole ou cocotte', 'Sauteuse large ou cocotte basse', 'Cuillère en bois', 'Louche'],

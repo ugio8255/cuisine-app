@@ -29,11 +29,13 @@ for (const r of RECETTES) {
       const chronos = r.etapes.map((s) => minuteursEtape(s, { portions, reference: r.portions }).length)
       assert.deepEqual(chronos, a.etapes.map(([, c]) => [c ?? []].flat().length))
     }
-    if (a.cuisson) {
-      const somme = [0, 1].map((i) => r.etapes.filter((s) => s.phase === 'cuisson').reduce((t, s) => t + [s.duree ?? 0, s.duree ?? 0].flat().at(i ? -1 : 0), 0))
-      assert.deepEqual(somme, a.cuisson, 'somme des étapes')
-      assert.deepEqual([r.temps.cuisson, r.temps.cuisson].flat().filter((_, i, l) => i === 0 || i === l.length - 1), a.cuisson, 'temps affiché')
-    }
+    // Temps affichés = somme des étapes. Seule exception : les 30 min du poulet hors du réfrigérateur, signalées à part.
+    const bornes = (d) => [d ?? 0].flat()
+    const somme = (phase) => [0, -1].map((i) => r.etapes.filter((s) => s.phase === phase).reduce((t, s) => t + bornes(s.duree).at(i), 0))
+    const affiche = (d) => [bornes(d)[0], bornes(d).at(-1)]
+    assert.deepEqual(somme('cuisson'), a.cuisson)
+    assert.deepEqual(affiche(r.temps.cuisson), a.cuisson)
+    assert.deepEqual(somme('repos').map((x) => x - (r.id === 'poulet-roti' ? 30 : 0)), affiche(r.temps.repos))
     // Chaque durée donnée a son minuteur.
     for (const s of r.etapes) assert.ok(!s.duree || s.minuteur || s.minuteurs, s.titre)
     // Un ingrédient réparti entre étapes ne tombe jamais à zéro.

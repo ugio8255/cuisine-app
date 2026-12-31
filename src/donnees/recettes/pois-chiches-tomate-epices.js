@@ -6,7 +6,7 @@ export default {
   categories: ['legumes-secs'],
   etiquettes: ['végétalien', 'cuisine indienne'],
   portions: 4,
-  temps: { preparation: 20, cuisson: [90, 130], repos: 720 },
+  temps: { preparation: 20, cuisson: [96, 130], repos: 725 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: true, sansLactose: true },
   ustensiles: ['Grand saladier', 'Passoire', 'Grande casserole', 'Sauteuse large ou cocotte', 'Écumoire', 'Râpe', 'Cuillère en bois'],

@@ -6,7 +6,7 @@ export default {
   categories: ['cereales'],
   etiquettes: ['riz', 'accompagnement', 'pâtes et riz'],
   portions: 4,
-  temps: { preparation: 10, cuisson: [20, 25], repos: 10 },
+  temps: { preparation: 10, cuisson: [20, 23], repos: 10 },
   difficulte: 'facile',
   // Sans gluten seulement avec de l'eau ou un bouillon certifié : non annoncé.
   regimes: { vegetarien: true, sansGluten: false, sansLactose: false },

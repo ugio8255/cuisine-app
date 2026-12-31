@@ -6,7 +6,7 @@ export default {
   categories: ['pates-riz'],
   etiquettes: ['cuisine italienne', 'végétalien sans le parmesan'],
   portions: 4,
-  temps: { preparation: 10, cuisson: [25, 30], repos: 0 },
+  temps: { preparation: 10, cuisson: [21, 23], precision: '(les pâtes cuisent pendant que la sauce mijote)', repos: 0 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: false, sansLactose: false },
   ustensiles: ['Grande casserole', 'Sauteuse large', 'Passoire', 'Fourchette', 'Louche ou verre doseur'],

@@ -7,7 +7,7 @@ export default {
   etiquettes: ['rapide'],
   portions: 2,
   // Total pour les deux omelettes de la recette de référence, cuites l'une après l'autre.
-  temps: { preparation: 5, cuisson: [2, 3], precision: 'par omelette', repos: 0, total: [9, 11] },
+  temps: { preparation: 5, cuisson: [1.5, 2], precision: 'par omelette', repos: 0, total: [8, 9] },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: true, sansLactose: false },
   ustensiles: ['Poêle antiadhésive de 24 cm', 'Bol', 'Fourchette', 'Spatule souple'],

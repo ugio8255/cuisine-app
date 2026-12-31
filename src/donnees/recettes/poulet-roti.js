@@ -6,7 +6,7 @@ export default {
   categories: ['volailles'],
   etiquettes: ['plat du dimanche'],
   portions: 4,
-  temps: { preparation: 15, cuisson: 80, repos: 15 },
+  temps: { preparation: 15, cuisson: [75, 80], repos: 15 },
   difficulte: 'facile',
   regimes: { vegetarien: false, sansGluten: true, sansLactose: false },
   ustensiles: ['Plat à four à la taille du poulet', 'Thermomètre à sonde', 'Papier absorbant', 'Cuillère pour arroser', 'Planche et couteau à découper'],
