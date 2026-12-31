@@ -74,6 +74,10 @@ export const UNITES = {
 export const NOMS_COURSES = {
   'Huile d\'olive extra-vierge': 'Huile d\'olive',
   'Huile neutre ou d\'olive': 'Huile d\'olive',
+  'Huile de colza ou d\'olive': 'Huile d\'olive',
+  'Persil plat ou ciboulette': 'Ciboulette ou persil',
+  'Pâte de curry jaune ou rouge': 'Pâte de curry sans poisson ni crevettes',
+  'Eau ou bouillon de légumes': 'Bouillon de légumes (ou eau)',
   'Bouillon de légumes': 'Bouillon de légumes (ou eau)',
   'Eau ou bouillon de légumes peu salé': 'Bouillon de légumes (ou eau)',
 }

@@ -40,8 +40,10 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 | `ingredients`, `etapes` | voir plus bas |
 | `substitutions` | `{ ingredient, par, limites, allergenes }`, avec `quantite` et `unite` si le poids change |
 | `variantes` | `{ nom, texte }` |
-| `conservation` | `{ refrigerateur, congelation, rechauffage }` |
+| `conservation` | `{ temperatureAmbiante, refrigerateur, congelation, rechauffage }` |
 | `capacites` | `{ nom, type: 'recipient' ou 'fournees', portionsMax, note }`, pour les avertissements |
+| `moule` | `{ nom, diametre }` ou `{ nom, longueur, largeur }` en cm, et `note` : taille conseillée à épaisseur égale quand les portions changent |
+| `conseilsPortions` | `[{ min, max, texte }]`, par exemple deux poulets pour 8 |
 | `legumesSecs` | `{ variete, trempage, rincage, cuisson, sel, acides, signes }`, tous remplis si présent |
 | `sources` | `{ titre, auteur, url }` en https, ou `reference` pour un livre |
 | `statut` | `a-valider` ou `validee` |
@@ -65,7 +67,7 @@ Le même ingrédient doit porter le même `nom` d'une recette à l'autre pour s'
 
 ### Étape
 
-`titre`, `texte`, `phase` (`preparation`, `cuisson`, `repos`), `ingredients`, `duree` (minutes ou `[min, max]`), `temperature` (`{ valeur, lieu }` en °C), `minuteur` (`true` ou minutes) ou `minuteurs` (`[{ nom, duree }]` si l'étape enchaîne plusieurs temps), `signe`, `regleTemps`.
+`titre`, `texte`, `phase` (`preparation`, `cuisson`, `repos`), `ingredients`, `duree` (minutes ou `[min, max]`), `temperature` (`{ valeur, lieu }` en °C), `minuteur` (`true` ou minutes) ou `minuteurs` (`[{ nom, duree }]` si l'étape enchaîne plusieurs temps), `signe`, `regleTemps`, `recipient: true` pour rappeler à cette étape les conseils de moule et de portions.
 
 Dans `ingredients`, un identifiant reprend la quantité totale. Pour un ingrédient réparti sur plusieurs étapes : `{ id, quantite }` pour une part, `{ id, solde: true }` pour ce qui reste, `{ id, mention }` pour une simple précision.
 

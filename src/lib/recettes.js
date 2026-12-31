@@ -82,6 +82,8 @@ export function defauts(r, categories = CATEGORIES) {
   for (const c of liste(r.capacites)) {
     exiger(texte(c.nom) && positif(c.portionsMax) && ['recipient', 'fournees'].includes(c.type), 'capacité invalide')
   }
+  exiger(liste(r.conseilsPortions).every((c) => texte(c.texte) && (c.min != null || c.max != null)), 'conseil de portions invalide')
+  exiger(!r.moule || (texte(r.moule.nom) && texte(r.moule.note) && (positif(r.moule.diametre) || (positif(r.moule.longueur) && positif(r.moule.largeur)))), 'moule invalide')
   exiger(!r.legumesSecs || Object.keys(CHAMPS_LEGUMES_SECS).every((k) => texte(r.legumesSecs[k])), 'légumes secs : champs incomplets')
   return e
 }

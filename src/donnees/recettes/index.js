@@ -7,5 +7,11 @@ import ratatouille from './ratatouille.js'
 import patesTomateBasilic from './pates-tomate-basilic.js'
 import omeletteNatureBaveuse from './omelette-nature-baveuse.js'
 import rizPilaf from './riz-pilaf.js'
+import soupeLegumes from './soupe-legumes.js'
+import pouletRoti from './poulet-roti.js'
+import gratinDauphinois from './gratin-dauphinois.js'
+import saladeLentilles from './salade-lentilles.js'
+import curryLegumesCoco from './curry-legumes-coco.js'
+import gateauYaourt from './gateau-yaourt.js'
 
-export const RECETTES = [haricotsBlancsTomate, poisChichesTomateEpices, soupePoisCasses, ratatouille, patesTomateBasilic, omeletteNatureBaveuse, rizPilaf]
+export const RECETTES = [haricotsBlancsTomate, poisChichesTomateEpices, soupePoisCasses, ratatouille, patesTomateBasilic, omeletteNatureBaveuse, rizPilaf, soupeLegumes, pouletRoti, gratinDauphinois, saladeLentilles, curryLegumesCoco, gateauYaourt]

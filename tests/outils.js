@@ -69,7 +69,7 @@ export async function verifierRecette(page, adresse, a) {
   await cartes.getByText(a.nom, { exact: true }).click()
   await page.getByRole('heading', { name: 'Ingrédients', exact: true }).waitFor()
 
-  const temps = async () => (await page.locator('.mesures').allInnerTexts()).map((t) => net(t).replace(' · à surveiller', ''))
+  const temps = async () => (await page.locator('.mesures .duree').allInnerTexts()).map((t) => net(t).replace(' · à surveiller', ''))
   const ref = a.reference ?? 4
   let n = ref
   const essais = [2, 4, 8].map((p, i) => [i, p]).sort((x, y) => (y[1] === ref) - (x[1] === ref)) // référence d'abord
@@ -78,11 +78,15 @@ export async function verifierRecette(page, adresse, a) {
     for (; n < portions; n++) await bouton('Augmenter : Portions').click()
     assert.deepEqual(await lire('.lignes li'), Object.entries(a.quantites).map(([nom, q]) => `${nom.replace(/ \(.*/, '')} : ${q[rang]}`), `${portions} personnes`)
     assert.deepEqual(await temps(), a.temps, `temps pour ${portions}`)
+    const avis = page.locator('.avis', { hasText: 'Récipient et cuisson' })
+    if (a.conseils?.[portions]) assert.match(net(await avis.innerText()), a.conseils[portions])
+    else if (a.conseils) assert.equal(await avis.count(), 0)
   }
   assert.equal(await page.getByText('couvrir largement').count(), a.couvrir ?? 0)
   await page.getByRole('heading', { name: 'Points de vigilance' }).waitFor()
   assert.deepEqual(await page.locator('main a[href^="https://"]').evaluateAll((l) => l.map((x) => x.href)), a.sources)
   for (; n > ref; n--) await bouton('Diminuer : Portions').click()
+  for (; n < ref; n++) await bouton('Augmenter : Portions').click()
   for (const t of a.textes) await page.getByText(t).first().waitFor()
 
   const ecran = page.viewportSize()
@@ -144,11 +148,11 @@ export async function verifierEnsemble(page, adresse) {
   assert.equal(await bouton('Favori : Pâtes à la tomate et au basilic').getAttribute('aria-pressed'), 'true')
   await page.getByRole('link', { name: 'Voir la liste de courses' }).click()
   await bouton('Diminuer : Portions : Pâtes à la tomate et au basilic').click()
-  for (const nom of ["Haricots blancs à la tomate (fagioli all'uccelletto)", 'Pois chiches mijotés à la tomate et aux épices (chana masala)', 'Soupe de pois cassés', 'Ratatouille', 'Riz pilaf']) {
+  for (const nom of ["Haricots blancs à la tomate (fagioli all'uccelletto)", 'Pois chiches mijotés à la tomate et aux épices (chana masala)', 'Soupe de pois cassés', 'Ratatouille', 'Riz pilaf', 'Soupe de légumes', "Salade de lentilles vertes à l'échalote", 'Curry de légumes au lait de coco', 'Gâteau au yaourt']) {
     await page.getByLabel('Ajouter une recette').selectOption(nom)
   }
   const lignes = async (t) => (await page.locator('.case', { hasText: t }).allInnerTexts()).map(net)
-  assert.deepEqual(await lignes('Huile'), ["Huile d'olive 240 ml + un filet pour servir"])
-  assert.deepEqual(await lignes('Bouillon'), ['Bouillon de légumes (ou eau) 1,63 l'])
+  assert.deepEqual(await lignes('Huile'), ["Huile d'olive 330 ml + un filet pour servir", 'Huile neutre 90 ml'])
+  assert.deepEqual(await lignes('Bouillon'), ['Bouillon de légumes (ou eau) 2,63 l'])
   assert.deepEqual(await lignes(/^Eau/), [])
 }

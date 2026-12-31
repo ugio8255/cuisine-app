@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { RECETTES } from '../src/donnees/recettes/index.js'
 import { composerListe } from '../src/lib/courses.js'
 import { fmtPlage, fmtQuantite } from '../src/lib/format.js'
-import { dureeEtape, ingredientsEtape, minuteursEtape, recalculer, texteEtape } from '../src/lib/recalcul.js'
+import { avertissements, dureeEtape, ingredientsEtape, minuteursEtape, recalculer, texteEtape } from '../src/lib/recalcul.js'
 import { defauts } from '../src/lib/recettes.js'
 import { ATTENDUS } from './attendus.js'
 
@@ -19,6 +19,11 @@ for (const r of RECETTES) {
     for (const [rang, portions] of [2, 4, 8].entries()) {
       const lu = r.ingredients.map((i) => { const { quantite } = recalculer(i, portions, r.portions); return quantite ? net(fmtQuantite(quantite)) : i.mesure })
       assert.deepEqual(lu, Object.values(a.quantites).map((q) => q[rang]), `${portions} personnes`)
+      if (a.conseils) {
+        const conseils = avertissements(r, portions).join(' ')
+        if (a.conseils[portions]) assert.match(conseils, a.conseils[portions])
+        else assert.equal(conseils, '')
+      }
       const durees = r.etapes.map((s) => dureeEtape(s, { portions, reference: r.portions }).duree).filter(Boolean)
       assert.deepEqual(durees.map(fmtPlage), a.temps)
       const chronos = r.etapes.map((s) => minuteursEtape(s, { portions, reference: r.portions }).length)
@@ -47,9 +52,9 @@ test('courses : bouillon de la soupe facultatif et recalculé, additionné à ce
 })
 test('courses combinées : une seule ligne d’huile, total juste', () => {
   const toutes = (portions) => RECETTES.map(({ id }) => ({ id, portions }))
-  // 60 + 45 + 30 + 60 + 45, puis le double.
-  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '240 ml + un filet pour servir', false]])
-  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '480 ml + un filet pour servir', false]])
+  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75, puis le double. Neutre : 30 + 30, puis le double.
+  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '330 ml + un filet pour servir', false], ['Huile neutre', '60 ml', false]])
+  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '660 ml + un filet pour servir', false], ['Huile neutre', '120 ml', false]])
 })
 test('une étape ne renvoie jamais à elle-même, et son texte suit les portions', () => {
   for (const r of RECETTES) r.etapes.forEach((_, n) => {

@@ -136,8 +136,22 @@ export function minuteursEtape(etape, contexte) {
   return minutes ? [{ nom: null, minutes }] : []
 }
 
-/** Avertissements de récipient, seulement si la recette donne ses limites. */
-export const avertissements = (recette, portions) => (recette.capacites ?? [])
+/** Moule ou plat de même épaisseur : la surface suit les portions, donc les côtés suivent leur racine carrée. */
+function conseilMoule({ moule, portions: reference }, portions) {
+  if (!moule || portions === reference) return []
+  const cote = (cm) => Math.round(cm * Math.sqrt(portions / reference))
+  const taille = moule.diametre ? `${cote(moule.diametre)} cm de diamètre` : `${cote(moule.longueur)} × ${cote(moule.largeur)} cm`
+  return [`${moule.nom} : environ ${taille}, pour garder la même épaisseur. ${moule.note}`]
+}
+
+/** Avertissements de récipient et conseils selon les portions, seulement si la recette les donne. */
+export const avertissements = (recette, portions) => [
+  ...(recette.conseilsPortions ?? []).filter((c) => portions >= (c.min ?? 0) && portions <= (c.max ?? Infinity)).map((c) => c.texte),
+  ...conseilMoule(recette, portions),
+  ...depassements(recette, portions),
+]
+
+const depassements = (recette, portions) => (recette.capacites ?? [])
   .filter((c) => portions > c.portionsMax)
   .map((c) => (c.type === 'fournees'
     ? `${c.nom} : cuire en ${Math.ceil(portions / c.portionsMax)} fois, ${c.portionsMax} portion${c.portionsMax > 1 ? 's' : ''} au plus à chaque fois.`

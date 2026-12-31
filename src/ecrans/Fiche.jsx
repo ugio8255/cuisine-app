@@ -35,7 +35,7 @@ export function Reperes({ r, n, etat, maj }) {
       )}
       {(duree || s.temperature) && (
         <p className="mesures">
-          {duree && <span>{fmtPlage(duree)}{surveiller && ' · à surveiller'}</span>}
+          {duree && <span className="duree">{fmtPlage(duree)}{surveiller && ' · à surveiller'}</span>}
           {s.temperature && <span>{s.temperature.lieu} : {s.temperature.valeur} °C</span>}
         </p>
       )}
@@ -51,6 +51,11 @@ const Definitions = ({ paires }) => (
   <dl>{paires.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
 )
 
+export const Alertes = ({ r, portions }) => {
+  const alertes = avertissements(r, portions)
+  return alertes.length > 0 && <Avis niveau="attention" titre="Récipient et cuisson">{alertes.map((a) => <p key={a}>{a}</p>)}</Avis>
+}
+
 export default function Fiche({ r, etat, maj }) {
   const portions = portionsDe(etat, r)
   const regler = (n) => maj((e) => ({
@@ -61,7 +66,6 @@ export default function Fiche({ r, etat, maj }) {
   const groupes = [...new Set(r.ingredients.map((i) => i.groupe ?? ''))]
   const presents = allergenes(r), facultatifs = allergenesFacultatifs(r), possibles = allergenesPossibles(r)
   const temperatures = r.etapes.filter((s) => s.temperature)
-  const alertes = avertissements(r, portions)
 
   return (
     <>
@@ -87,7 +91,7 @@ export default function Fiche({ r, etat, maj }) {
           <Portions valeur={portions} onChange={regler} {...PORTIONS} />
         </div>
         {portions !== r.portions && <button type="button" className="lien" onClick={() => regler(r.portions)}>Revenir à {r.portions} portions</button>}
-        {alertes.length > 0 && <Avis niveau="attention" titre="Récipient et cuisson">{alertes.map((a) => <p key={a}>{a}</p>)}</Avis>}
+        <Alertes r={r} portions={portions} />
         {groupes.map((g) => (
           <div key={g}>
             {g && <h3>{g}</h3>}
@@ -134,7 +138,7 @@ export default function Fiche({ r, etat, maj }) {
       )}
       {r.conservation && (
         <section><h2>Conservation</h2><Definitions paires={[
-          ['Réfrigérateur', r.conservation.refrigerateur], ['Congélation', r.conservation.congelation], ['Réchauffage', r.conservation.rechauffage]]} /></section>
+          ['Température ambiante', r.conservation.temperatureAmbiante], ['Réfrigérateur', r.conservation.refrigerateur], ['Congélation', r.conservation.congelation], ['Réchauffage', r.conservation.rechauffage]]} /></section>
       )}
       <section>
         <h2>Allergènes</h2>

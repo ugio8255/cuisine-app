@@ -3,7 +3,7 @@ import { Case } from '../champs.jsx'
 import { Minuteur } from '../Minuteurs.jsx'
 import { enMarche, termine } from '../lib/minuteurs.js'
 import { ingredientsEtape, minuteursEtape, texteEtape } from '../lib/recalcul.js'
-import { Ingredient, Reperes, cleEtape, portionsDe } from './Fiche.jsx'
+import { Alertes, Ingredient, Reperes, cleEtape, portionsDe } from './Fiche.jsx'
 
 export default function Cuisine({ r, etat, maj }) {
   useEcranAllume()
@@ -55,6 +55,7 @@ export default function Cuisine({ r, etat, maj }) {
           </div>
         )}
         <p className="grand">{texteEtape(r, n, portions)}</p>
+        {s.recipient && <Alertes r={r} portions={portions} />}
         <Reperes r={r} n={n} etat={etat} maj={maj} />
         <Case coche={coches.includes(`${n}`)} onChange={() => basculer(`${n}`)}>Étape faite</Case>
       </section>
