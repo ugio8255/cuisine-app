@@ -42,7 +42,7 @@ export default {
     'La première crêpe sert d\'essai : régler le feu et la quantité de pâte.',
     'Si la pâte épaissit pendant le repos, la détendre avec un peu de lait.',
   ],
-  capacites: [{ nom: 'Poêle de 24 cm', type: 'pieces', parPortion: 3, piece: 'crêpe', pluriel: 'crêpes' }],
+  capacites: [{ nom: 'Poêle de 24 cm', type: 'pieces', parPortion: 3, piece: 'crêpe', pluriel: 'crêpes', environ: true }],
   substitutions: [
     { ingredient: 'parfum', par: 'vanille ou zeste de citron, au choix', limites: 'Parfum seulement : la pâte ne change pas.', allergenes: [] },
   ],

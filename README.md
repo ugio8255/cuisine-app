@@ -41,7 +41,7 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 | `substitutions` | `{ ingredient, par, limites, allergenes }`, avec `quantite` et `unite` si le poids change |
 | `variantes` | `{ nom, texte }` |
 | `conservation` | `{ temperatureAmbiante, refrigerateur, congelation, rechauffage }` |
-| `capacites` | `{ nom, type: 'recipient' ou 'fournees', portionsMax, note }`, pour les avertissements, ou `{ nom, type: 'pieces', parPortion, piece, pluriel }` pour ce qui cuit une pièce à la fois |
+| `capacites` | `{ nom, type: 'recipient' ou 'fournees', portionsMax, note }`, pour les avertissements, ou `{ nom, type: 'pieces', parPortion, piece, pluriel, environ, note }` pour ce qui cuit une pièce à la fois |
 | `moule` | `{ nom, diametre }` ou `{ nom, longueur, largeur }` en cm, et `note` : taille conseillée à épaisseur égale quand les portions changent |
 | `temps.selonMoule` | `true` si le temps de cuisson ne vaut que pour le moule rond de référence ; « {moule} » dans `ustensiles` suit alors les portions |
 | `conseilsPortions` | `[{ min, max, texte }]`, par exemple deux poulets pour 8 |

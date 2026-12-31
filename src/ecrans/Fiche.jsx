@@ -71,7 +71,7 @@ export default function Fiche({ r, etat, maj }) {
   const { cuisson, total } = tempsPour(r, portions)
   const fois = fournees(r, portions)
   const pieces = r.capacites?.find((c) => c.type === 'pieces')
-  const serie = pieces ? `pour ${fois} ${pieces.pluriel}` : r.etapes.some((s) => s.fournee) && fois > 1 && `en ${fois} fournées`
+  const serie = pieces ? `pour ${fois} ${fois > 1 ? pieces.pluriel : pieces.piece}` : r.etapes.some((s) => s.fournee) && fois > 1 && `en ${fois} fournées`
   const temperatures = r.etapes.filter((s) => s.temperature)
 
   return (

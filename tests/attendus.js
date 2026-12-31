@@ -204,7 +204,13 @@ export const ATTENDUS = [
       'Ciboulette ou persil': ['5 g', '10 g', '20 g'],
     },
     temps: ['20 s', '1 min à 1 min 30', '30 s'],
-    cuisson: [1.5, 2], textes: ['1 min 30 à 2 min par omelette', '8 min à 9 min', 'cuire en 2 fois, 1 portion au plus', 'Œufs, Lait', 'sont des quantités de départ', 'Ne se conserve pas', 'couvrir la poêle 1 min'],
+    conseils: { 2: /24 cm : 2 omelettes, à cuire une par une/, 4: /24 cm : 4 omelettes/, 8: /24 cm : 8 omelettes/ },
+    affiche: {
+      2: [/Cuisson 3 min à 4 min pour 2 omelettes/, /Total 8 min à 9 min/, /1 min à 1 min 30 par omelette/, /30 s par omelette/],
+      4: [/Cuisson 6 min à 8 min pour 4 omelettes/, /Total 11 min à 13 min/],
+      8: [/Cuisson 12 min à 16 min pour 8 omelettes/, /Total 17 min à 21 min/],
+    },
+    cuisson: [3, 4], textes: ['Le temps par omelette ne change pas', 'Œufs, Lait', 'sont des quantités de départ', 'Ne se conserve pas', 'couvrir la poêle 1 min'],
     sources: ['https://gustant.fr/blogs/recettes-saison/omelette', 'https://cequonmangecesoir.fr/recettes/omelette/'],
     etapes: [
       ['Battre les œufs', '00:20', ['Œufs : 6', 'Sel fin : 2 g', 'Poivre noir moulu : 0,5 g']],

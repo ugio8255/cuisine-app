@@ -6,8 +6,8 @@ export default {
   categories: ['oeufs'],
   etiquettes: ['rapide'],
   portions: 2,
-  // Total pour les deux omelettes de la recette de référence, cuites l'une après l'autre.
-  temps: { preparation: 5, cuisson: [1.5, 2], precision: 'par omelette', repos: 0, total: [8, 9] },
+  // Cuisson des deux omelettes de référence, l'une après l'autre : 1 min 30 à 2 min chacune.
+  temps: { preparation: 5, cuisson: [3, 4], repos: 0 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: true, sansLactose: false },
   ustensiles: ['Poêle antiadhésive de 24 cm', 'Bol', 'Fourchette', 'Spatule souple'],
@@ -33,11 +33,11 @@ export default {
       texte: 'Verser d\'un coup les œufs d\'une seule omelette.',
     },
     {
-      titre: 'Former les plis', phase: 'cuisson', duree: [1, 1.5], minuteur: true, ingredients: [],
+      titre: 'Former les plis', phase: 'cuisson', duree: [1, 1.5], minuteur: true, fournee: true, ingredients: [],
       texte: 'Ramener les bords vers le centre en secouant la poêle, pour former des plis souples.',
     },
     {
-      titre: 'Laisser prendre', phase: 'cuisson', duree: 0.5, minuteur: true, ingredients: [],
+      titre: 'Laisser prendre', phase: 'cuisson', duree: 0.5, minuteur: true, fournee: true, ingredients: [],
       texte: 'Ne plus toucher l\'omelette pendant 30 s.',
       signe: 'dessous pris, centre encore brillant et tremblant.',
     },
@@ -51,7 +51,7 @@ export default {
     'Un beurre qui brunit signale une poêle trop chaude.',
     'L\'omelette se mange aussitôt.',
   ],
-  capacites: [{ nom: 'Poêle de 24 cm', type: 'fournees', portionsMax: 1, note: 'Le temps par omelette ne change pas.' }],
+  capacites: [{ nom: 'Poêle de 24 cm', type: 'pieces', parPortion: 1, piece: 'omelette', pluriel: 'omelettes', note: 'Le temps par omelette ne change pas.' }],
   substitutions: [
     { ingredient: 'herbes', par: 'rien, elles sont facultatives', limites: 'La cuisson ne change pas.', allergenes: [] },
   ],

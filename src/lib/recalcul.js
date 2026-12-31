@@ -182,7 +182,7 @@ export function parFournee(recette, etape, portions) {
 
 const pieces = (recette, portions) => (recette.capacites ?? []).filter((c) => c.type === 'pieces').map((c) => {
   const n = fournees(recette, portions)
-  return `${c.nom} : environ ${n} ${n > 1 ? c.pluriel : c.piece}, à cuire une par une.`
+  return `${c.nom} : ${c.environ ? 'environ ' : ''}${n} ${n > 1 ? `${c.pluriel}, à cuire une par une` : c.piece}.${c.note ? ` ${c.note}` : ''}`
 })
 
 const depassements = (recette, portions) => (recette.capacites ?? [])

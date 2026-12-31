@@ -79,6 +79,8 @@ test('fournées : cuisson et total comptent chaque fournée', () => {
   assert.deepEqual(pour('croque-monsieur', 5), [[25, 29], [42, 46]]) // 2 fournées dès 5
   assert.deepEqual(pour('croque-monsieur', 12), [[35, 41], [52, 58]])
   assert.deepEqual(pour('saumon-four', 8), [[24, 32], [51, 59]])
+  assert.deepEqual(pour('omelette-nature-baveuse', 1), [[1.5, 2], [6.5, 7]])
+  assert.deepEqual(pour('omelette-nature-baveuse', 4), [[6, 8], [11, 13]])
   assert.deepEqual(pour('crepes-sucrees', 1), [[6, 6], [46, 46]])
   assert.deepEqual(pour('soupe-legumes', 8), [[39, 39], [54, 54]]) // une seule casserole : inchangé
 })
