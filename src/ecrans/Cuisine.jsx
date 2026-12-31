@@ -1,7 +1,7 @@
 import { useEcranAllume } from '../crochets.js'
 import { Case } from '../champs.jsx'
 import { Minuteur } from '../Minuteurs.jsx'
-import { dureeMinuteur } from '../lib/recalcul.js'
+import { dureeMinuteur, ingredientsEtape } from '../lib/recalcul.js'
 import { Ingredient, Reperes, cleEtape, portionsDe } from './Fiche.jsx'
 
 export default function Cuisine({ r, etat, maj }) {
@@ -15,7 +15,7 @@ export default function Cuisine({ r, etat, maj }) {
   const aller = (i) => { regler({ etape: i }); window.scrollTo(0, 0) }
   const basculer = (k) => regler({ coches: coches.includes(k) ? coches.filter((x) => x !== k) : [...coches, k] })
   const minutes = dureeMinuteur(s, { portions, reference: r.portions, choix: etat.temps[cle] })
-  const ingredients = (s.ingredients ?? []).map((id) => r.ingredients.find((i) => i.id === id))
+  const ingredients = ingredientsEtape(r, n, portions)
   const finir = () => {
     maj((e) => ({ cuisine: Object.fromEntries(Object.entries(e.cuisine).filter(([id]) => id !== r.id)) }))
     window.location.hash = `#/recette/${r.id}`
@@ -33,9 +33,9 @@ export default function Cuisine({ r, etat, maj }) {
         {ingredients.length > 0 && (
           <div>
             <h3>Ingrédients de l'étape</h3>
-            {ingredients.map((i) => (
+            {ingredients.map(({ ing: i, ...calcule }) => (
               <Case key={i.id} coche={coches.includes(`${n}:${i.id}`)} onChange={() => basculer(`${n}:${i.id}`)}>
-                <span className="ligne"><Ingredient ing={i} portions={portions} reference={r.portions} /></span>
+                <span className="ligne"><Ingredient ing={i} {...calcule} /></span>
               </Case>
             ))}
           </div>

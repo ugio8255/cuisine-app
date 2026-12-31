@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { CATEGORIES } from '../../src/donnees/categories.js'
 import { MENU } from '../../src/menu.js'
-import { MOBILE, ouvrirNavigateur, verifierMenuVide, verifierPwa } from '../outils.js'
+import { MOBILE, ouvrirNavigateur, verifierHaricots, verifierMenu, verifierPwa } from '../outils.js'
 
 test('site publié : version, menu, manifest, icônes, service worker et hors ligne', async (t) => {
   const site = process.env.SITE
@@ -18,11 +18,19 @@ test('site publié : version, menu, manifest, icônes, service worker et hors li
   await page.goto(site)
   const { version } = JSON.parse(readFileSync('package.json'))
   assert.ok((await page.locator('.version').textContent()).includes(`Version ${version}`))
-  if (!MENU.length) await verifierMenuVide(page, CATEGORIES)
+  await verifierMenu(page, CATEGORIES, MENU)
   await verifierPwa(page, site)
   await contexte.setOffline(true)
   await page.reload()
   await page.getByRole('link', { name: 'Aide et sources' }).click()
   await page.getByRole('heading', { name: 'Conservation' }).waitFor()
   assert.deepEqual(erreurs, [])
+})
+
+test('site publié : recette de haricots, de la recherche aux courses', async (t) => {
+  const navigateur = await ouvrirNavigateur()
+  t.after(() => navigateur.close())
+  const page = await (await navigateur.newContext(MOBILE)).newPage()
+  page.setDefaultTimeout(8000)
+  await verifierHaricots(page, process.env.SITE)
 })

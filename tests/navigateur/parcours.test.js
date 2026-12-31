@@ -2,16 +2,11 @@
 import test, { after, before, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { preview } from 'vite'
 import { CATEGORIES } from '../../src/donnees/categories.js'
-import { MOBILE, ouvrirNavigateur, verifierMenuVide, verifierPwa } from '../outils.js'
+import { MOBILE, ouvrirNavigateur, servir, verifierMenu, verifierPwa } from '../outils.js'
 import { MENU } from '../../src/menu.js'
 
 let navigateur, essai, reel, page, erreurs
-const servir = async (outDir, port) => {
-  const s = await preview({ build: { outDir }, preview: { port, strictPort: true, host: '127.0.0.1' }, logLevel: 'error' })
-  return { url: `http://127.0.0.1:${port}/`, fermer: () => new Promise((ok) => { s.httpServer.close(ok); s.httpServer.closeAllConnections() }) }
-}
 before(async () => {
   navigateur = await ouvrirNavigateur()
   essai = await servir('dist-essai', 4391)
@@ -160,7 +155,7 @@ test('version à publier : aucune donnée de test, version visible', async () =>
     assert.doesNotMatch(readFileSync(`${f.parentPath}/${f.name}`, 'utf8'), /essai-|Essai Alpha|example\.org/, f.name)
   }
   await page.goto(reel.url)
-  if (!MENU.length) await verifierMenuVide(page, CATEGORIES)
+  await verifierMenu(page, CATEGORIES, MENU)
   assert.match(await page.locator('.version').textContent(), new RegExp(`Version ${JSON.parse(readFileSync('package.json')).version}`))
 })
 

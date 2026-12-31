@@ -13,12 +13,13 @@ export function composerListe(selection, recettes) {
     const r = recettes.find((x) => x.id === id)
     if (!r) continue
     for (const ing of r.ingredients) {
+      if (ing.achat === false) continue
       const cle = normaliser(ing.nom)
-      const a = articles.get(cle) ?? { cle, nom: ing.nom, rayon: ing.rayon, totaux: {}, facultatif: true, sansQuantite: false }
+      const a = articles.get(cle) ?? { cle, nom: ing.nom, rayon: ing.rayon, totaux: {}, facultatif: true, sansQuantite: new Set() }
       articles.set(cle, a)
       a.facultatif &&= !!ing.facultatif
       const { quantite: q } = recalculer(ing, portions, r.portions)
-      if (!q) { a.sansQuantite = true; continue }
+      if (!q) { a.sansQuantite.add(ing.mesure ?? 'selon le goût'); continue }
       const u = UNITES[q.unite]
       const unite = BASE[u.famille] ?? q.unite
       a.totaux[unite] = net((a.totaux[unite] ?? 0) + q.max * (u.facteur ?? 1))
@@ -27,7 +28,7 @@ export function composerListe(selection, recettes) {
   const lignes = [...articles.values()].map(({ totaux, sansQuantite, ...a }) => {
     const parts = Object.entries(totaux).map(([unite, n]) => (unite === 'cac' && n >= 3 && n % 1.5 === 0
       ? fmtQuantite({ min: n / 3, max: n / 3, unite: 'cas' }) : fmtQuantite({ min: n, max: n, unite })))
-    if (sansQuantite) parts.push('selon le goût')
+    parts.push(...sansQuantite)
     return { ...a, quantite: parts.join(' + ') }
   })
   return RAYONS

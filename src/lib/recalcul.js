@@ -8,8 +8,9 @@ import { fmtN, net } from './format.js'
  *  prudent        sel, épices, piment : { part } de la hausse appliquée, proportionnel à la baisse
  *  agent          levure chimique, gélatine… : proportionnel, à peser, avec avertissement
  *  liquide        { fixe } part qui s'évapore quel que soit le nombre de portions, ou { parts: [a, b] } fourchette
- *  entier         œufs, pièces entières : arrondi au { pas }, 1 par défaut
+ *  entier         œufs, pièces entières : arrondi au { pas }, 1 par défaut, jamais sous { min }
  *  fixe           quantité inchangée
+ * { note } : consigne de la recette, toujours affichée.
  * « part » et « parts » par défaut sont des conventions de prudence de l'application, pas des valeurs de recette.
  */
 export const REGLES = ['proportionnel', 'prudent', 'agent', 'liquide', 'entier', 'fixe']
@@ -25,7 +26,7 @@ function arrondirMesure(x, unite, large) {
   const k = UNITES[unite]?.facteur ?? 1
   const base = x * k
   let pas = base < 10 ? 0.1 : 1
-  if (large) pas = base < 1 ? 0.1 : base < 10 ? 0.5 : base < 100 ? 1 : base < 1000 ? 10 : 50
+  if (large) pas = base < 2 ? 0.1 : base < 10 ? 0.5 : base < 100 ? 1 : base < 1000 ? 10 : 50
   return net((Math.round(net(base / pas)) * pas) / k)
 }
 
@@ -34,6 +35,7 @@ export function recalculer(ing, portions, reference) {
   const regle = ing.regle ?? {}
   const type = regle.type ?? 'proportionnel'
   const notes = []
+  if (regle.note) notes.push(regle.note)
   const gouter = () => { if (regle.gouter) notes.push('goûter et ajuster') }
   if (ing.quantite == null) {
     gouter()
@@ -59,7 +61,7 @@ export function recalculer(ing, portions, reference) {
   let valeurs
   if (type === 'fixe') valeurs = brut
   else if (pas && (type === 'entier' || brut[0] >= pas)) {
-    valeurs = brut.map((x) => auPas(x, pas))
+    valeurs = brut.map((x) => Math.max(auPas(x, pas), regle.min ?? 0))
     if (valeurs.some((v, i) => Math.abs(v - brut[i]) > 0.005)) {
       notes.push(`arrondi, calcul exact : ${[...new Set(brut.map((x) => fmtN(x)))].join(' à ')}`)
     }
@@ -68,9 +70,35 @@ export function recalculer(ing, portions, reference) {
   if (type === 'fixe') notes.push('quantité inchangée')
   if (type === 'prudent' && f > 1) notes.push('hausse volontairement réduite')
   if (type === 'agent') notes.push('à peser avec précision, résultat à surveiller')
-  if (type === 'liquide') notes.push('commencer par le moins, ajouter au besoin')
+  if (type === 'liquide' && !regle.note) notes.push('commencer par le moins, ajouter au besoin')
   gouter()
   return { quantite: { min: valeurs[0], max: valeurs[1], unite }, notes }
+}
+
+/**
+ * Ingrédients d'une étape. Entrée : un identifiant, ou { id } avec
+ *  quantite  part de la quantité de référence utilisée ici
+ *  solde     ce qui reste après les autres étapes, pour que la somme égale le total affiché
+ *  mention   précision affichée, la quantité restant celle du total
+ */
+export function ingredientsEtape(recette, n, portions) {
+  const calculer = (ing, quantite) => recalculer({
+    ...ing, quantite, regle: ing.regle && quantite !== ing.quantite ? { ...ing.regle, min: undefined } : ing.regle, // minimum : sur le total seulement
+  }, portions, recette.portions)
+  const parts = recette.etapes.flatMap((s) => s.ingredients ?? []).filter((x) => x.quantite != null)
+  return (recette.etapes[n].ingredients ?? []).map((x) => {
+    const { id, quantite, solde, mention } = typeof x === 'string' ? { id: x } : x
+    const ing = recette.ingredients.find((i) => i.id === id)
+    const calcul = calculer(ing, quantite ?? ing.quantite)
+    if (solde) {
+      const pris = parts.filter((p) => p.id === id).reduce((t, p) => t + calculer(ing, p.quantite).quantite.max, 0)
+      const reste = (v) => Math.max(0, net(v - pris))
+      calcul.quantite = { ...calcul.quantite, min: reste(calcul.quantite.min), max: reste(calcul.quantite.max) }
+    }
+    // L'arrondi exact n'a de sens que sur le total.
+    if (solde || quantite != null) calcul.notes = calcul.notes.filter((t) => !t.startsWith('arrondi'))
+    return { ing, calcul, mention }
+  })
 }
 
 /**

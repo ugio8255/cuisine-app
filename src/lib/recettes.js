@@ -26,7 +26,7 @@ export function defauts(r, categories = CATEGORIES) {
   exiger(texte(r.nom), 'nom absent')
   exiger(liste(r.categories).length > 0 && r.categories.every((c) => connu(categories, c)), 'catégorie absente ou inconnue')
   exiger(positif(r.portions), 'portions de référence absentes')
-  exiger(['preparation', 'cuisson', 'repos'].every((k) => Number.isFinite(r.temps?.[k]) && r.temps[k] >= 0), 'temps incomplets')
+  exiger(['preparation', 'cuisson', 'repos'].every((k) => r.temps?.[k] === 0 || duree(r.temps?.[k] ?? null)), 'temps incomplets')
   exiger(connu(DIFFICULTES, r.difficulte), 'difficulté inconnue')
   exiger(REGIMES.every(({ id }) => typeof r.regimes?.[id] === 'boolean'), 'régimes incomplets')
   exiger(liste(r.sources).length > 0 && r.sources.every(sourceValable), 'source absente ou incomplète')
@@ -46,7 +46,7 @@ export function defauts(r, categories = CATEGORIES) {
     exiger(g?.part == null || (g.part >= 0 && g.part <= 1), `${nom} : part invalide`)
     exiger(g?.parts == null || (g.parts.length === 2 && g.parts.every((p) => p >= 0 && p <= 1)), `${nom} : parts invalides`)
     exiger(g?.fixe == null || (g.fixe >= 0 && g.fixe <= [i.quantite].flat()[0]), `${nom} : part fixe invalide`)
-    exiger(g?.pas == null || positif(g.pas), `${nom} : pas invalide`)
+    exiger([g?.pas, g?.min].every((x) => x == null || positif(x)), `${nom} : pas ou minimum invalide`)
   }
   exiger(!(r.regimes?.sansGluten && allergenes(r).includes('gluten')), 'annoncée sans gluten avec un ingrédient qui en contient')
 
@@ -54,7 +54,8 @@ export function defauts(r, categories = CATEGORIES) {
   etapes.forEach((s, n) => {
     const nom = `étape ${n + 1}`
     exiger(texte(s.titre) && texte(s.texte), `${nom} : titre ou texte absent`)
-    exiger(liste(s.ingredients).every((id) => ids.includes(id)), `${nom} : ingrédient inconnu`)
+    exiger(liste(s.ingredients).every((x) => ids.includes(x.id ?? x)), `${nom} : ingrédient inconnu`)
+    exiger(liste(s.ingredients).every((x) => x.quantite == null || positif(x.quantite)), `${nom} : quantité invalide`)
     exiger(s.duree == null || duree(s.duree), `${nom} : durée invalide`)
     exiger(['preparation', 'cuisson', 'repos'].includes(s.phase), `${nom} : phase inconnue`)
     exiger(!s.temperature || (positif(s.temperature.valeur) && texte(s.temperature.lieu)), `${nom} : température invalide`)
@@ -63,7 +64,15 @@ export function defauts(r, categories = CATEGORIES) {
     exiger(!s.minuteur || positif(s.minuteur) || (s.minuteur === true && (s.duree || t)), `${nom} : minuteur sans durée`)
   })
 
+  for (const i of ingredients) {
+    const parts = etapes.flatMap((s) => liste(s.ingredients)).filter((x) => x.id === i.id && x.quantite != null)
+    const somme = parts.reduce((t, x) => t + x.quantite, 0)
+    exiger(!parts.length || somme <= [i.quantite].flat()[0], `${i.nom} : les étapes en utilisent plus que le total`)
+  }
+  exiger(liste(r.variantes).every((v) => texte(v.nom) && texte(v.texte)), 'variante incomplète')
+
   for (const s of liste(r.substitutions)) {
+    exiger(s.quantite == null || (positif(s.quantite) && Object.hasOwn(UNITES, s.unite)), 'substitution : quantité invalide')
     exiger(ids.includes(s.ingredient) && texte(s.par) && texte(s.limites) && allergenesConnus(s.allergenes), 'substitution incomplète')
   }
   for (const c of liste(r.capacites)) {
@@ -83,7 +92,10 @@ export function allergenes(r) {
   return ALLERGENES.map((a) => a.id).filter((id) => presents.has(id))
 }
 
-export const tempsTotal = ({ temps }) => temps.total ?? temps.preparation + temps.cuisson + temps.repos
+/** Total [min, max] ; les filtres retiennent le maximum. */
+export const plageTotale = ({ temps }) => (temps.total != null ? [temps.total, temps.total].flat().slice(0, 2)
+  : [0, 1].map((i) => [temps.preparation, temps.cuisson, temps.repos].reduce((t, d) => t + (Array.isArray(d) ? d[i] : d), 0)))
+export const tempsTotal = (r) => plageTotale(r)[1]
 
 export const normaliser = (s) => s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()

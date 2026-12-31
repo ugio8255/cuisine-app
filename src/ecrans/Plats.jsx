@@ -3,8 +3,8 @@ import { CATEGORIES } from '../donnees/categories.js'
 import { ALLERGENES, DIFFICULTES, DUREES_FILTRE, REGIMES } from '../donnees/referentiels.js'
 import { Liste, Pastilles } from '../champs.jsx'
 import { MENU } from '../menu.js'
-import { FILTRES, filtrer, tempsTotal } from '../lib/recettes.js'
-import { fmtDuree } from '../lib/format.js'
+import { FILTRES, filtrer, plageTotale } from '../lib/recettes.js'
+import { fmtDuree, fmtPlage } from '../lib/format.js'
 
 const nomDe = (liste, id) => liste.find((x) => x.id === id)?.nom
 
@@ -24,7 +24,7 @@ const Cartes = ({ recettes, ...props }) => (
       <li key={r.id}>
         <a href={`#/recette/${r.id}`}>
           <b>{r.nom}</b>
-          <small>{fmtDuree(tempsTotal(r))} · {nomDe(DIFFICULTES, r.difficulte)}</small>
+          <small>{fmtPlage(plageTotale(r))} · {nomDe(DIFFICULTES, r.difficulte)}</small>
         </a>
         <Etoile r={r} {...props} />
       </li>

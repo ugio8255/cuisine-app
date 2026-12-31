@@ -2,9 +2,9 @@ import { CATEGORIES } from '../donnees/categories.js'
 import { ALLERGENES, DIFFICULTES, REGIMES } from '../donnees/referentiels.js'
 import { Avis, Liste, Portions } from '../champs.jsx'
 import { PORTIONS } from '../lib/etat.js'
-import { fmtDuree, fmtPlage, fmtQuantite } from '../lib/format.js'
+import { fmtPlage, fmtQuantite } from '../lib/format.js'
 import { avertissements, dureeEtape, recalculer } from '../lib/recalcul.js'
-import { CHAMPS_LEGUMES_SECS, allergenes, tempsTotal } from '../lib/recettes.js'
+import { CHAMPS_LEGUMES_SECS, allergenes, plageTotale } from '../lib/recettes.js'
 import { Etoile } from './Plats.jsx'
 
 const nomDe = (liste, id) => liste.find((x) => x.id === id)?.nom
@@ -12,13 +12,12 @@ const noms = (liste, ids) => ids.map((id) => nomDe(liste, id)).join(', ')
 export const portionsDe = (etat, r) => etat.portions[r.id] ?? r.portions
 export const cleEtape = (r, n) => `${r.id}|${n}`
 
-export function Ingredient({ ing, portions, reference }) {
-  const { quantite, notes } = recalculer(ing, portions, reference)
-  const details = [ing.preparation, ing.facultatif && 'facultatif', ...notes].filter(Boolean)
+export function Ingredient({ ing, calcul: { quantite, notes }, mention }) {
+  const details = [mention, ing.preparation, ing.facultatif && 'facultatif', ...notes].filter(Boolean)
   return (
     <>
       <span>{ing.nom}{details.length > 0 && <small>{details.join(' · ')}</small>}</span>
-      <b>{quantite ? fmtQuantite(quantite) : 'selon le goût'}</b>
+      <b>{quantite ? fmtQuantite(quantite) : ing.mesure ?? 'selon le goût'}</b>
     </>
   )
 }
@@ -72,8 +71,8 @@ export default function Fiche({ r, etat, maj }) {
           <Etoile r={r} etat={etat} maj={maj} />
         </div>
         <Definitions paires={[
-          ['Préparation', fmtDuree(r.temps.preparation)], ['Cuisson', fmtDuree(r.temps.cuisson)],
-          ['Repos', fmtDuree(r.temps.repos)], ['Total', fmtDuree(tempsTotal(r))],
+          ['Préparation', fmtPlage(r.temps.preparation)], ['Cuisson', fmtPlage(r.temps.cuisson)],
+          ['Repos', fmtPlage(r.temps.repos)], ['Total', fmtPlage(plageTotale(r))],
           ['Difficulté', nomDe(DIFFICULTES, r.difficulte)],
           ['Régime', REGIMES.filter((x) => r.regimes[x.id]).map((x) => x.nom).join(', ')],
           ['Étiquettes', r.etiquettes?.join(', ')],
@@ -93,7 +92,7 @@ export default function Fiche({ r, etat, maj }) {
           <div key={g}>
             {g && <h3>{g}</h3>}
             <ul className="lignes">
-              {r.ingredients.filter((i) => (i.groupe ?? '') === g).map((i) => <li key={i.id}><Ingredient ing={i} portions={portions} reference={r.portions} /></li>)}
+              {r.ingredients.filter((i) => (i.groupe ?? '') === g).map((i) => <li key={i.id}><Ingredient ing={i} calcul={recalculer(i, portions, r.portions)} /></li>)}
             </ul>
           </div>
         ))}
@@ -117,17 +116,21 @@ export default function Fiche({ r, etat, maj }) {
       {temperatures.length > 0 && (
         <section><h2>Températures</h2><Definitions paires={temperatures.map((s) => [s.titre, `${s.temperature.lieu} : ${s.temperature.valeur} °C`])} /></section>
       )}
+      <Puces titre="Points de vigilance" liste={r.vigilance} />
       <Puces titre="Erreurs à éviter" liste={r.erreurs} />
       {r.substitutions?.length > 0 && (
         <section>
           <h2>Substitutions validées</h2>
           <ul className="puces">
             {r.substitutions.map((s) => (
-              <li key={s.ingredient + s.par}><b>{r.ingredients.find((i) => i.id === s.ingredient).nom}</b> → {s.par}. {s.limites}
+              <li key={s.ingredient + s.par}><b>{r.ingredients.find((i) => i.id === s.ingredient).nom}</b> → {s.quantite && `environ ${fmtQuantite(recalculer(s, portions, r.portions).quantite)} de `}{s.par}. {s.limites}
                 {s.allergenes.length > 0 && ` Allergènes : ${noms(ALLERGENES, s.allergenes)}.`}</li>
             ))}
           </ul>
         </section>
+      )}
+      {r.variantes?.length > 0 && (
+        <section><h2>Variantes</h2>{r.variantes.map((v) => <div key={v.nom}><h3>{v.nom}</h3><p>{v.texte}</p></div>)}</section>
       )}
       {r.conservation && (
         <section><h2>Conservation</h2><Definitions paires={[
