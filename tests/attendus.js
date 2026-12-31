@@ -951,7 +951,7 @@ export const ATTENDUS = [
     },
     conseils: { 2: /Un jaune entier reste nécessaire/, 4: null, 8: /un jaune pour 250 ml d'huile/ },
     temps: [],
-    cuisson: [0, 0], textes: ['10 min', 'Œufs, Moutarde', 'la mayonnaise tranche', 'nouveau jaune', '48 heures au plus', 'dans les 24 heures', 'environ 250 ml', 'sont des quantités de départ'],
+    cuisson: [0, 0], textes: ['10 min', 'Œufs, Moutarde', 'la mayonnaise tranche', 'nouveau jaune', '24 heures au plus, couverte', 'environ 250 ml', 'sont des quantités de départ'],
     sources: ['https://cequonmangecesoir.fr/recettes/mayonnaise-maison/', 'https://100g.fr/recettes/mayonnaise/'],
     etapes: [
       ['Mélanger la base', null, ["Jaune d'œuf : 1", 'Moutarde de Dijon : 10 g', 'Sel fin : 3 g']],

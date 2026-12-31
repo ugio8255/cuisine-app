@@ -47,7 +47,7 @@ export default {
     { ingredient: 'acide', par: 'vinaigre de vin blanc ou jus de citron, au choix', limites: 'Le citron donne un goût plus frais.', allergenes: [] },
   ],
   conservation: {
-    refrigerateur: '48 heures au plus, couverte. Les deux sources conseillent de la consommer dans les 24 heures, à cause de l\'œuf cru.',
+    refrigerateur: '24 heures au plus, couverte, à cause de l\'œuf cru.',
   },
   sources: [
     { titre: 'Mayonnaise maison', auteur: 'Ce qu\'on mange ce soir', url: 'https://cequonmangecesoir.fr/recettes/mayonnaise-maison/' },
