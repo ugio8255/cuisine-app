@@ -1,10 +1,11 @@
 // Contrôle du site publié : SITE=https://… npm run test:site
-import test from 'node:test'
+import test, { describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { CATEGORIES } from '../../src/donnees/categories.js'
 import { MENU } from '../../src/menu.js'
-import { MOBILE, ouvrirNavigateur, verifierHaricots, verifierMenu, verifierPwa } from '../outils.js'
+import { MOBILE, ouvrirNavigateur, verifierMenu, verifierPwa, verifierRecette } from '../outils.js'
+import { ATTENDUS } from '../attendus.js'
 
 test('site publié : version, menu, manifest, icônes, service worker et hors ligne', async (t) => {
   const site = process.env.SITE
@@ -27,10 +28,14 @@ test('site publié : version, menu, manifest, icônes, service worker et hors li
   assert.deepEqual(erreurs, [])
 })
 
-test('site publié : recette de haricots, de la recherche aux courses', async (t) => {
-  const navigateur = await ouvrirNavigateur()
-  t.after(() => navigateur.close())
-  const page = await (await navigateur.newContext(MOBILE)).newPage()
-  page.setDefaultTimeout(8000)
-  await verifierHaricots(page, process.env.SITE)
+describe('recettes', { concurrency: true }, () => {
+  for (const attendu of ATTENDUS) {
+    test(`site publié : ${attendu.nom}`, async (t) => {
+      const navigateur = await ouvrirNavigateur()
+      t.after(() => navigateur.close())
+      const page = await (await navigateur.newContext(MOBILE)).newPage()
+      page.setDefaultTimeout(8000)
+      await verifierRecette(page, process.env.SITE, attendu)
+    })
+  }
 })

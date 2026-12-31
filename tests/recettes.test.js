@@ -18,6 +18,9 @@ test('catégories initiales, sans doublon', () => {
   assert.equal(new Set(CATEGORIES.map((c) => c.id)).size, CATEGORIES.length)
   assert.equal(ALLERGENES.length, 14)
 })
+test('menu réel : exactement les recettes prévues', () => {
+  assert.deepEqual(MENU.map((r) => r.id), ['haricots-blancs-tomate', 'pois-chiches-tomate-epices'])
+})
 test('recettes réelles : complètes, sourcées, identifiants uniques', () => {
   for (const r of RECETTES) assert.deepEqual(defauts(r), [], r.id)
   assert.equal(new Set(RECETTES.map((r) => r.id)).size, RECETTES.length)

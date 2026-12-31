@@ -67,7 +67,7 @@ export function defauts(r, categories = CATEGORIES) {
   for (const i of ingredients) {
     const parts = etapes.flatMap((s) => liste(s.ingredients)).filter((x) => x.id === i.id && x.quantite != null)
     const somme = parts.reduce((t, x) => t + x.quantite, 0)
-    exiger(!parts.length || somme <= [i.quantite].flat()[0], `${i.nom} : les étapes en utilisent plus que le total`)
+    exiger(!parts.length || somme <= [i.quantite].flat().at(-1), `${i.nom} : les étapes en utilisent plus que le total`)
   }
   exiger(liste(r.variantes).every((v) => texte(v.nom) && texte(v.texte)), 'variante incomplète')
 
