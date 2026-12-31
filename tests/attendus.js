@@ -578,7 +578,7 @@ export const ATTENDUS = [
       Beurre: ['15 g', '30 g', '60 g'],
     },
     temps: ['5 min', '5 min à 10 min', '4 h'],
-    cuisson: [5, 5], textes: ['5 min au bain-marie', '4 h 05 à 4 h 10', '4 h 30 à 4 h 35', 'Lait (ingrédient facultatif)', '48 heures au plus', 'dans les 24 heures', 'Ne pas congeler', 'arrondis à l\'unité', 'femmes enceintes'],
+    cuisson: [5, 5], textes: ['5 min au bain-marie', '4 h 05 à 4 h 10', '4 h 30 à 4 h 35', 'Lait (ingrédient facultatif)', '24 heures au plus', 'Ne pas congeler', 'arrondis à l\'unité', 'femmes enceintes'],
     sources: ['https://cequonmangecesoir.fr/recettes/mousse-au-chocolat/', 'https://mariefoodtips.com/mousses-au-chocolat-traditionnelle/'],
     etapes: [
       ['Fondre le chocolat', '05:00', ['Chocolat noir : 200 g', 'Beurre : 30 g']],

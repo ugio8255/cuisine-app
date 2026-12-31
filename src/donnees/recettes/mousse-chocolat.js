@@ -52,7 +52,7 @@ export default {
     { ingredient: 'beurre', par: 'rien, il est facultatif', limites: 'La mousse est un peu plus légère.', allergenes: [] },
   ],
   conservation: {
-    refrigerateur: '48 heures au plus, couverte. Les deux sources conseillent de la manger dans les 24 heures, à cause des œufs crus.',
+    refrigerateur: '24 heures au plus, couverte, à cause des œufs crus.',
     congelation: 'Ne pas congeler.',
   },
   sources: [
