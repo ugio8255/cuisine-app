@@ -1,0 +1,28 @@
+// Contrôle du site publié : SITE=https://… npm run test:site
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { CATEGORIES } from '../../src/donnees/categories.js'
+import { MENU } from '../../src/menu.js'
+import { MOBILE, ouvrirNavigateur, verifierMenuVide, verifierPwa } from '../outils.js'
+
+test('site publié : version, menu, manifest, icônes, service worker et hors ligne', async (t) => {
+  const site = process.env.SITE
+  assert.ok(site?.startsWith('https://') && site.endsWith('/'), 'SITE doit être une adresse https terminée par /')
+  const navigateur = await ouvrirNavigateur()
+  t.after(() => navigateur.close())
+  const contexte = await navigateur.newContext(MOBILE)
+  const page = await contexte.newPage()
+  const erreurs = []
+  page.on('pageerror', (e) => erreurs.push(e.message))
+  await page.goto(site)
+  const { version } = JSON.parse(readFileSync('package.json'))
+  assert.ok((await page.locator('.version').textContent()).includes(`Version ${version}`))
+  if (!MENU.length) await verifierMenuVide(page, CATEGORIES)
+  await verifierPwa(page, site)
+  await contexte.setOffline(true)
+  await page.reload()
+  await page.getByRole('link', { name: 'Aide et sources' }).click()
+  await page.getByRole('heading', { name: 'Conservation' }).waitFor()
+  assert.deepEqual(erreurs, [])
+})

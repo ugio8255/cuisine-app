@@ -1,0 +1,102 @@
+// Recalcul des portions. La recette de référence n'est jamais modifiée.
+import { UNITES } from '../donnees/referentiels.js'
+import { fmtN, net } from './format.js'
+
+/**
+ * Règles de recalcul d'un ingrédient (champ « regle ») :
+ *  proportionnel  par défaut
+ *  prudent        sel, épices, piment : { part } de la hausse appliquée, proportionnel à la baisse
+ *  agent          levure chimique, gélatine… : proportionnel, à peser, avec avertissement
+ *  liquide        { fixe } part qui s'évapore quel que soit le nombre de portions, ou { parts: [a, b] } fourchette
+ *  entier         œufs, pièces entières : arrondi au { pas }, 1 par défaut
+ *  fixe           quantité inchangée
+ * « part » et « parts » par défaut sont des conventions de prudence de l'application, pas des valeurs de recette.
+ */
+export const REGLES = ['proportionnel', 'prudent', 'agent', 'liquide', 'entier', 'fixe']
+export const PART_PRUDENTE = 0.75
+export const PARTS_LIQUIDE = [0.7, 1]
+
+const bornes = (q) => (Array.isArray(q) ? q : [q, q])
+const amorti = (f, part) => 1 + (f - 1) * part
+const auPas = (x, pas) => net(Math.max(1, Math.round(net(x / pas))) * pas)
+
+/** Arrondi lisible d'une masse ou d'un volume, dans l'unité de la recette. */
+function arrondirMesure(x, unite, large) {
+  const k = UNITES[unite]?.facteur ?? 1
+  const base = x * k
+  let pas = base < 10 ? 0.1 : 1
+  if (large) pas = base < 1 ? 0.1 : base < 10 ? 0.5 : base < 100 ? 1 : base < 1000 ? 10 : 50
+  return net((Math.round(net(base / pas)) * pas) / k)
+}
+
+export function recalculer(ing, portions, reference) {
+  const f = portions / reference
+  const regle = ing.regle ?? {}
+  const type = regle.type ?? 'proportionnel'
+  const notes = []
+  const gouter = () => { if (regle.gouter) notes.push('goûter et ajuster') }
+  if (ing.quantite == null) {
+    gouter()
+    return { quantite: null, notes }
+  }
+  const { unite } = ing
+  const ref = bornes(ing.quantite)
+  if (f === 1) {
+    gouter()
+    return { quantite: { min: ref[0], max: ref[1], unite }, notes }
+  }
+
+  let brut
+  if (type === 'fixe') brut = ref
+  else if (type === 'prudent') brut = ref.map((q) => q * (f > 1 ? amorti(f, regle.part ?? PART_PRUDENTE) : f))
+  else if (type === 'liquide' && regle.fixe != null) brut = ref.map((q) => regle.fixe + (q - regle.fixe) * f)
+  else if (type === 'liquide') {
+    const k = (regle.parts ?? PARTS_LIQUIDE).map((p) => amorti(f, p)).sort((a, b) => a - b)
+    brut = [ref[0] * k[0], ref[1] * k[1]]
+  } else brut = ref.map((q) => q * f)
+
+  const pas = type === 'entier' ? regle.pas ?? 1 : UNITES[unite]?.pas
+  let valeurs
+  if (type === 'fixe') valeurs = brut
+  else if (pas && (type === 'entier' || brut[0] >= pas)) {
+    valeurs = brut.map((x) => auPas(x, pas))
+    if (valeurs.some((v, i) => Math.abs(v - brut[i]) > 0.005)) {
+      notes.push(`arrondi, calcul exact : ${[...new Set(brut.map((x) => fmtN(x)))].join(' à ')}`)
+    }
+  } else valeurs = brut.map((x) => arrondirMesure(x, unite, type === 'prudent' || type === 'liquide'))
+
+  if (type === 'fixe') notes.push('quantité inchangée')
+  if (type === 'prudent' && f > 1) notes.push('hausse volontairement réduite')
+  if (type === 'agent') notes.push('à peser avec précision, résultat à surveiller')
+  if (type === 'liquide') notes.push('commencer par le moins, ajouter au besoin')
+  gouter()
+  return { quantite: { min: valeurs[0], max: valeurs[1], unite }, notes }
+}
+
+/**
+ * Durée d'une étape. Le nombre de portions ne la multiplie jamais : il la signale « à surveiller ».
+ * Seule une table fournie par la recette (épaisseur, taille, récipient) peut la changer.
+ */
+export function dureeEtape(etape, { portions, reference, choix }) {
+  const regle = etape.regleTemps
+  const i = Number.isInteger(choix) && regle?.valeurs[choix] ? choix : regle?.reference
+  return {
+    duree: regle ? regle.valeurs[i].duree : etape.duree ?? null,
+    choix: regle ? i : null,
+    surveiller: etape.phase === 'cuisson' && portions !== reference,
+  }
+}
+
+/** Minuteur d'une étape, en minutes : le bas de la fourchette, pour vérifier à temps. */
+export function dureeMinuteur(etape, contexte) {
+  if (!etape.minuteur) return null
+  if (typeof etape.minuteur === 'number' && !etape.regleTemps) return etape.minuteur
+  return bornes(dureeEtape(etape, contexte).duree)[0]
+}
+
+/** Avertissements de récipient, seulement si la recette donne ses limites. */
+export const avertissements = (recette, portions) => (recette.capacites ?? [])
+  .filter((c) => portions > c.portionsMax)
+  .map((c) => (c.type === 'fournees'
+    ? `${c.nom} : cuire en ${Math.ceil(portions / c.portionsMax)} fois, ${c.portionsMax} portions au plus à chaque fois.`
+    : `${c.nom} : prévoir un récipient plus grand au-delà de ${c.portionsMax} portions.`) + (c.note ? ` ${c.note}` : ''))
