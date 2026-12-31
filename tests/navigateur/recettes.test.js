@@ -1,7 +1,7 @@
 import test, { describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { ATTENDUS } from '../attendus.js'
-import { MOBILE, ouvrirNavigateur, servir, verifierRecette } from '../outils.js'
+import { MOBILE, ouvrirNavigateur, servir, verifierEnsemble, verifierRecette } from '../outils.js'
 
 describe('recettes', { concurrency: 3 }, () => {
   for (const [i, attendu] of ATTENDUS.entries()) {
@@ -21,4 +21,11 @@ describe('recettes', { concurrency: 3 }, () => {
       assert.deepEqual(erreurs, [])
     })
   }
+  test('recommencer une recette, courses combinées', async (t) => {
+    const [navigateur, site] = await Promise.all([ouvrirNavigateur(), servir('dist', 4420)])
+    t.after(async () => { await navigateur.close(); await site.fermer() })
+    const page = await (await navigateur.newContext(MOBILE)).newPage()
+    page.setDefaultTimeout(10000)
+    await verifierEnsemble(page, site.url)
+  })
 })

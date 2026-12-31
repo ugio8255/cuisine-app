@@ -1,6 +1,6 @@
 // Recalcul des portions. La recette de référence n'est jamais modifiée.
 import { UNITES } from '../donnees/referentiels.js'
-import { fmtN, net } from './format.js'
+import { fmtN, fmtQuantite, net } from './format.js'
 
 /**
  * Règles de recalcul d'un ingrédient (champ « regle ») :
@@ -97,8 +97,15 @@ export function ingredientsEtape(recette, n, portions) {
     }
     // L'arrondi exact n'a de sens que sur le total.
     if (solde || quantite != null) calcul.notes = calcul.notes.filter((t) => !t.startsWith('arrondi'))
-    return { ing, calcul, mention }
+    // Une part décrite par sa mention n'a pas besoin de la précision générale (« prélevée à l'étape 4 »).
+    return { ing: mention && quantite != null ? { ...ing, preparation: undefined } : ing, calcul, mention }
   })
+}
+
+/** Texte d'une étape : « {identifiant} » devient la quantité de cet ingrédient à cette étape. */
+export function texteEtape(recette, n, portions) {
+  const ingredients = ingredientsEtape(recette, n, portions)
+  return recette.etapes[n].texte.replace(/\{([\w-]+)\}/g, (_, id) => fmtQuantite(ingredients.find((x) => x.ing.id === id).calcul.quantite))
 }
 
 /**

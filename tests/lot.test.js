@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { RECETTES } from '../src/donnees/recettes/index.js'
 import { composerListe } from '../src/lib/courses.js'
 import { fmtPlage, fmtQuantite } from '../src/lib/format.js'
-import { dureeEtape, ingredientsEtape, minuteursEtape, recalculer } from '../src/lib/recalcul.js'
+import { dureeEtape, ingredientsEtape, minuteursEtape, recalculer, texteEtape } from '../src/lib/recalcul.js'
 import { defauts } from '../src/lib/recettes.js'
 import { ATTENDUS } from './attendus.js'
 
@@ -36,3 +36,27 @@ for (const r of RECETTES) {
     assert.ok(!articles.some((x) => /^eau\b/i.test(x.nom)))
   })
 }
+
+const article = (selection, nom) => composerListe(selection, RECETTES).flatMap((x) => x.articles).filter((a) => a.nom.startsWith(nom)).map((a) => [a.nom, net(a.quantite), a.facultatif])
+
+test('courses : bouillon de la soupe facultatif et recalculé, additionné à celui du riz', () => {
+  for (const [portions, q] of [[2, '810 ml'], [4, '1,25 l'], [8, '2,5 l']]) {
+    assert.deepEqual(article([{ id: 'soupe-pois-casses', portions }], 'Bouillon'), [['Bouillon de légumes (ou eau)', q, true]])
+  }
+  assert.deepEqual(article([{ id: 'soupe-pois-casses', portions: 4 }, { id: 'riz-pilaf', portions: 4 }], 'Bouillon'), [['Bouillon de légumes (ou eau)', '1,63 l', false]])
+})
+test('courses combinées : une seule ligne d’huile, total juste', () => {
+  const toutes = (portions) => RECETTES.map(({ id }) => ({ id, portions }))
+  // 60 + 45 + 30 + 60 + 45, puis le double.
+  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '240 ml + un filet pour servir', false]])
+  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '480 ml + un filet pour servir', false]])
+})
+test('une étape ne renvoie jamais à elle-même, et son texte suit les portions', () => {
+  for (const r of RECETTES) r.etapes.forEach((_, n) => {
+    for (const { ing } of ingredientsEtape(r, n, r.portions)) assert.ok(!ing.preparation?.includes(`étape ${n + 1}`), `${r.id}, étape ${n + 1}`)
+    assert.doesNotMatch(texteEtape(r, n, r.portions), /[{}]|undefined/)
+  })
+  const pates = RECETTES.find((r) => r.id === 'pates-tomate-basilic')
+  assert.match(net(texteEtape(pates, 3, 4)), /Réserver 250 ml d'eau de cuisson avant d'égoutter/)
+  assert.match(net(texteEtape(pates, 3, 8)), /Réserver 430 à 500 ml d'eau/)
+})

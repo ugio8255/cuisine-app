@@ -57,6 +57,7 @@ export function defauts(r, categories = CATEGORIES) {
     exiger(texte(s.titre) && texte(s.texte), `${nom} : titre ou texte absent`)
     exiger(liste(s.ingredients).every((x) => ids.includes(x.id ?? x)), `${nom} : ingrédient inconnu`)
     exiger(liste(s.ingredients).every((x) => x.quantite == null || positif(x.quantite)), `${nom} : quantité invalide`)
+    exiger([...(s.texte ?? '').matchAll(/\{([^}]*)\}/g)].every(([, id]) => liste(s.ingredients).some((x) => (x.id ?? x) === id)), `${nom} : quantité inconnue dans le texte`)
     exiger(s.duree == null || duree(s.duree), `${nom} : durée invalide`)
     exiger(['preparation', 'cuisson', 'repos'].includes(s.phase), `${nom} : phase inconnue`)
     exiger(!s.temperature || (positif(s.temperature.valeur) && texte(s.temperature.lieu)), `${nom} : température invalide`)

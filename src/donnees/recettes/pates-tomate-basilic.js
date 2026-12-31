@@ -39,8 +39,8 @@ export default {
     },
     {
       titre: 'Cuire les pâtes', phase: 'cuisson',
-      ingredients: ['pates', 'eau-pates', 'sel-eau', { id: 'eau-reservee', quantite: 250, mention: 'à mettre de côté avant d\'égoutter' }],
-      texte: 'Pendant que la sauce mijote, plonger les pâtes dans l\'eau bouillante salée. Compter 1 min de moins que le temps du paquet. Mettre de côté l\'eau de cuisson indiquée, puis égoutter sans rincer.',
+      ingredients: ['pates', 'eau-pates', 'sel-eau', { id: 'eau-reservee', quantite: 250, mention: 'à réserver avant d\'égoutter' }],
+      texte: 'Pendant que la sauce mijote, plonger les pâtes dans l\'eau bouillante salée. Compter 1 min de moins que le temps du paquet. Réserver {eau-reservee} d\'eau de cuisson avant d\'égoutter, sans rincer les pâtes.',
     },
     {
       titre: 'Lier pâtes et sauce', phase: 'cuisson', duree: 1, minuteur: true, ingredients: [{ id: 'pates', mention: 'cuites, poids sec de départ' }, 'eau-reservee'],

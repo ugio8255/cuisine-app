@@ -39,7 +39,7 @@ export const ATTENDUS = [
       ['Mijoter avec la tomate', '15:00', ['Tomates pelées avec leur jus : 400 g']],
       ['Assaisonner et servir', null, ['Sel fin : 6 g', 'Poivre noir moulu : 1 g', "Huile d'olive extra-vierge : un filet"]],
     ],
-    courses: ['Ail 3 gousses', 'Sauge fraîche 10 feuilles', 'Haricots cannellini secs 300 g', "Huile d'olive extra-vierge 60 ml + un filet pour servir",
+    courses: ['Ail 3 gousses', 'Sauge fraîche 10 feuilles', 'Haricots cannellini secs 300 g', "Huile d'olive 60 ml + un filet pour servir",
       'Tomates pelées avec leur jus 400 g', 'Poivre noir moulu 1 g', 'Sel fin 6 g'],
   },
   {
@@ -80,7 +80,7 @@ export const ATTENDUS = [
       ['Assaisonner et laisser reposer', '05:00', ['Garam masala : 2 g', 'Jus de citron : 15 ml', 'Sel fin : 7 g', 'Piment en poudre : 1 g', 'Coriandre fraîche : 10 g']],
     ],
     courses: ['Ail 3 gousses', 'Coriandre fraîche facultatif 10 g', 'Gingembre frais 15 g', 'Jus de citron 15 ml', 'Oignon jaune 200 g',
-      "Huile neutre ou d'olive 45 ml", 'Pois chiches secs 250 g', 'Tomates concassées avec leur jus 400 g',
+      "Huile d'olive 45 ml", 'Pois chiches secs 250 g', 'Tomates concassées avec leur jus 400 g',
       'Coriandre moulue 4 g', 'Cumin moulu 3 g', 'Curcuma moulu 2 g', 'Garam masala 2 g', 'Graines de cumin 3 g', 'Piment en poudre facultatif 1 g', 'Sel fin 7 g'],
   },
   {
@@ -110,7 +110,7 @@ export const ATTENDUS = [
       ['Mijoter', '45:00', []],
       ['Mixer et ajuster', '05:00', ['Eau chaude : au besoin', 'Sel fin : 6 g', 'Poivre noir moulu : 1 g']],
     ],
-    courses: ['Ail 1 gousse', 'Carottes 200 g', 'Céleri branche facultatif 80 g', 'Oignon jaune 150 g', 'Thym 2 brins', "Huile d'olive 30 ml", 'Pois cassés secs 250 g',
+    courses: ['Ail 1 gousse', 'Carottes 200 g', 'Céleri branche facultatif 80 g', 'Oignon jaune 150 g', 'Thym 2 brins', 'Bouillon de légumes (ou eau) facultatif 1,25 l', "Huile d'olive 30 ml", 'Pois cassés secs 250 g',
       'Laurier 1 feuille', 'Poivre noir moulu 1 g', 'Sel fin 6 g'],
   },
   {
@@ -221,6 +221,6 @@ export const ATTENDUS = [
       ['Cuire à couvert', '15:00', []],
       ['Laisser reposer', '10:00', []],
     ],
-    courses: ['Oignon jaune 100 g', 'Beurre 30 g', 'Bouillon de légumes 375 ml', 'Riz basmati ou long grain 250 g', 'Laurier facultatif 1 feuille', 'Poivre noir moulu 1 g', 'Sel fin 5 g'],
+    courses: ['Oignon jaune 100 g', 'Beurre 30 g', 'Bouillon de légumes (ou eau) 375 ml', 'Riz basmati ou long grain 250 g', 'Laurier facultatif 1 feuille', 'Poivre noir moulu 1 g', 'Sel fin 5 g'],
   },
 ]

@@ -12,7 +12,7 @@ export default {
   ustensiles: ['Passoire fine', 'Grande casserole ou cocotte', 'Cuillère en bois', 'Mixeur plongeant'],
   ingredients: [
     ing('pois', 'Pois cassés secs', 250, 'g', 'Base', 'epicerie'),
-    ing('liquide', 'Eau ou bouillon de légumes peu salé', 1.25, 'l', 'Base', 'divers', { achat: false, regle: { type: 'liquide' } }),
+    ing('liquide', 'Eau ou bouillon de légumes peu salé', 1.25, 'l', 'Base', 'epicerie', { achat: 'facultatif', regle: { type: 'liquide' } }),
     ing('eau-chaude', 'Eau chaude', null, null, 'Base', 'divers', { achat: false, mesure: 'au besoin', preparation: 'pour ajuster la texture' }),
     ing('oignon', 'Oignon jaune', 150, 'g', 'Légumes', 'fruits-legumes', { preparation: 'en petits dés' }),
     ing('carottes', 'Carottes', 200, 'g', 'Légumes', 'fruits-legumes', { preparation: 'en petits dés' }),
@@ -68,6 +68,6 @@ export default {
   statut: 'validee',
   notes: [
     'Les 6 g de sel et 1 g de poivre pour 4 personnes sont des quantités de départ. Avec du bouillon, goûter avant de saler.',
-    'Avec du bouillon, l\'ajouter soi-même aux courses et lire son étiquette : il peut contenir du gluten ou du céleri.',
+    'Avec du bouillon, lire son étiquette : il peut contenir du gluten ou du céleri.',
   ],
 }

@@ -1,5 +1,5 @@
 // Liste de courses : regroupement par rayon et addition des quantités compatibles.
-import { RAYONS, UNITES } from '../donnees/referentiels.js'
+import { NOMS_COURSES, RAYONS, UNITES } from '../donnees/referentiels.js'
 import { fmtQuantite, net } from './format.js'
 import { recalculer } from './recalcul.js'
 import { normaliser } from './recettes.js'
@@ -14,10 +14,11 @@ export function composerListe(selection, recettes) {
     if (!r) continue
     for (const ing of r.ingredients) {
       if (ing.achat === false) continue
-      const cle = normaliser(ing.nom)
-      const a = articles.get(cle) ?? { cle, nom: ing.nom, rayon: ing.rayon, totaux: {}, facultatif: true, sansQuantite: new Set() }
+      const nom = NOMS_COURSES[ing.nom] ?? ing.nom
+      const cle = normaliser(nom)
+      const a = articles.get(cle) ?? { cle, nom, rayon: ing.rayon, totaux: {}, facultatif: true, sansQuantite: new Set() }
       articles.set(cle, a)
-      a.facultatif &&= !!ing.facultatif
+      a.facultatif &&= !!ing.facultatif || ing.achat === 'facultatif'
       const { quantite: q } = recalculer(ing, portions, r.portions)
       if (!q) { a.sansQuantite.add(ing.mesure ? [ing.mesure, ing.preparation].filter(Boolean).join(' ') : 'selon le goût'); continue }
       const u = UNITES[q.unite]

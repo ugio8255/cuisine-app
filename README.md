@@ -48,9 +48,9 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 
 ### Ingrédient
 
-`id`, `nom`, `quantite` (nombre, `[min, max]` ou `null` pour « selon le goût »), `unite`, `preparation`, `groupe`, `rayon`, `allergenes` (liste obligatoire, vide s'il n'y en a pas), `allergenesPossibles` (selon le produit, par exemple un bouillon), `facultatif`, `regle`, `mesure` (texte affiché quand `quantite` vaut `null`, « un filet »), `achat: false` pour l'exclure des courses (eau).
+`id`, `nom`, `quantite` (nombre, `[min, max]` ou `null` pour « selon le goût »), `unite`, `preparation`, `groupe`, `rayon`, `allergenes` (liste obligatoire, vide s'il n'y en a pas), `allergenesPossibles` (selon le produit, par exemple un bouillon), `facultatif`, `regle`, `mesure` (texte affiché quand `quantite` vaut `null`, « un filet »), `achat: false` pour l'exclure des courses (eau), `achat: 'facultatif'` pour l'y proposer sans l'imposer.
 
-Le même ingrédient doit porter le même `nom` d'une recette à l'autre pour s'additionner dans les courses.
+Le même ingrédient doit porter le même `nom` d'une recette à l'autre pour s'additionner dans les courses. Sinon, donner un nom commun dans `NOMS_COURSES` (`src/donnees/referentiels.js`).
 
 | `regle.type` | Recalcul |
 |---|---|
@@ -69,7 +69,7 @@ Le même ingrédient doit porter le même `nom` d'une recette à l'autre pour s'
 
 Dans `ingredients`, un identifiant reprend la quantité totale. Pour un ingrédient réparti sur plusieurs étapes : `{ id, quantite }` pour une part, `{ id, solde: true }` pour ce qui reste, `{ id, mention }` pour une simple précision.
 
-Ne pas écrire de quantité dans `texte` : elle ne suivrait pas les portions.
+Ne pas écrire de quantité dans `texte` : elle ne suivrait pas les portions. Écrire `{identifiant}` pour afficher celle d'un ingrédient de l'étape.
 
 `regleTemps` : `{ critere, reference, valeurs: [{ nom, duree }] }`, où `reference` est le rang de la valeur de base. C'est la seule façon de faire varier une durée.
 

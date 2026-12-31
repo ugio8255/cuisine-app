@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { CATEGORIES } from '../../src/donnees/categories.js'
 import { MENU } from '../../src/menu.js'
-import { MOBILE, ouvrirNavigateur, verifierMenu, verifierPwa, verifierRecette } from '../outils.js'
+import { MOBILE, ouvrirNavigateur, verifierMenu, verifierPwa, verifierEnsemble, verifierRecette } from '../outils.js'
 import { ATTENDUS } from '../attendus.js'
 
 test('site publié : version, menu, manifest, icônes, service worker et hors ligne', async (t) => {
@@ -38,4 +38,11 @@ describe('recettes', { concurrency: 3 }, () => {
       await verifierRecette(page, process.env.SITE, attendu)
     })
   }
+  test('site publié : recommencer une recette, courses combinées', async (t) => {
+    const navigateur = await ouvrirNavigateur()
+    t.after(() => navigateur.close())
+    const page = await (await navigateur.newContext(MOBILE)).newPage()
+    page.setDefaultTimeout(10000)
+    await verifierEnsemble(page, process.env.SITE)
+  })
 })

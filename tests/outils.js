@@ -110,3 +110,45 @@ export async function verifierRecette(page, adresse, a) {
   await page.locator('.case').first().waitFor()
   assert.deepEqual((await page.locator('.case').allInnerTexts()).map(net), a.courses)
 }
+
+/** Reprise du mode cuisine et courses de plusieurs recettes ensemble. */
+export async function verifierEnsemble(page, adresse) {
+  const bouton = (name) => page.getByRole('button', { name, exact: true })
+  await page.goto(`${adresse}#/recette/pates-tomate-basilic`)
+  await bouton('Favori : Pâtes à la tomate et au basilic').click()
+  await bouton('Augmenter : Portions').click()
+  await bouton('Ajouter aux courses').click()
+  await page.getByRole('link', { name: 'Cuisiner pas à pas' }).click()
+  await page.getByText('Étape 1 sur 6').waitFor()
+  assert.equal(await bouton('Recommencer').count(), 0) // rien à recommencer
+  await page.getByRole('checkbox', { name: /Ail/ }).check()
+  await bouton('Suivant').click()
+  await bouton('Démarrer').click()
+  await bouton('Pause').click()
+  await bouton('Suivant').click()
+  await bouton('Démarrer').click()
+  await bouton('Suivant').click()
+  assert.match(net(await page.locator('.etape').innerText()), /Réserver 290 à 310 ml d'eau de cuisson avant d'égoutter/)
+  assert.doesNotMatch(await page.locator('.etape').innerText(), /étape 4/)
+
+  await page.reload() // rouverte plus tard : même étape, mais on peut recommencer
+  await page.getByText('Étape 4 sur 6 · 5 portions').waitFor()
+  await bouton('Recommencer').click()
+  await page.getByText('Étape 1 sur 6 · 5 portions').waitFor()
+  assert.equal(await page.getByRole('checkbox', { name: /Ail/ }).isChecked(), false)
+  assert.equal(await page.locator('.barre-minuteurs p').count(), 1) // celui en marche est gardé
+  await bouton('Suivant').click()
+  assert.equal(await page.locator('.chrono').textContent(), '02:00') // celui en pause est remis à zéro
+
+  await page.goto(`${adresse}#/recette/pates-tomate-basilic`)
+  assert.equal(await bouton('Favori : Pâtes à la tomate et au basilic').getAttribute('aria-pressed'), 'true')
+  await page.getByRole('link', { name: 'Voir la liste de courses' }).click()
+  await bouton('Diminuer : Portions : Pâtes à la tomate et au basilic').click()
+  for (const nom of ["Haricots blancs à la tomate (fagioli all'uccelletto)", 'Pois chiches mijotés à la tomate et aux épices (chana masala)', 'Soupe de pois cassés', 'Ratatouille', 'Riz pilaf']) {
+    await page.getByLabel('Ajouter une recette').selectOption(nom)
+  }
+  const lignes = async (t) => (await page.locator('.case', { hasText: t }).allInnerTexts()).map(net)
+  assert.deepEqual(await lignes('Huile'), ["Huile d'olive 240 ml + un filet pour servir"])
+  assert.deepEqual(await lignes('Bouillon'), ['Bouillon de légumes (ou eau) 1,63 l'])
+  assert.deepEqual(await lignes(/^Eau/), [])
+}

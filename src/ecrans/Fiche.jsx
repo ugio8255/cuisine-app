@@ -3,7 +3,7 @@ import { ALLERGENES, DIFFICULTES, REGIMES } from '../donnees/referentiels.js'
 import { Avis, Liste, Portions } from '../champs.jsx'
 import { PORTIONS } from '../lib/etat.js'
 import { fmtPlage, fmtQuantite } from '../lib/format.js'
-import { avertissements, dureeEtape, recalculer } from '../lib/recalcul.js'
+import { avertissements, dureeEtape, recalculer, texteEtape } from '../lib/recalcul.js'
 import { CHAMPS_LEGUMES_SECS, allergenes, allergenesFacultatifs, allergenesPossibles, plageTotale } from '../lib/recettes.js'
 import { Etoile } from './Plats.jsx'
 
@@ -109,7 +109,7 @@ export default function Fiche({ r, etat, maj }) {
       <section>
         <h2>Préparation</h2>
         <ol className="etapes">
-          {r.etapes.map((s, n) => <li key={n}><h3>{s.titre}</h3><p>{s.texte}</p><Reperes r={r} n={n} etat={etat} maj={maj} /></li>)}
+          {r.etapes.map((s, n) => <li key={n}><h3>{s.titre}</h3><p>{texteEtape(r, n, portions)}</p><Reperes r={r} n={n} etat={etat} maj={maj} /></li>)}
         </ol>
       </section>
 

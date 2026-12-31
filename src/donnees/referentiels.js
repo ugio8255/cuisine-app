@@ -69,3 +69,11 @@ export const UNITES = {
   botte: { nom: 'botte', pluriel: 'bottes', pas: 0.5 },
   boite: { nom: 'boîte', pluriel: 'boîtes', pas: 0.5 },
 }
+
+/** Nom unique dans les courses pour un même achat nommé différemment selon les fiches. */
+export const NOMS_COURSES = {
+  'Huile d\'olive extra-vierge': 'Huile d\'olive',
+  'Huile neutre ou d\'olive': 'Huile d\'olive',
+  'Bouillon de légumes': 'Bouillon de légumes (ou eau)',
+  'Eau ou bouillon de légumes peu salé': 'Bouillon de légumes (ou eau)',
+}
