@@ -70,6 +70,7 @@ export function recalculer(ing, portions, reference) {
   if (type === 'fixe') notes.push('quantité inchangée')
   if (type === 'prudent' && f > 1) notes.push('hausse volontairement réduite')
   if (type === 'agent') notes.push('à peser avec précision, résultat à surveiller')
+  if (type === 'liquide') notes.push('pas proportionnel aux portions : le besoin dépend aussi du récipient')
   if (type === 'liquide' && !regle.note) notes.push('commencer par le moins, ajouter au besoin')
   gouter()
   return { quantite: { min: valeurs[0], max: valeurs[1], unite }, notes }
@@ -137,9 +138,20 @@ export function minuteursEtape(etape, contexte) {
 }
 
 /** Moule ou plat de même épaisseur : la surface suit les portions, donc les côtés suivent leur racine carrée. */
-function conseilMoule({ moule, portions: reference }, portions) {
+const coteMoule = (cm, recette, portions) => Math.round(cm * Math.sqrt(portions / recette.portions))
+
+/** Ustensiles pour ces portions : « {moule} » devient le moule rond à la taille conseillée. */
+export const ustensilesPour = (r, portions) => (r.ustensiles ?? [])
+  .map((u) => u.replace('{moule}', () => `${r.moule.nom} de ${coteMoule(r.moule.diametre, r, portions)} cm`))
+
+/** Temps de cuisson donné pour un seul moule : moule conseillé et moule du repère, si les portions ont changé. */
+export const repereMoule = (r, portions) => (r.temps.selonMoule && portions !== r.portions
+  ? { conseille: coteMoule(r.moule.diametre, r, portions), repere: r.moule.diametre } : null)
+
+function conseilMoule(recette, portions) {
+  const { moule, portions: reference } = recette
   if (!moule || portions === reference) return []
-  const cote = (cm) => Math.round(cm * Math.sqrt(portions / reference))
+  const cote = (cm) => coteMoule(cm, recette, portions)
   const taille = moule.diametre ? `${cote(moule.diametre)} cm de diamètre` : `${cote(moule.longueur)} × ${cote(moule.largeur)} cm`
   return [`${moule.nom} : environ ${taille}, pour garder la même épaisseur. ${moule.note}`]
 }

@@ -163,7 +163,7 @@ export const ATTENDUS = [
       Ail: ['1 gousse', '2 gousses', '4 gousses'],
       'Sel fin': ['2,5 g', '5 g', '9 g'],
       'Poivre noir moulu': POIVRE,
-      'Eau de cuisson réservée': ['30 à 78 ml', '60 à 120 ml', '100 à 240 ml'],
+      'Eau de cuisson réservée': ['130 à 160 ml', '250 ml', '430 à 500 ml'],
       'Basilic frais': ['7,5 g', '15 g', '30 g'],
       'Parmesan râpé': ['20 g', '40 g', '80 g'],
     },
@@ -246,7 +246,7 @@ export const ATTENDUS = [
       'Poivre noir moulu': POIVRE,
     },
     temps: ['4 min', '5 min', '10 min', '10 min', '10 min'],
-    textes: ['30 min à 35 min', 'végétalien', 'sont des quantités de départ', 'Garder un frémissement', '3 jours en boîte fermée'],
+    cuisson: [39, 39], textes: ['39 min', '54 min', 'végétalien', 'sont des quantités de départ', 'Garder un frémissement', '3 jours en boîte fermée'],
     sources: ['https://lisettecuisine.fr/la-soupe-de-legumes-maison-la-recette-facile-qui-regale',
       'https://so-cuisine.fr/soupe-de-legumes-maison-une-methode-facile-et-des-variantes-pour-toute-la-semaine/'],
     etapes: [
@@ -303,7 +303,7 @@ export const ATTENDUS = [
     },
     conseils: { 2: /environ 18 × 13 cm/, 4: null, 8: /environ 35 × 25 cm/ },
     temps: ['10 min à 15 min', '40 min à 50 min', '10 min'],
-    textes: ['55 min à 1 h 05', 'le test du couteau prime', 'ne contient pas de fromage', 'sont des quantités de départ', '3 jours en boîte fermée'],
+    cuisson: [50, 65], textes: ['50 min à 1 h 05', '1 h 20 à 1 h 35', 'le test du couteau prime', 'ne contient pas de fromage', 'sont des quantités de départ', '3 jours en boîte fermée'],
     sources: ['https://www.cuisineo.com/recettes/gratin-dauphinois.html', 'https://gastrovino.fr/recette-du-gratin-dauphinois/'],
     etapes: [
       ['Trancher et préparer le plat', null, ['Pommes de terre à chair fondante : 800 g', 'Ail : 1 gousse', 'Beurre : 10 g']],
@@ -333,11 +333,11 @@ export const ATTENDUS = [
       'Persil plat ou ciboulette': ['5 g', '10 g', '20 g'],
     },
     temps: ['20 min à 25 min', '20 min'],
-    textes: ['végétalien', 'Aucun trempage', 'Moutarde', 'sont des quantités de départ', '30 min avant de servir', 'éclater les peaux'],
+    cuisson: [20, 25], textes: ['végétalien', 'Aucun trempage', 'Moutarde', 'sont des quantités de départ', '30 min avant de servir', 'éclater les peaux'],
     sources: ['https://saladiers.com/blogs/recette-salade/que-mettre-salade-de-lentilles', 'https://gustant.fr/blogs/recettes-saison/salade-de-lentilles'],
     etapes: [
       ['Trier et rincer', null, ['Lentilles vertes : 250 g']],
-      ['Cuire les lentilles', ['15:00', '20:00'], ['Lentilles vertes : 250 g', 'Eau froide : 1 l', 'Carottes : 80 g', 'Oignon jaune : 70 g', 'Laurier : 1 feuille', 'Thym : 1 brin', 'Sel fin : 5 g']],
+      ['Cuire les lentilles', '20:00', ['Lentilles vertes : 250 g', 'Eau froide : 1 l', 'Carottes : 80 g', 'Oignon jaune : 70 g', 'Laurier : 1 feuille', 'Thym : 1 brin', 'Sel fin : 5 g']],
       ['Égoutter', null, ['Carottes : 80 g']],
       ['Préparer la vinaigrette', null, ['Moutarde de Dijon : 15 g', 'Vinaigre de vin rouge ou de cidre : 30 ml', 'Sel fin : 5 g', 'Poivre noir moulu : 1 g', "Huile de colza ou d'olive : 75 ml", 'Échalotes : 50 g']],
       ['Assaisonner et laisser reposer', '20:00', ['Persil plat ou ciboulette : 10 g']],
@@ -364,7 +364,7 @@ export const ATTENDUS = [
       'Coriandre fraîche': ['5 g', '10 g', '20 g'],
     },
     temps: ['5 min', '1 min', '10 min', '8 min à 10 min', '5 min'],
-    textes: ['25 min à 30 min', 'végétalien selon la pâte de curry', 'Possibles selon le produit choisi', "Lire l'étiquette de la pâte de curry", 'sont des quantités de départ', 'il se sépare', 'non compris dans les ingrédients'],
+    cuisson: [24, 26], textes: ['24 min à 26 min', '49 min à 51 min', 'végétalien selon la pâte de curry', 'Possibles selon le produit choisi', "Lire l'étiquette de la pâte de curry", 'sont des quantités de départ', 'il se sépare', 'non compris dans les ingrédients'],
     sources: ['https://a-deux-mains.com/curry-de-legumes-coco-la-recette-facile-qui-change-tout', 'https://carnetsdecuisine.com/recette-facile-de-curry-de-legumes-vegetarien-au-lait-de-coco'],
     etapes: [
       ["Tout préparer d'avance", null, ['Patate douce : 300 g', 'Carottes : 200 g', 'Courgettes : 200 g', 'Oignon jaune : 150 g', 'Ail : 2 gousses', 'Gingembre frais : 10 g']],
@@ -394,7 +394,12 @@ export const ATTENDUS = [
     },
     conseils: { 2: /environ 11 cm de diamètre/, 4: /environ 16 cm de diamètre.*lame sèche/, 8: null },
     temps: ['30 min à 35 min', '10 min'],
-    textes: ['dans un moule de 22 cm', 'Gluten', 'Température ambiante', '3 jours sous cloche', 'Ne pas ouvrir le four avant 25 min', 'lame sèche'],
+    affiche: {
+      2: [/Cuisson à surveiller dans un moule de 11 cm \(repère : 30 min à 35 min pour 22 cm\)/, /Total selon la cuisson/, /Ustensiles Moule rond de 11 cm/, /30 min à 35 min pour 22 cm · à surveiller/],
+      4: [/dans un moule de 16 cm/, /Ustensiles Moule rond de 16 cm/],
+      8: [/Cuisson 30 min à 35 min dans un moule de 22 cm/, /Total 50 min à 55 min/, /Ustensiles Moule rond de 22 cm/],
+    },
+    cuisson: [30, 35], textes: ['dans un moule de 22 cm', 'Gluten', 'Température ambiante', '3 jours sous cloche', 'Ne pas ouvrir le four avant 25 min', 'lame sèche'],
     sources: ['https://cuisine-de-chef.fr/gateau-au-yaourt/', 'https://remedegrandmere.fr/gateau-yaourt-grand-mere/'],
     etapes: [
       ['Préparer le moule', null, ['Beurre : un peu', 'Farine T55 : un peu']],

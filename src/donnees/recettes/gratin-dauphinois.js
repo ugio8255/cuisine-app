@@ -6,7 +6,7 @@ export default {
   categories: ['gratins-tartes'],
   etiquettes: ['accompagnement'],
   portions: 4,
-  temps: { preparation: 20, cuisson: [55, 65], repos: 10 },
+  temps: { preparation: 20, cuisson: [50, 65], repos: 10 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: true, sansLactose: false },
   ustensiles: ['Mandoline avec protège-doigts ou couteau', 'Casserole à fond épais', 'Plat à gratin d\'environ 25 × 18 cm', 'Spatule'],

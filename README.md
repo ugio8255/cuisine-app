@@ -43,6 +43,7 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 | `conservation` | `{ temperatureAmbiante, refrigerateur, congelation, rechauffage }` |
 | `capacites` | `{ nom, type: 'recipient' ou 'fournees', portionsMax, note }`, pour les avertissements |
 | `moule` | `{ nom, diametre }` ou `{ nom, longueur, largeur }` en cm, et `note` : taille conseillée à épaisseur égale quand les portions changent |
+| `temps.selonMoule` | `true` si le temps de cuisson ne vaut que pour le moule rond de référence ; « {moule} » dans `ustensiles` suit alors les portions |
 | `conseilsPortions` | `[{ min, max, texte }]`, par exemple deux poulets pour 8 |
 | `legumesSecs` | `{ variete, trempage, rincage, cuisson, sel, acides, signes }`, tous remplis si présent |
 | `sources` | `{ titre, auteur, url }` en https, ou `reference` pour un livre |

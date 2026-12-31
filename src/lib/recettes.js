@@ -56,7 +56,7 @@ export function defauts(r, categories = CATEGORIES) {
     const nom = `étape ${n + 1}`
     exiger(texte(s.titre) && texte(s.texte), `${nom} : titre ou texte absent`)
     exiger(liste(s.ingredients).every((x) => ids.includes(x.id ?? x)), `${nom} : ingrédient inconnu`)
-    exiger(liste(s.ingredients).every((x) => x.quantite == null || positif(x.quantite)), `${nom} : quantité invalide`)
+    exiger(liste(s.ingredients).every((x) => x.quantite == null || quantite(x.quantite)), `${nom} : quantité invalide`)
     exiger([...(s.texte ?? '').matchAll(/\{([^}]*)\}/g)].every(([, id]) => liste(s.ingredients).some((x) => (x.id ?? x) === id)), `${nom} : quantité inconnue dans le texte`)
     exiger(s.duree == null || duree(s.duree), `${nom} : durée invalide`)
     exiger(['preparation', 'cuisson', 'repos'].includes(s.phase), `${nom} : phase inconnue`)
@@ -83,6 +83,7 @@ export function defauts(r, categories = CATEGORIES) {
     exiger(texte(c.nom) && positif(c.portionsMax) && ['recipient', 'fournees'].includes(c.type), 'capacité invalide')
   }
   exiger(liste(r.conseilsPortions).every((c) => texte(c.texte) && (c.min != null || c.max != null)), 'conseil de portions invalide')
+  exiger(!(r.temps?.selonMoule || liste(r.ustensiles).some((u) => `${u}`.includes('{moule}'))) || positif(r.moule?.diametre), 'diamètre du moule absent')
   exiger(!r.moule || (texte(r.moule.nom) && texte(r.moule.note) && (positif(r.moule.diametre) || (positif(r.moule.longueur) && positif(r.moule.largeur)))), 'moule invalide')
   exiger(!r.legumesSecs || Object.keys(CHAMPS_LEGUMES_SECS).every((k) => texte(r.legumesSecs[k])), 'légumes secs : champs incomplets')
   return e

@@ -69,7 +69,7 @@ export async function verifierRecette(page, adresse, a) {
   await cartes.getByText(a.nom, { exact: true }).click()
   await page.getByRole('heading', { name: 'Ingrédients', exact: true }).waitFor()
 
-  const temps = async () => (await page.locator('.mesures .duree').allInnerTexts()).map((t) => net(t).replace(' · à surveiller', ''))
+  const temps = async () => (await page.locator('.mesures .duree').allInnerTexts()).map((t) => net(t).replace(/( pour \d+ cm)?( · à surveiller)?$/, ''))
   const ref = a.reference ?? 4
   let n = ref
   const essais = [2, 4, 8].map((p, i) => [i, p]).sort((x, y) => (y[1] === ref) - (x[1] === ref)) // référence d'abord
@@ -78,6 +78,10 @@ export async function verifierRecette(page, adresse, a) {
     for (; n < portions; n++) await bouton('Augmenter : Portions').click()
     assert.deepEqual(await lire('.lignes li'), Object.entries(a.quantites).map(([nom, q]) => `${nom.replace(/ \(.*/, '')} : ${q[rang]}`), `${portions} personnes`)
     assert.deepEqual(await temps(), a.temps, `temps pour ${portions}`)
+    const main = net(await page.locator('main').innerText())
+    for (const motif of a.affiche?.[portions] ?? []) assert.match(main, motif)
+    const liquides = Object.values(a.quantites).filter((q) => / à /.test(q[0])).length
+    assert.equal(main.split('pas proportionnel aux portions').length - 1, portions === ref ? 0 : liquides, 'liquides expliqués')
     const avis = page.locator('.avis', { hasText: 'Récipient et cuisson' })
     if (a.conseils?.[portions]) assert.match(net(await avis.innerText()), a.conseils[portions])
     else if (a.conseils) assert.equal(await avis.count(), 0)

@@ -6,7 +6,7 @@ export default {
   categories: ['soupes'],
   etiquettes: ['végétalien'],
   portions: 4,
-  temps: { preparation: 15, cuisson: [30, 35], precision: 'après avoir fait revenir les légumes', repos: 0, total: [54, 59] },
+  temps: { preparation: 15, cuisson: 39, repos: 0 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: true, sansLactose: true },
   ustensiles: ['Couteau et planche', 'Grande casserole ou cocotte', 'Cuillère en bois', 'Mixeur plongeant, facultatif'],

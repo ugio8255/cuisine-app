@@ -3,7 +3,7 @@ import { ALLERGENES, DIFFICULTES, REGIMES } from '../donnees/referentiels.js'
 import { Avis, Liste, Portions } from '../champs.jsx'
 import { PORTIONS } from '../lib/etat.js'
 import { fmtPlage, fmtQuantite } from '../lib/format.js'
-import { avertissements, dureeEtape, recalculer, texteEtape } from '../lib/recalcul.js'
+import { avertissements, dureeEtape, recalculer, repereMoule, texteEtape, ustensilesPour } from '../lib/recalcul.js'
 import { CHAMPS_LEGUMES_SECS, allergenes, allergenesFacultatifs, allergenesPossibles, plageTotale } from '../lib/recettes.js'
 import { Etoile } from './Plats.jsx'
 
@@ -27,6 +27,7 @@ export function Reperes({ r, n, etat, maj }) {
   const s = r.etapes[n]
   const portions = portionsDe(etat, r)
   const { duree, choix, surveiller } = dureeEtape(s, { portions, reference: r.portions, choix: etat.temps[cleEtape(r, n)] })
+  const moule = s.phase === 'cuisson' && repereMoule(r, portions)
   return (
     <>
       {s.regleTemps && (
@@ -35,7 +36,7 @@ export function Reperes({ r, n, etat, maj }) {
       )}
       {(duree || s.temperature) && (
         <p className="mesures">
-          {duree && <span className="duree">{fmtPlage(duree)}{surveiller && ' · à surveiller'}</span>}
+          {duree && <span className="duree">{fmtPlage(duree)}{moule && ` pour ${moule.repere} cm`}{surveiller && ' · à surveiller'}</span>}
           {s.temperature && <span>{s.temperature.lieu} : {s.temperature.valeur} °C</span>}
         </p>
       )}
@@ -65,6 +66,7 @@ export default function Fiche({ r, etat, maj }) {
   const auxCourses = etat.courses.recettes.some((x) => x.id === r.id)
   const groupes = [...new Set(r.ingredients.map((i) => i.groupe ?? ''))]
   const presents = allergenes(r), facultatifs = allergenesFacultatifs(r), possibles = allergenesPossibles(r)
+  const moule = repereMoule(r, portions)
   const temperatures = r.etapes.filter((s) => s.temperature)
 
   return (
@@ -75,8 +77,10 @@ export default function Fiche({ r, etat, maj }) {
           <Etoile r={r} etat={etat} maj={maj} />
         </div>
         <Definitions paires={[
-          ['Préparation', fmtPlage(r.temps.preparation)], ['Cuisson', [fmtPlage(r.temps.cuisson), r.temps.precision].filter(Boolean).join(' ')],
-          ['Repos', fmtPlage(r.temps.repos)], ['Total', fmtPlage(plageTotale(r))],
+          ['Préparation', fmtPlage(r.temps.preparation)], ['Cuisson', moule
+            ? `à surveiller dans un moule de ${moule.conseille} cm (repère : ${fmtPlage(r.temps.cuisson)} pour ${moule.repere} cm)`
+            : [fmtPlage(r.temps.cuisson), r.temps.precision].filter(Boolean).join(' ')],
+          ['Repos', fmtPlage(r.temps.repos)], ['Total', moule ? `selon la cuisson (repère : ${fmtPlage(plageTotale(r))} pour ${moule.repere} cm)` : fmtPlage(plageTotale(r))],
           ['Difficulté', nomDe(DIFFICULTES, r.difficulte)],
           ['Régime', REGIMES.filter((x) => r.regimes[x.id]).map((x) => x.nom).join(', ')],
           ['Étiquettes', r.etiquettes?.join(', ')],
@@ -105,7 +109,7 @@ export default function Fiche({ r, etat, maj }) {
         )}
       </section>
 
-      <Puces titre="Ustensiles" liste={r.ustensiles} />
+      <Puces titre="Ustensiles" liste={ustensilesPour(r, portions)} />
       {r.legumesSecs && (
         <section><h2>Légumes secs</h2><Definitions paires={Object.entries(CHAMPS_LEGUMES_SECS).map(([k, nom]) => [nom, r.legumesSecs[k]])} /></section>
       )}

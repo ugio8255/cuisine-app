@@ -6,7 +6,7 @@ export default {
   categories: ['currys-wok'],
   etiquettes: ['végétalien selon la pâte de curry'],
   portions: 4,
-  temps: { preparation: 20, cuisson: [25, 30], repos: 5 },
+  temps: { preparation: 20, cuisson: [24, 26], repos: 5 },
   difficulte: 'facile',
   // Le gluten dépend de la pâte de curry : « sans gluten » n'est pas annoncé.
   regimes: { vegetarien: true, sansGluten: false, sansLactose: true },

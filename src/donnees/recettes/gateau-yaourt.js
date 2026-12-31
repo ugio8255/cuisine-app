@@ -6,10 +6,10 @@ export default {
   categories: ['desserts'],
   etiquettes: ['goûter'],
   portions: 8,
-  temps: { preparation: 10, cuisson: [30, 35], precision: 'dans un moule de 22 cm', repos: 10 },
+  temps: { preparation: 10, cuisson: [30, 35], precision: 'dans un moule de 22 cm', selonMoule: true, repos: 10 },
   difficulte: 'facile',
   regimes: { vegetarien: true, sansGluten: false, sansLactose: false },
-  ustensiles: ['Moule rond de 22 cm', 'Saladier', 'Bol', 'Fouet', 'Spatule', 'Grille'],
+  ustensiles: ['{moule}', 'Saladier', 'Bol', 'Fouet', 'Spatule', 'Grille'],
   ingredients: [
     ing('yaourt', 'Yaourt nature entier', 125, 'g', 'Pâte', 'cremerie', { allergenes: ['lait'] }),
     ing('sucre', 'Sucre', 210, 'g', 'Pâte', 'epicerie'),

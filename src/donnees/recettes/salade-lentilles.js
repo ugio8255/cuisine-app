@@ -31,10 +31,9 @@ export default {
       texte: 'Retirer les petits cailloux éventuels, puis rincer les lentilles. Aucun trempage n\'est nécessaire.',
     },
     {
-      titre: 'Cuire les lentilles', phase: 'cuisson', duree: [20, 25],
-      minuteurs: [{ nom: 'Avant de saler', duree: 15 }, { nom: 'Cuisson', duree: 20 }],
+      titre: 'Cuire les lentilles', phase: 'cuisson', duree: [20, 25], minuteur: true,
       ingredients: ['lentilles', 'eau', 'carottes', 'oignon', 'laurier', 'thym', { id: 'sel', mention: 'une partie seulement' }],
-      texte: 'Mettre les lentilles, la carotte, l\'oignon et les herbes dans l\'eau froide. Porter à ébullition, baisser aussitôt à petit frémissement et lancer les deux minuteurs. Saler dans les 5 dernières minutes.',
+      texte: 'Mettre les lentilles, la carotte, l\'oignon et les herbes dans l\'eau froide. Porter à ébullition, baisser aussitôt à petit frémissement et lancer le minuteur. Saler dans les 5 dernières minutes.',
       signe: 'lentilles tendres à cœur, peau encore entière.',
     },
     {

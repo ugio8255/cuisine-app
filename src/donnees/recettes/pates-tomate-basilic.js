@@ -19,7 +19,7 @@ export default {
     ing('ail', 'Ail', 2, 'gousse', 'Sauce', 'fruits-legumes'),
     ing('sel', 'Sel fin', 5, 'g', 'Sauce', 'epices', { regle: prudent }),
     ing('poivre', 'Poivre noir moulu', 1, 'g', 'Sauce', 'epices', { regle: prudent }),
-    ing('eau-reservee', 'Eau de cuisson réservée', [60, 120], 'ml', 'Sauce', 'divers', { achat: false, preparation: 'prélevée à l\'étape 4', regle: { type: 'liquide' } }),
+    ing('eau-reservee', 'Eau de cuisson réservée', 250, 'ml', 'Sauce', 'divers', { achat: false, preparation: 'à prélever à l\'étape 4 ; une partie seulement va dans la sauce à l\'étape 5', regle: { type: 'liquide' } }),
     ing('basilic', 'Basilic frais', 15, 'g', 'Pour finir', 'fruits-legumes'),
     ing('parmesan', 'Parmesan râpé', 40, 'g', 'Pour finir', 'cremerie', { facultatif: true, allergenes: ['lait'] }),
   ],
@@ -43,8 +43,8 @@ export default {
       texte: 'Pendant que la sauce mijote, plonger les pâtes dans l\'eau bouillante salée. Compter 1 min de moins que le temps du paquet. Réserver {eau-reservee} d\'eau de cuisson avant d\'égoutter, sans rincer les pâtes.',
     },
     {
-      titre: 'Lier pâtes et sauce', phase: 'cuisson', duree: 1, minuteur: true, ingredients: [{ id: 'pates', mention: 'cuites, poids sec de départ' }, 'eau-reservee'],
-      texte: 'Verser les pâtes dans la sauce avec un peu d\'eau réservée et mélanger à feu doux.',
+      titre: 'Lier pâtes et sauce', phase: 'cuisson', duree: 1, minuteur: true, ingredients: [{ id: 'pates', mention: 'cuites, poids sec de départ' }, { id: 'eau-reservee', quantite: [60, 120], mention: 'à prendre sur l\'eau réservée' }],
+      texte: 'Verser les pâtes dans la sauce et mélanger à feu doux en ajoutant {eau-reservee} de l\'eau réservée, selon la texture.',
       signe: 'sauce brillante qui enrobe les pâtes.',
     },
     {

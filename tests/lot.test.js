@@ -29,6 +29,11 @@ for (const r of RECETTES) {
       const chronos = r.etapes.map((s) => minuteursEtape(s, { portions, reference: r.portions }).length)
       assert.deepEqual(chronos, a.etapes.map(([, c]) => [c ?? []].flat().length))
     }
+    if (a.cuisson) {
+      const somme = [0, 1].map((i) => r.etapes.filter((s) => s.phase === 'cuisson').reduce((t, s) => t + [s.duree ?? 0, s.duree ?? 0].flat().at(i ? -1 : 0), 0))
+      assert.deepEqual(somme, a.cuisson, 'somme des étapes')
+      assert.deepEqual([r.temps.cuisson, r.temps.cuisson].flat().filter((_, i, l) => i === 0 || i === l.length - 1), a.cuisson, 'temps affiché')
+    }
     // Chaque durée donnée a son minuteur.
     for (const s of r.etapes) assert.ok(!s.duree || s.minuteur || s.minuteurs, s.titre)
     // Un ingrédient réparti entre étapes ne tombe jamais à zéro.
@@ -55,6 +60,15 @@ test('courses combinées : une seule ligne d’huile, total juste', () => {
   // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75, puis le double. Neutre : 30 + 30, puis le double.
   assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '330 ml + un filet pour servir', false], ['Huile neutre', '60 ml', false]])
   assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '660 ml + un filet pour servir', false], ['Huile neutre', '120 ml', false]])
+})
+test('pâtes : la réserve affichée est celle de l’étape 4, une partie va dans la sauce', () => {
+  const r = RECETTES.find((x) => x.id === 'pates-tomate-basilic')
+  for (const [portions, reserve, sauce] of [[2, '130 à 160 ml', '30 à 78 ml'], [4, '250 ml', '60 à 120 ml'], [8, '430 à 500 ml', '100 à 240 ml']]) {
+    const lire = (n) => net(fmtQuantite(ingredientsEtape(r, n, portions).find((x) => x.ing.id === 'eau-reservee').calcul.quantite))
+    assert.equal(net(fmtQuantite(recalculer(r.ingredients.find((i) => i.id === 'eau-reservee'), portions, 4).quantite)), reserve)
+    assert.deepEqual([lire(3), lire(4)], [reserve, sauce])
+    assert.ok(net(texteEtape(r, 4, portions)).includes(`en ajoutant ${sauce} de l'eau réservée`))
+  }
 })
 test('une étape ne renvoie jamais à elle-même, et son texte suit les portions', () => {
   for (const r of RECETTES) r.etapes.forEach((_, n) => {
