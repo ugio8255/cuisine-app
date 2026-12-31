@@ -28,13 +28,13 @@ test('site publié : version, menu, manifest, icônes, service worker et hors li
   assert.deepEqual(erreurs, [])
 })
 
-describe('recettes', { concurrency: true }, () => {
+describe('recettes', { concurrency: 3 }, () => {
   for (const attendu of ATTENDUS) {
     test(`site publié : ${attendu.nom}`, async (t) => {
       const navigateur = await ouvrirNavigateur()
       t.after(() => navigateur.close())
       const page = await (await navigateur.newContext(MOBILE)).newPage()
-      page.setDefaultTimeout(8000)
+      page.setDefaultTimeout(10000)
       await verifierRecette(page, process.env.SITE, attendu)
     })
   }

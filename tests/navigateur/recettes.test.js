@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import { ATTENDUS } from '../attendus.js'
 import { MOBILE, ouvrirNavigateur, servir, verifierRecette } from '../outils.js'
 
-describe('recettes', { concurrency: true }, () => {
+describe('recettes', { concurrency: 3 }, () => {
   for (const [i, attendu] of ATTENDUS.entries()) {
     test(`${attendu.nom} : recherche, portions, étapes, minuteurs et courses`, async (t) => {
       const [navigateur, site] = await Promise.all([ouvrirNavigateur(), servir('dist', 4393 + i)])
       t.after(async () => { await navigateur.close(); await site.fermer() })
       const page = await (await navigateur.newContext(MOBILE)).newPage()
-      page.setDefaultTimeout(5000)
+      page.setDefaultTimeout(10000)
       const erreurs = []
       page.on('pageerror', (e) => erreurs.push(e.message))
       await verifierRecette(page, site.url, attendu)

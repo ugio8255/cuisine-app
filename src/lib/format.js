@@ -29,6 +29,7 @@ export function fmtQuantite(q) {
 
 export function fmtDuree(min) {
   if (min > 0 && min < 1) return `${Math.round(min * 60)} s`
+  if (min < 10 && min % 1) return `${Math.floor(min)} min ${Math.round((min % 1) * 60)}`
   const m = Math.round(min)
   const h = Math.floor(m / 60)
   const reste = m % 60

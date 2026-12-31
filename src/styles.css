@@ -102,6 +102,7 @@ progress { width: 100%; height: 8px; accent-color: var(--accent); }
 .commandes { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px max(16px, calc((100% - 608px) / 2)) calc(env(safe-area-inset-bottom) + 12px); background: var(--carte); border-top: 1px solid var(--trait); }
 .commandes .bouton { min-height: 60px; font-size: 1.125rem; justify-self: stretch; }
 .minuteur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; background: var(--accent-pale); border-radius: 10px; padding: 10px 14px; }
+.etiquette { flex: 1 1 100%; font-size: 1rem; font-weight: 600; margin-bottom: -8px; }
 .chrono { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .barre-minuteurs { position: sticky; top: env(safe-area-inset-top); z-index: 1; display: grid; gap: 6px; }
 .barre-minuteurs p { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 10px; background: var(--accent); color: var(--sur-accent); font-variant-numeric: tabular-nums; }

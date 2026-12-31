@@ -65,22 +65,24 @@ export async function verifierRecette(page, adresse, a) {
     assert.deepEqual(await cartes.allTextContents(), noms, mot)
   }
   await page.getByRole('searchbox').fill('')
-  await page.getByLabel('Catégorie').selectOption('Légumineuses et légumes secs')
+  await page.getByLabel('Catégorie').selectOption(a.categorie)
   await cartes.getByText(a.nom, { exact: true }).click()
   await page.getByRole('heading', { name: 'Ingrédients', exact: true }).waitFor()
 
   const temps = async () => (await page.locator('.mesures').allInnerTexts()).map((t) => net(t).replace(' · à surveiller', ''))
-  let n = 4
-  for (const [rang, portions] of [[1, 4], [0, 2], [2, 8]]) {
+  const ref = a.reference ?? 4
+  let n = ref
+  const essais = [2, 4, 8].map((p, i) => [i, p]).sort((x, y) => (y[1] === ref) - (x[1] === ref)) // référence d'abord
+  for (const [rang, portions] of essais) {
     for (; n > portions; n--) await bouton('Diminuer : Portions').click()
     for (; n < portions; n++) await bouton('Augmenter : Portions').click()
     assert.deepEqual(await lire('.lignes li'), Object.entries(a.quantites).map(([nom, q]) => `${nom.replace(/ \(.*/, '')} : ${q[rang]}`), `${portions} personnes`)
     assert.deepEqual(await temps(), a.temps, `temps pour ${portions}`)
   }
-  assert.equal(await page.getByText('couvrir largement').count(), 2)
+  assert.equal(await page.getByText('couvrir largement').count(), a.couvrir ?? 0)
   await page.getByRole('heading', { name: 'Points de vigilance' }).waitFor()
   assert.deepEqual(await page.locator('main a[href^="https://"]').evaluateAll((l) => l.map((x) => x.href)), a.sources)
-  for (; n > 4; n--) await bouton('Diminuer : Portions').click()
+  for (; n > ref; n--) await bouton('Diminuer : Portions').click()
   for (const t of a.textes) await page.getByText(t).first().waitFor()
 
   const ecran = page.viewportSize()
@@ -90,13 +92,14 @@ export async function verifierRecette(page, adresse, a) {
     await page.getByText(`Étape ${i + 1} sur ${a.etapes.length}`).waitFor()
     assert.equal(await page.locator('.etape h2').textContent(), titre)
     assert.deepEqual(await lire('.etape .ligne'), ingredients, titre)
-    assert.deepEqual(await page.locator('.chrono').allTextContents(), chrono ? [chrono] : [], titre)
-    if (chrono) {
-      const visible = await page.evaluate(() => document.querySelector('.minuteur').getBoundingClientRect().bottom <= document.querySelector('.commandes').getBoundingClientRect().top)
+    assert.deepEqual(await page.locator('.chrono').allTextContents(), [chrono ?? []].flat(), titre)
+    for (const [k, depart] of [chrono ?? []].flat().entries()) {
+      const minuteur = page.locator('.minuteur').nth(k)
+      const visible = await minuteur.evaluate((m) => m.getBoundingClientRect().bottom <= document.querySelector('.commandes').getBoundingClientRect().top)
       assert.ok(visible, `minuteur visible sans défiler : ${titre}`)
-      await bouton('Démarrer').click()
-      await page.waitForFunction((c) => document.querySelector('.chrono').textContent !== c, chrono)
-      await bouton('Remettre à zéro').click()
+      await minuteur.getByRole('button', { name: 'Démarrer' }).click()
+      await page.waitForFunction(([i, t]) => document.querySelectorAll('.chrono')[i].textContent !== t, [k, depart])
+      await minuteur.getByRole('button', { name: 'Remettre à zéro' }).click()
     }
     await bouton(i < a.etapes.length - 1 ? 'Suivant' : 'Terminer').click()
   }
@@ -104,6 +107,6 @@ export async function verifierRecette(page, adresse, a) {
   await page.setViewportSize(ecran)
   await bouton('Ajouter aux courses').click()
   await page.getByRole('link', { name: 'Voir la liste de courses' }).click()
-  await page.getByRole('heading', { name: 'Conserves' }).waitFor()
+  await page.locator('.case').first().waitFor()
   assert.deepEqual((await page.locator('.case').allInnerTexts()).map(net), a.courses)
 }

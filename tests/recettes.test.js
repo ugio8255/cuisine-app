@@ -19,7 +19,8 @@ test('catégories initiales, sans doublon', () => {
   assert.equal(ALLERGENES.length, 14)
 })
 test('menu réel : exactement les recettes prévues', () => {
-  assert.deepEqual(MENU.map((r) => r.id), ['haricots-blancs-tomate', 'pois-chiches-tomate-epices'])
+  assert.deepEqual(MENU.map((r) => r.id), ['haricots-blancs-tomate', 'pois-chiches-tomate-epices',
+    'soupe-pois-casses', 'ratatouille', 'pates-tomate-basilic', 'omelette-nature-baveuse', 'riz-pilaf'])
 })
 test('recettes réelles : complètes, sourcées, identifiants uniques', () => {
   for (const r of RECETTES) assert.deepEqual(defauts(r), [], r.id)
@@ -67,4 +68,10 @@ test('filtres : allergènes à éviter, cumulés', () => {
 test('nouvelle catégorie : une ligne de données suffit', () => {
   assert.deepEqual(ids({ categorie: 'categorie-essai' }), ['essai-beta'])
   assert.equal(composerMenu([F.BETA], CATEGORIES).length, 0) // inconnue tant qu'elle n'est pas dans les données
+})
+test('allergènes possibles : évités par les filtres, incompatibles avec « sans gluten »', () => {
+  const ingredients = F.ALPHA.ingredients.map((i) => ({ ...i, allergenesPossibles: ['gluten'] }))
+  assert.match(defauts({ ...F.ALPHA, ingredients }).join(), /sans gluten/)
+  const r = { ...F.ALPHA, ingredients, regimes: { ...F.ALPHA.regimes, sansGluten: false } }
+  assert.equal(filtrer([r], { sans: ['gluten'] }).length, 0)
 })

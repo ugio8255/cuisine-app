@@ -122,9 +122,16 @@ export function dureeMinuteur(etape, contexte) {
   return bornes(dureeEtape(etape, contexte).duree)[0]
 }
 
+/** Minuteurs d'une étape : celui de sa durée, ou la liste « minuteurs » quand elle enchaîne plusieurs temps. */
+export function minuteursEtape(etape, contexte) {
+  if (etape.minuteurs) return etape.minuteurs.map((m) => ({ nom: m.nom, minutes: m.duree }))
+  const minutes = dureeMinuteur(etape, contexte)
+  return minutes ? [{ nom: null, minutes }] : []
+}
+
 /** Avertissements de récipient, seulement si la recette donne ses limites. */
 export const avertissements = (recette, portions) => (recette.capacites ?? [])
   .filter((c) => portions > c.portionsMax)
   .map((c) => (c.type === 'fournees'
-    ? `${c.nom} : cuire en ${Math.ceil(portions / c.portionsMax)} fois, ${c.portionsMax} portions au plus à chaque fois.`
+    ? `${c.nom} : cuire en ${Math.ceil(portions / c.portionsMax)} fois, ${c.portionsMax} portion${c.portionsMax > 1 ? 's' : ''} au plus à chaque fois.`
     : `${c.nom} : prévoir un récipient plus grand au-delà de ${c.portionsMax} portions.`) + (c.note ? ` ${c.note}` : ''))

@@ -87,5 +87,7 @@ test('affichage des quantités et des durées', () => {
   assert.equal(f(2, 'gousse'), '2 gousses')
   assert.equal(f(5, 'piece'), '5')
   assert.equal(fmtDuree(65), '1 h 05')
+  assert.equal(fmtDuree(1 / 3), '20 s')
+  assert.equal(fmtDuree(1.5), '1 min 30')
   assert.equal(fmtPlage([20, 25]), '20 min à 25 min')
 })

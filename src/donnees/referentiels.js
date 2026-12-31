@@ -65,6 +65,7 @@ export const UNITES = {
   tranche: { nom: 'tranche', pluriel: 'tranches', pas: 1 },
   feuille: { nom: 'feuille', pluriel: 'feuilles', pas: 1 },
   branche: { nom: 'branche', pluriel: 'branches', pas: 1 },
+  brin: { nom: 'brin', pluriel: 'brins', pas: 1 },
   botte: { nom: 'botte', pluriel: 'bottes', pas: 0.5 },
   boite: { nom: 'boîte', pluriel: 'boîtes', pas: 0.5 },
 }

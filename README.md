@@ -33,7 +33,7 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 | `categories` | identifiants, la principale d'abord |
 | `etiquettes` | textes libres, lus par la recherche |
 | `portions` | portions de référence |
-| `temps` | `{ preparation, cuisson, repos }` en minutes ou `[min, max]`, `total` si la source en donne un autre que la somme |
+| `temps` | `{ preparation, cuisson, repos }` en minutes ou `[min, max]`, `precision` (« par omelette »), `total` si la source en donne un autre que la somme |
 | `difficulte` | `facile`, `moyenne`, `difficile` |
 | `regimes` | `{ vegetarien, sansGluten, sansLactose }`, tous obligatoires, `true` ou `false` |
 | `ustensiles`, `vigilance`, `erreurs`, `notes` | listes de textes ; `notes` sert aux limites |
@@ -48,7 +48,7 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 
 ### Ingrédient
 
-`id`, `nom`, `quantite` (nombre, `[min, max]` ou `null` pour « selon le goût »), `unite`, `preparation`, `groupe`, `rayon`, `allergenes` (liste obligatoire, vide s'il n'y en a pas), `facultatif`, `regle`, `mesure` (texte affiché quand `quantite` vaut `null`, « un filet »), `achat: false` pour l'exclure des courses (eau).
+`id`, `nom`, `quantite` (nombre, `[min, max]` ou `null` pour « selon le goût »), `unite`, `preparation`, `groupe`, `rayon`, `allergenes` (liste obligatoire, vide s'il n'y en a pas), `allergenesPossibles` (selon le produit, par exemple un bouillon), `facultatif`, `regle`, `mesure` (texte affiché quand `quantite` vaut `null`, « un filet »), `achat: false` pour l'exclure des courses (eau).
 
 Le même ingrédient doit porter le même `nom` d'une recette à l'autre pour s'additionner dans les courses.
 
@@ -65,7 +65,7 @@ Le même ingrédient doit porter le même `nom` d'une recette à l'autre pour s'
 
 ### Étape
 
-`titre`, `texte`, `phase` (`preparation`, `cuisson`, `repos`), `ingredients`, `duree` (minutes ou `[min, max]`), `temperature` (`{ valeur, lieu }` en °C), `minuteur` (`true` ou minutes), `signe`, `regleTemps`.
+`titre`, `texte`, `phase` (`preparation`, `cuisson`, `repos`), `ingredients`, `duree` (minutes ou `[min, max]`), `temperature` (`{ valeur, lieu }` en °C), `minuteur` (`true` ou minutes) ou `minuteurs` (`[{ nom, duree }]` si l'étape enchaîne plusieurs temps), `signe`, `regleTemps`.
 
 Dans `ingredients`, un identifiant reprend la quantité totale. Pour un ingrédient réparti sur plusieurs étapes : `{ id, quantite }` pour une part, `{ id, solde: true }` pour ce qui reste, `{ id, mention }` pour une simple précision.
 

@@ -27,12 +27,13 @@ const poser = (maj, cle, m) => maj((e) => ({ minuteurs: { ...e.minuteurs, [cle]:
 const retirer = (maj, cle) => maj((e) => ({ minuteurs: Object.fromEntries(Object.entries(e.minuteurs).filter(([k]) => k !== cle)) }))
 
 /** Minuteur d'une étape. minutes : durée proposée par la recette. */
-export function Minuteur({ cle, nom, minutes, etat, maj }) {
+export function Minuteur({ cle, nom, etiquette, minutes, etat, maj }) {
   const m = etat.minuteurs[cle] ?? { nom, duree: Math.round(minutes * 60) }
   const t = useMaintenant(enMarche(m))
   const fini = termine(m, t)
   return (
     <div className={fini ? 'minuteur fini' : 'minuteur'} role="group" aria-label={`Minuteur : ${nom}`}>
+      {etiquette && <span className="etiquette">{etiquette}</span>}
       <span className="chrono" role="timer">{fmtChrono(restant(m, t))}</span>
       {!fini && (enMarche(m)
         ? <button type="button" className="bouton" onClick={() => poser(maj, cle, suspendre(m, Date.now()))}>Pause</button>

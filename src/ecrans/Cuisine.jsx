@@ -1,7 +1,7 @@
 import { useEcranAllume } from '../crochets.js'
 import { Case } from '../champs.jsx'
 import { Minuteur } from '../Minuteurs.jsx'
-import { dureeMinuteur, ingredientsEtape } from '../lib/recalcul.js'
+import { ingredientsEtape, minuteursEtape } from '../lib/recalcul.js'
 import { Ingredient, Reperes, cleEtape, portionsDe } from './Fiche.jsx'
 
 export default function Cuisine({ r, etat, maj }) {
@@ -14,7 +14,7 @@ export default function Cuisine({ r, etat, maj }) {
   const regler = (v) => maj((e) => ({ cuisine: { ...e.cuisine, [r.id]: { etape: n, coches, ...e.cuisine[r.id], ...v } } }))
   const aller = (i) => { regler({ etape: i }); window.scrollTo(0, 0) }
   const basculer = (k) => regler({ coches: coches.includes(k) ? coches.filter((x) => x !== k) : [...coches, k] })
-  const minutes = dureeMinuteur(s, { portions, reference: r.portions, choix: etat.temps[cle] })
+  const minuteurs = minuteursEtape(s, { portions, reference: r.portions, choix: etat.temps[cle] })
   const ingredients = ingredientsEtape(r, n, portions)
   const finir = () => {
     maj((e) => ({ cuisine: Object.fromEntries(Object.entries(e.cuisine).filter(([id]) => id !== r.id)) }))
@@ -31,7 +31,9 @@ export default function Cuisine({ r, etat, maj }) {
       <section className="etape">
         <h2>{s.titre}</h2>
         {/* En tête : visible sans défiler, même sur un petit téléphone. */}
-        {minutes && <Minuteur key={`${cle}-${minutes}`} cle={cle} nom={s.titre} minutes={minutes} etat={etat} maj={maj} />}
+        {minuteurs.map(({ nom, minutes }, i) => (
+          <Minuteur key={`${cle}-${i}-${minutes}`} cle={nom ? `${cle}|${i}` : cle} nom={nom ? `${s.titre} : ${nom}` : s.titre} etiquette={nom} minutes={minutes} etat={etat} maj={maj} />
+        ))}
         {ingredients.length > 0 && (
           <div>
             <h3>Ingrédients de l'étape</h3>

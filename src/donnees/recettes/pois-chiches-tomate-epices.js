@@ -54,9 +54,10 @@ export default {
       signe: 'oignon tendre et légèrement doré.',
     },
     {
-      titre: 'Préparer la sauce épicée', phase: 'cuisson', duree: [8, 10], minuteur: true,
+      titre: 'Préparer la sauce épicée', phase: 'cuisson', duree: [8, 10],
+      minuteurs: [{ nom: 'Ail et gingembre', duree: 1 }, { nom: 'Sauce tomate', duree: 8 }],
       ingredients: ['ail', 'gingembre', 'coriandre-moulue', 'cumin-moulu', 'curcuma', 'piment', 'tomates'],
-      texte: 'Remuer l\'ail et le gingembre 1 min. Ajouter la coriandre moulue, le cumin moulu, le curcuma et le piment, mélanger quelques secondes, puis verser aussitôt les tomates pour que les épices ne brûlent pas. Lancer alors le minuteur et laisser épaissir.',
+      texte: 'Remuer l\'ail et le gingembre 1 min. Ajouter la coriandre moulue, le cumin moulu, le curcuma et le piment, mélanger quelques secondes, puis verser aussitôt les tomates pour que les épices ne brûlent pas. Lancer alors le second minuteur et laisser épaissir.',
       signe: 'sauce épaissie.',
     },
     {

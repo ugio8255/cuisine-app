@@ -41,6 +41,7 @@ export function defauts(r, categories = CATEGORIES) {
     exiger(i.quantite === null || Object.hasOwn(UNITES, i.unite), `${nom} : unité inconnue`)
     exiger(connu(RAYONS, i.rayon), `${nom} : rayon inconnu`)
     exiger(allergenesConnus(i.allergenes), `${nom} : allergènes non renseignés`)
+    exiger(i.allergenesPossibles == null || allergenesConnus(i.allergenesPossibles), `${nom} : allergènes possibles inconnus`)
     const g = i.regle
     exiger(!g || REGLES.includes(g.type), `${nom} : règle de recalcul inconnue`)
     exiger(g?.part == null || (g.part >= 0 && g.part <= 1), `${nom} : part invalide`)
@@ -48,7 +49,7 @@ export function defauts(r, categories = CATEGORIES) {
     exiger(g?.fixe == null || (g.fixe >= 0 && g.fixe <= [i.quantite].flat()[0]), `${nom} : part fixe invalide`)
     exiger([g?.pas, g?.min].every((x) => x == null || positif(x)), `${nom} : pas ou minimum invalide`)
   }
-  exiger(!(r.regimes?.sansGluten && allergenes(r).includes('gluten')), 'annoncée sans gluten avec un ingrédient qui en contient')
+  exiger(!(r.regimes?.sansGluten && [...allergenes(r), ...allergenesPossibles(r)].includes('gluten')), 'annoncée sans gluten avec un ingrédient qui en contient')
 
   exiger(etapes.length > 0, 'étapes absentes')
   etapes.forEach((s, n) => {
@@ -62,9 +63,11 @@ export function defauts(r, categories = CATEGORIES) {
     const t = s.regleTemps
     exiger(!t || (texte(t.critere) && liste(t.valeurs).length > 1 && t.valeurs.every((v) => texte(v.nom) && duree(v.duree)) && !!t.valeurs[t.reference]), `${nom} : règle de temps invalide`)
     exiger(!s.minuteur || positif(s.minuteur) || (s.minuteur === true && (s.duree || t)), `${nom} : minuteur sans durée`)
+    exiger(!s.minuteurs || (!s.minuteur && s.minuteurs.length > 1 && s.minuteurs.every((m) => texte(m.nom) && positif(m.duree))), `${nom} : minuteurs invalides`)
   })
 
-  for (const i of ingredients) {
+  // L'eau mise de côté peut dépasser celle qui sert ensuite.
+  for (const i of ingredients.filter((x) => x.achat !== false)) {
     const parts = etapes.flatMap((s) => liste(s.ingredients)).filter((x) => x.id === i.id && x.quantite != null)
     const somme = parts.reduce((t, x) => t + x.quantite, 0)
     exiger(!parts.length || somme <= [i.quantite].flat().at(-1), `${i.nom} : les étapes en utilisent plus que le total`)
@@ -92,6 +95,17 @@ export function allergenes(r) {
   return ALLERGENES.map((a) => a.id).filter((id) => presents.has(id))
 }
 
+/** Allergènes qui dépendent du produit choisi, comme un bouillon. */
+export function allergenesPossibles(r) {
+  const surs = allergenes(r)
+  const possibles = new Set(liste(r.ingredients).flatMap((i) => liste(i.allergenesPossibles)))
+  return ALLERGENES.map((a) => a.id).filter((id) => possibles.has(id) && !surs.includes(id))
+}
+
+/** Allergènes apportés seulement par des ingrédients facultatifs. */
+export const allergenesFacultatifs = (r) => allergenes(r)
+  .filter((id) => r.ingredients.every((i) => i.facultatif || !i.allergenes.includes(id)))
+
 /** Total [min, max] ; les filtres retiennent le maximum. */
 export const plageTotale = ({ temps }) => (temps.total != null ? [temps.total, temps.total].flat().slice(0, 2)
   : [0, 1].map((i) => [temps.preparation, temps.cuisson, temps.repos].reduce((t, d) => t + (Array.isArray(d) ? d[i] : d), 0)))
@@ -107,7 +121,7 @@ export function filtrer(menu, { recherche = '', favorisIds = [], ...choix } = {}
   const mots = normaliser(recherche).split(' ').filter(Boolean)
   return menu.filter((r) => {
     const contenu = normaliser([r.nom, ...liste(r.etiquettes), ...r.ingredients.map((i) => i.nom)].join(' '))
-    const presents = allergenes(r)
+    const presents = [...allergenes(r), ...allergenesPossibles(r)]
     return mots.every((m) => contenu.includes(m))
       && (!f.categorie || r.categories.includes(f.categorie))
       && (!f.temps || tempsTotal(r) <= f.temps)
