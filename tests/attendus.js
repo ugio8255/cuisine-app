@@ -24,7 +24,13 @@ const QUICHE = 'Quiche lorraine'
 const BOURGUIGNON = 'Bœuf bourguignon'
 const TABOULE = 'Taboulé de semoule aux herbes'
 const CREPES = 'Crêpes sucrées'
-const TOMATE = [HARICOTS, POIS_CHICHES, RATATOUILLE, PATES, CHILI, SAUCE, LASAGNES, BOURGUIGNON, TABOULE]
+const CARBONARA = 'Spaghetti alla carbonara'
+const BASQUAISE = 'Poulet basquaise'
+const OIGNON = "Soupe à l'oignon gratinée"
+const PUREE = 'Purée de pommes de terre'
+const TIRAMISU = 'Tiramisu'
+const MAYONNAISE = 'Mayonnaise maison'
+const TOMATE = [HARICOTS, POIS_CHICHES, RATATOUILLE, PATES, CHILI, SAUCE, LASAGNES, BOURGUIGNON, TABOULE, BASQUAISE]
 const POIVRE = ['0,5 g', '1 g', '1,8 g']
 
 export const ATTENDUS = [
@@ -165,7 +171,7 @@ export const ATTENDUS = [
   },
   {
     id: 'pates-tomate-basilic', nom: PATES, categorie: 'Pâtes et riz',
-    recherches: { 'pates tomate basilic': [PATES], spaghetti: [PATES], tomate: TOMATE },
+    recherches: { 'pates tomate basilic': [PATES], spaghetti: [PATES, CARBONARA], tomate: TOMATE },
     quantites: {
       'Spaghetti ou penne': ['200 g', '400 g', '800 g'],
       'Eau pour les pâtes': ['2 à 2,6 l', '4 l', '6,8 à 8 l'],
@@ -195,7 +201,7 @@ export const ATTENDUS = [
   },
   {
     id: 'omelette-nature-baveuse', nom: OMELETTE, categorie: 'Œufs', reference: 2,
-    recherches: { omelette: [OMELETTE], oeufs: [OMELETTE, GATEAU, MOUSSE, QUICHE, CREPES] },
+    recherches: { omelette: [OMELETTE], oeufs: [OMELETTE, GATEAU, MOUSSE, QUICHE, CREPES, CARBONARA, TIRAMISU] },
     quantites: {
       Œufs: ['6', '12', '24'],
       Beurre: ['20 g', '40 g', '80 g'],
@@ -249,7 +255,7 @@ export const ATTENDUS = [
   },
   {
     id: 'soupe-legumes', nom: SOUPE_LEGUMES, categorie: 'Soupes',
-    recherches: { 'soupe de légumes': [SOUPE, SOUPE_LEGUMES], poireau: [SOUPE_LEGUMES, BLANQUETTE], carottes: [SOUPE, SOUPE_LEGUMES, LENTILLES, CURRY, BLANQUETTE, LASAGNES, BOURGUIGNON] },
+    recherches: { 'soupe de légumes': [SOUPE, SOUPE_LEGUMES, OIGNON], poireau: [SOUPE_LEGUMES, BLANQUETTE], carottes: [SOUPE, SOUPE_LEGUMES, LENTILLES, CURRY, BLANQUETTE, LASAGNES, BOURGUIGNON] },
     quantites: {
       Carottes: ['100 g', '200 g', '400 g'],
       Poireau: ['75 g', '150 g', '300 g'],
@@ -281,7 +287,7 @@ export const ATTENDUS = [
   },
   {
     id: 'poulet-roti', nom: POULET, categorie: 'Volailles',
-    recherches: { 'poulet roti': [POULET], poulet: [POULET] },
+    recherches: { 'poulet roti': [POULET], poulet: [POULET, BASQUAISE] },
     quantites: {
       'Poulet prêt à cuire': ['0,75 kg', '1,5 kg', '3 kg'],
       Beurre: ['20 g', '40 g', '80 g'],
@@ -308,7 +314,7 @@ export const ATTENDUS = [
   },
   {
     id: 'gratin-dauphinois', nom: GRATIN, categorie: 'Gratins et tartes salées',
-    recherches: { gratin: [GRATIN], 'pommes de terre': [SOUPE_LEGUMES, GRATIN] },
+    recherches: { gratin: [GRATIN, OIGNON], 'pommes de terre': [SOUPE_LEGUMES, GRATIN, PUREE] },
     quantites: {
       'Pommes de terre à chair fondante': ['400 g', '800 g', '1,6 kg'],
       'Lait entier': ['150 ml', '300 ml', '600 ml'],
@@ -534,7 +540,7 @@ export const ATTENDUS = [
   },
   {
     id: 'croque-monsieur', nom: CROQUE, categorie: 'Plats rapides',
-    recherches: { croque: [CROQUE], jambon: [CROQUE], emmental: [CROQUE] },
+    recherches: { croque: [CROQUE], jambon: [CROQUE], emmental: [CROQUE, OIGNON] },
     quantites: {
       'Pain de mie': ['4 tranches', '8 tranches', '16 tranches'],
       'Jambon blanc': ['2 tranches', '4 tranches', '8 tranches'],
@@ -714,7 +720,7 @@ export const ATTENDUS = [
   },
   {
     id: 'boeuf-bourguignon', nom: BOURGUIGNON, categorie: 'Plats mijotés',
-    recherches: { bourguignon: [BOURGUIGNON], 'vin rouge': [LENTILLES, BOURGUIGNON], boeuf: [CHILI, LASAGNES, BOURGUIGNON] },
+    recherches: { bourguignon: [BOURGUIGNON], 'vin rouge': [LENTILLES, BOURGUIGNON], boeuf: [CHILI, LASAGNES, BOURGUIGNON, OIGNON] },
     quantites: {
       'Bœuf à mijoter': ['400 g', '800 g', '1,6 kg'],
       Lardons: ['50 g', '100 g', '200 g'],
@@ -731,16 +737,15 @@ export const ATTENDUS = [
       'Poivre noir moulu': POIVRE,
     },
     conseils: { 2: null, 4: null, 8: /davantage de fournées/ },
-    temps: ['10 min', '6 min', '1 min', '2 h 15', '8 min', '15 min', '10 min'],
-    cuisson: [175, 175], textes: ['2 h 55', '3 h 40', 'Gluten, Sulfites', 'Ne pas faire bouillir fort', 'Meilleur réchauffé', '3 jours dans sa sauce', 'Les 2 h 30 de mijotage', 'sont des quantités de départ'],
+    temps: ['8 min', '10 min', '6 min', '1 min', '2 h 30', '10 min'],
+    cuisson: [175, 175], textes: ['2 h 55', '3 h 40', 'Gluten, Sulfites', 'Ne pas faire bouillir fort', 'Meilleur réchauffé', '3 jours dans sa sauce', '2 h 30', 'sont des quantités de départ'],
     sources: ['https://www.cuisineo.com/recettes/boeuf-bourguignon.html', 'https://cequonmangecesoir.fr/recettes/boeuf-bourguignon/'],
     etapes: [
+      ['Sauter les champignons', '08:00', ['Huile neutre : 10 ml', 'Champignons de Paris : 250 g']],
       ['Dorer la viande', '10:00', ['Huile neutre : 20 ml', 'Bœuf à mijoter : 800 g']],
       ['Revenir lardons et légumes', '06:00', ['Lardons : 100 g', 'Oignon jaune : 150 g', 'Carottes : 200 g', 'Ail : 2 gousses']],
       ['Ajouter la farine', '01:00', ['Bœuf à mijoter : 800 g', 'Farine : 20 g']],
-      ['Mijoter à couvert', '2:15:00', ['Vin rouge : 750 ml', 'Concentré de tomate : 20 g', 'Bouquet garni : 1', 'Sel fin : 8 g', 'Poivre noir moulu : 1 g']],
-      ['Sauter les champignons', '08:00', ['Huile neutre : 10 ml', 'Champignons de Paris : 250 g']],
-      ['Finir le mijotage', '15:00', ['Champignons de Paris : 250 g']],
+      ['Mijoter à couvert', ['2:15:00', '2:30:00'], ['Vin rouge : 750 ml', 'Concentré de tomate : 20 g', 'Bouquet garni : 1', 'Sel fin : 8 g', 'Poivre noir moulu : 1 g', 'Champignons de Paris : 250 g']],
       ['Laisser reposer', '10:00', []],
     ],
     courses: ['Ail 2 gousses', 'Bouquet garni 1', 'Carottes 200 g', 'Champignons de Paris 250 g', 'Oignon jaune 150 g', 'Bœuf à mijoter 800 g', 'Lardons fumés 100 g', 'Farine T55 20 g', 'Huile neutre 30 ml', 'Concentré de tomate 20 g',
@@ -801,5 +806,158 @@ export const ATTENDUS = [
       ['Cuire les crêpes', ['01:00', '01:00'], ['Beurre : un peu']],
     ],
     courses: ['Beurre 50 g + un peu pour la poêle', 'Lait entier 500 ml', 'Œufs 3', 'Farine T55 250 g', 'Sucre 30 g', 'Vanille ou zeste de citron facultatif au goût', 'Sel fin 2 g'],
+  },
+  {
+    id: 'spaghetti-carbonara', nom: CARBONARA, categorie: 'Pâtes et riz',
+    recherches: { carbonara: [CARBONARA], guanciale: [CARBONARA], pecorino: [CARBONARA] },
+    quantites: {
+      Spaghetti: ['200 g', '400 g', '800 g'],
+      'Sel fin (eau)': ['au goût', 'au goût', 'au goût'],
+      'Eau de cuisson réservée': ['130 à 160 ml', '250 ml', '430 à 500 ml'],
+      Guanciale: ['100 g', '200 g', '400 g'],
+      "Jaunes d'œufs": ['2', '4', '8'],
+      'Œuf entier': ['1', '1', '2'],
+      'Pecorino romano râpé': ['50 g', '100 g', '200 g'],
+      'Poivre noir moulu': ['1 g', '2 g', '3,5 g'],
+    },
+    temps: ['8 min'],
+    cuisson: [8, 8], textes: ['les pâtes cuisent en même temps, selon le paquet', '23 min', 'pancetta', 'Gluten, Œufs, Lait', 'à consommer aussitôt', 'lier hors du feu', 'quantité de départ'],
+    sources: ['https://www.cuisineo.com/recettes/spaghetti-carbonara.html', 'https://cequonmangecesoir.fr/recettes/spaghetti-carbonara/'],
+    etapes: [
+      ['Préparer la crème aux œufs', null, ["Jaunes d'œufs : 4", 'Œuf entier : 1', 'Pecorino romano râpé : 100 g', 'Poivre noir moulu : 2 g']],
+      ['Dorer le guanciale', '08:00', ['Guanciale : 200 g']],
+      ['Cuire les pâtes', null, ['Spaghetti : 400 g', 'Sel fin : au goût', 'Eau de cuisson réservée : 250 ml']],
+      ['Lier hors du feu', null, ['Spaghetti : 400 g', 'Guanciale : 200 g', 'Eau de cuisson réservée : 250 ml']],
+    ],
+    courses: ['Guanciale 200 g', 'Œufs 5', 'Pecorino romano râpé 100 g', 'Spaghetti 400 g', 'Poivre noir moulu 2 g', "Sel fin au goût pour l'eau des pâtes"],
+  },
+  {
+    id: 'poulet-basquaise', nom: BASQUAISE, categorie: 'Volailles',
+    recherches: { basquaise: [BASQUAISE], espelette: [BASQUAISE] },
+    quantites: {
+      'Cuisses de poulet': ['2', '4', '8'],
+      "Huile d'olive": ['15 ml', '30 ml', '60 ml'],
+      'Poivrons rouges et verts': ['200 g', '400 g', '800 g'],
+      'Tomates concassées avec leur jus': ['200 g', '400 g', '800 g'],
+      'Oignon jaune': ['75 g', '150 g', '300 g'],
+      Ail: ['1 gousse', '2 gousses', '4 gousses'],
+      "Piment d'Espelette": ['1 g', '2 g', '3,5 g'],
+      Thym: ['au goût', 'au goût', 'au goût'],
+      Laurier: ['au goût', 'au goût', 'au goût'],
+      'Sel fin': ['4 g', '8 g', '14 g'],
+      'Poivre noir moulu': POIVRE,
+    },
+    conseils: { 2: null, 4: null, 8: /plusieurs fournées/ },
+    temps: ['10 min', '10 min', '1 min', '35 min', '5 min'],
+    cuisson: [61, 61], textes: ['1 h 01', '1 h 26', 'au moins 74 °C', '3 jours en boîte fermée', 'sont des quantités de départ'],
+    sources: ['https://www.cuisineo.com/recettes/poulet-basquaise.html', 'https://cuisine-de-chef.fr/poulet-basquaise/'],
+    etapes: [
+      ['Dorer le poulet', '10:00', ["Huile d'olive : 30 ml", 'Cuisses de poulet : 4']],
+      ['Cuire oignon et poivrons', '10:00', ['Oignon jaune : 150 g', 'Poivrons rouges et verts : 400 g']],
+      ["Ajouter l'ail", '01:00', ['Ail : 2 gousses']],
+      ['Mijoter à couvert', '35:00', ['Tomates concassées avec leur jus : 400 g', "Piment d'Espelette : 2 g", 'Thym : au goût', 'Laurier : au goût', 'Sel fin : 8 g', 'Poivre noir moulu : 1 g', 'Cuisses de poulet : 4']],
+      ['Réduire la sauce', '05:00', []],
+    ],
+    courses: ['Ail 2 gousses', 'Oignon jaune 150 g', 'Poivrons rouges et verts 400 g', 'Thym au goût', 'Cuisses de poulet 4', "Huile d'olive 30 ml", 'Tomates concassées avec leur jus 400 g',
+      'Laurier au goût', "Piment d'Espelette 2 g", 'Poivre noir moulu 1 g', 'Sel fin 8 g'],
+  },
+  {
+    id: 'soupe-oignon', nom: OIGNON, categorie: 'Soupes',
+    recherches: { "soupe a l'oignon": [SOUPE, SOUPE_LEGUMES, OIGNON], gratinee: [OIGNON], gruyere: [OIGNON] },
+    quantites: {
+      'Oignon jaune': ['400 g', '800 g', '1,6 kg'],
+      Beurre: ['25 g', '50 g', '100 g'],
+      'Huile neutre': ['7,5 ml', '15 ml', '30 ml'],
+      Sucre: ['2,5 g', '5 g', '10 g'],
+      Farine: ['7,5 g', '15 g', '30 g'],
+      'Bouillon de bœuf ou de légumes': ['0,6 à 0,78 l', '1,2 l', '2,05 à 2,4 l'],
+      'Vin blanc sec': ['50 ml', '100 ml', '200 ml'],
+      'Pain rassis': ['2 tranches', '4 tranches', '8 tranches'],
+      'Gruyère ou emmental râpé': ['60 g', '120 g', '240 g'],
+      Thym: ['au goût', 'au goût', 'au goût'],
+      Laurier: ['au goût', 'au goût', 'au goût'],
+      'Sel fin': ['3 g', '6 g', '11 g'],
+      'Poivre noir moulu': POIVRE,
+    },
+    temps: ['35 min à 40 min', '2 min', '20 min', '5 min'],
+    cuisson: [62, 67], textes: ['1 h 02 à 1 h 07', '1 h 22 à 1 h 27', 'Gluten, Lait, Sulfites (ingrédient facultatif)', 'Caraméliser lentement', '3 jours en boîte fermée, sans le pain', 'sont des quantités de départ'],
+    sources: ['https://www.cuisineo.com/recettes/soupe-oignon.html', 'https://cequonmangecesoir.fr/recettes/soupe-a-l-oignon/'],
+    etapes: [
+      ['Caraméliser les oignons', '35:00', ['Beurre : 50 g', 'Huile neutre : 15 ml', 'Oignon jaune : 800 g', 'Sucre : 5 g']],
+      ['Ajouter la farine', '02:00', ['Farine : 15 g']],
+      ['Mouiller et mijoter', '20:00', ['Vin blanc sec : 100 ml', 'Bouillon de bœuf ou de légumes : 1,2 l', 'Thym : au goût', 'Laurier : au goût', 'Sel fin : 6 g', 'Poivre noir moulu : 1 g']],
+      ['Gratiner', '05:00', ['Pain rassis : 4 tranches', 'Gruyère ou emmental râpé : 120 g']],
+    ],
+    courses: ['Oignon jaune 800 g', 'Thym au goût', 'Beurre 50 g', 'Emmental râpé 120 g', 'Bouillon de bœuf ou de légumes 1,2 l', 'Farine T55 15 g', 'Huile neutre 15 ml', 'Sucre 5 g', 'Laurier au goût', 'Poivre noir moulu 1 g', 'Sel fin 6 g',
+      'Pain rassis 4 tranches', 'Vin blanc sec facultatif 100 ml'],
+  },
+  {
+    id: 'puree-pommes-de-terre', nom: PUREE, categorie: 'Légumes',
+    recherches: { puree: [PUREE] },
+    quantites: {
+      'Pommes de terre farineuses': ['0,5 kg', '1 kg', '2 kg'],
+      'Lait entier': ['100 ml', '200 ml', '400 ml'],
+      Beurre: ['40 g', '80 g', '160 g'],
+      'Muscade râpée': ['0,3 g', '0,5 g', '0,9 g'],
+      'Sel fin': ['4 g', '8 g', '14 g'],
+      'Poivre noir moulu': POIVRE,
+    },
+    temps: ['20 min à 25 min', '2 min'],
+    cuisson: [22, 27], textes: ['22 min à 27 min', '37 min à 42 min', 'Végétarien, Sans gluten', 'Jamais de mixeur', '48 heures en boîte fermée', 'sont des quantités de départ'],
+    sources: ['https://www.cuisineo.com/recettes/puree-maison.html', 'https://gustant.fr/blogs/recettes-saison/puree-de-pommes-de-terre'],
+    etapes: [
+      ['Cuire les pommes de terre', '20:00', ['Pommes de terre farineuses : 1 kg', 'Sel fin : 8 g']],
+      ['Égoutter et sécher', '02:00', []],
+      ['Écraser et lier', null, ['Beurre : 80 g', 'Lait entier : 200 ml', 'Muscade râpée : 0,5 g', 'Sel fin : 8 g', 'Poivre noir moulu : 1 g']],
+    ],
+    courses: ['Pommes de terre farineuses 1 kg', 'Beurre 80 g', 'Lait entier 200 ml', 'Muscade râpée 0,5 g', 'Poivre noir moulu 1 g', 'Sel fin 8 g'],
+  },
+  {
+    id: 'tiramisu', nom: TIRAMISU, categorie: 'Desserts',
+    recherches: { tiramisu: [TIRAMISU], mascarpone: [TIRAMISU], cafe: [TIRAMISU] },
+    quantites: {
+      Mascarpone: ['250 g', '500 g', '1 kg'],
+      Œufs: ['2', '4', '8'],
+      Sucre: ['50 g', '100 g', '200 g'],
+      'Sel fin': ['0,5 g', '1 g', '1,8 g'],
+      Boudoirs: ['100 g', '200 g', '400 g'],
+      'Café fort': ['150 ml', '300 ml', '600 ml'],
+      'Cacao amer': ['5 g', '10 g', '20 g'],
+    },
+    conseils: { 2: /environ 21 × 14 cm/, 4: null, 8: /environ 42 × 28 cm/ },
+    affiche: { 2: [/Ustensiles Plat de 21 × 14 cm/], 4: [/Ustensiles Plat de 30 × 20 cm/], 8: [/Ustensiles Plat de 42 × 28 cm/] },
+    temps: ['6 h'],
+    cuisson: [0, 0], textes: ['6 h 25', 'Gluten, Œufs, Lait', 'idéalement une nuit', 'Trempage éclair', '48 heures au plus', 'femmes enceintes', "arrondis à l'unité"],
+    sources: ['https://cequonmangecesoir.fr/recettes/tiramisu/', 'https://100g.fr/recettes/tiramisu/'],
+    etapes: [
+      ['Blanchir les jaunes', null, ['Œufs : 4', 'Sucre : 100 g', 'Mascarpone : 500 g']],
+      ['Monter les blancs', null, ['Œufs : 4', 'Sel fin : 1 g']],
+      ['Monter en deux couches', null, ['Café fort : 300 ml', 'Boudoirs : 200 g']],
+      ['Réfrigérer', '6:00:00', []],
+      ['Poudrer de cacao', null, ['Cacao amer : 10 g']],
+    ],
+    courses: ['Mascarpone 500 g', 'Œufs 4', 'Boudoirs 200 g', 'Cacao amer 10 g', 'Sucre 100 g', 'Sel fin 1 g', 'Café fort 300 ml'],
+  },
+  {
+    id: 'mayonnaise', nom: MAYONNAISE, categorie: 'Bases et sauces',
+    recherches: { mayonnaise: [MAYONNAISE], moutarde: [LENTILLES, MAYONNAISE] },
+    quantites: {
+      "Jaune d'œuf": ['1', '1', '2'],
+      'Moutarde de Dijon': ['5 g', '10 g', '20 g'],
+      'Huile neutre': ['125 ml', '250 ml', '500 ml'],
+      'Vinaigre de vin blanc ou jus de citron': ['7,5 ml', '15 ml', '30 ml'],
+      'Sel fin': ['1,5 g', '3 g', '5,5 g'],
+      'Poivre noir moulu': ['0,3 g', '0,5 g', '0,9 g'],
+    },
+    conseils: { 2: /Un jaune entier reste nécessaire/, 4: null, 8: /un jaune pour 250 ml d'huile/ },
+    temps: [],
+    cuisson: [0, 0], textes: ['10 min', 'Œufs, Moutarde', 'la mayonnaise tranche', 'nouveau jaune', '48 heures au plus', 'dans les 24 heures', 'environ 250 ml', 'sont des quantités de départ'],
+    sources: ['https://cequonmangecesoir.fr/recettes/mayonnaise-maison/', 'https://100g.fr/recettes/mayonnaise/'],
+    etapes: [
+      ['Mélanger la base', null, ["Jaune d'œuf : 1", 'Moutarde de Dijon : 10 g', 'Sel fin : 3 g']],
+      ["Monter à l'huile", null, ['Huile neutre : 250 ml']],
+      ['Assaisonner', null, ['Vinaigre de vin blanc ou jus de citron : 15 ml', 'Poivre noir moulu : 0,5 g']],
+    ],
+    courses: ['Œufs 1', 'Huile neutre 250 ml', 'Moutarde de Dijon 10 g', 'Poivre noir moulu 0,5 g', 'Sel fin 3 g', 'Vinaigre de vin blanc ou jus de citron 15 ml'],
   },
 ]

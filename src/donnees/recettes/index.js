@@ -25,5 +25,11 @@ import quicheLorraine from './quiche-lorraine.js'
 import boeufBourguignon from './boeuf-bourguignon.js'
 import tabouleSemoule from './taboule-semoule.js'
 import crepesSucrees from './crepes-sucrees.js'
+import spaghettiCarbonara from './spaghetti-carbonara.js'
+import pouletBasquaise from './poulet-basquaise.js'
+import soupeOignon from './soupe-oignon.js'
+import pureePommesDeTerre from './puree-pommes-de-terre.js'
+import tiramisu from './tiramisu.js'
+import mayonnaise from './mayonnaise.js'
 
-export const RECETTES = [haricotsBlancsTomate, poisChichesTomateEpices, soupePoisCasses, ratatouille, patesTomateBasilic, omeletteNatureBaveuse, rizPilaf, soupeLegumes, pouletRoti, gratinDauphinois, saladeLentilles, curryLegumesCoco, gateauYaourt, chiliConCarne, blanquetteVeau, saumonFour, croqueMonsieur, sauceTomate, mousseChocolat, lasagnesBolognaise, risottoChampignons, quicheLorraine, boeufBourguignon, tabouleSemoule, crepesSucrees]
+export const RECETTES = [haricotsBlancsTomate, poisChichesTomateEpices, soupePoisCasses, ratatouille, patesTomateBasilic, omeletteNatureBaveuse, rizPilaf, soupeLegumes, pouletRoti, gratinDauphinois, saladeLentilles, curryLegumesCoco, gateauYaourt, chiliConCarne, blanquetteVeau, saumonFour, croqueMonsieur, sauceTomate, mousseChocolat, lasagnesBolognaise, risottoChampignons, quicheLorraine, boeufBourguignon, tabouleSemoule, crepesSucrees, spaghettiCarbonara, pouletBasquaise, soupeOignon, pureePommesDeTerre, tiramisu, mayonnaise]

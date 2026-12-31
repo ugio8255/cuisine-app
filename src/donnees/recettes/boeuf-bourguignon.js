@@ -27,8 +27,12 @@ export default {
   ],
   etapes: [
     {
-      titre: 'Dorer la viande', phase: 'cuisson', duree: 10, minuteur: true, recipient: true, ingredients: [{ id: 'huile', quantite: 20 }, 'boeuf'],
-      texte: 'Sécher les cubes de viande. Les dorer en plusieurs fournées dans une partie de l\'huile, environ 10 min en tout, puis les réserver.',
+      titre: 'Sauter les champignons', phase: 'cuisson', duree: 8, minuteur: true, ingredients: [{ id: 'huile', quantite: 10 }, 'champignons'],
+      texte: 'Couper les champignons en quartiers, les dorer à la poêle dans une partie de l\'huile, puis les réserver. Ils iront dans la cocotte en fin de cuisson.',
+    },
+    {
+      titre: 'Dorer la viande', phase: 'cuisson', duree: 10, minuteur: true, recipient: true, ingredients: [{ id: 'huile', solde: true }, 'boeuf'],
+      texte: 'Sécher les cubes de viande. Les dorer en plusieurs fournées dans le reste d\'huile, environ 10 min en tout, puis les réserver.',
     },
     {
       titre: 'Revenir lardons et légumes', phase: 'cuisson', duree: 6, minuteur: true, ingredients: ['lardons', 'oignon', 'carottes', 'ail'],
@@ -39,16 +43,10 @@ export default {
       texte: 'Remettre la viande, saupoudrer de farine et remuer.',
     },
     {
-      titre: 'Mijoter à couvert', phase: 'cuisson', duree: 135, minuteur: true, ingredients: ['vin', 'concentre', 'bouquet', 'sel', 'poivre'],
-      texte: 'Verser le vin en grattant le fond. Ajouter le concentré, le bouquet garni, le sel et le poivre. Porter à petit frémissement, couvrir et lancer le minuteur.',
-    },
-    {
-      titre: 'Sauter les champignons', phase: 'cuisson', duree: 8, minuteur: true, ingredients: [{ id: 'huile', solde: true }, 'champignons'],
-      texte: 'Couper les champignons en quartiers et les dorer à la poêle dans le reste d\'huile. Cette étape peut se faire pendant que la viande mijote.',
-    },
-    {
-      titre: 'Finir le mijotage', phase: 'cuisson', duree: 15, minuteur: true, ingredients: [{ id: 'champignons', mention: 'cuits, poids cru' }],
-      texte: 'Ajouter les champignons dans la cocotte et poursuivre à petit frémissement.', signe: 'viande fondante, sauce qui nappe la cuillère.',
+      titre: 'Mijoter à couvert', phase: 'cuisson', duree: 150, minuteurs: [{ nom: 'Avant les champignons', duree: 135 }, { nom: 'Mijotage complet', duree: 150 }],
+      ingredients: ['vin', 'concentre', 'bouquet', 'sel', 'poivre', { id: 'champignons', mention: 'cuits, pour les 15 dernières minutes' }],
+      texte: 'Verser le vin en grattant le fond. Ajouter le concentré, le bouquet garni, le sel et le poivre. Porter à petit frémissement, couvrir et lancer les deux minuteurs. Au premier, ajouter les champignons et poursuivre.',
+      signe: 'viande fondante, sauce qui nappe la cuillère.',
     },
     {
       titre: 'Laisser reposer', phase: 'repos', duree: 10, minuteur: true, ingredients: [],
@@ -72,7 +70,6 @@ export default {
   statut: 'validee',
   notes: [
     'Les 8 g de sel et 1 g de poivre pour 4 personnes sont des quantités de départ, à ajuster.',
-    'Les 2 h 30 de mijotage sont partagées : 2 h 15, puis 15 min avec les champignons.',
     'Ce qu\'on mange ce soir laisse mijoter 3 heures : prolonger si la viande n\'est pas fondante.',
   ],
 }

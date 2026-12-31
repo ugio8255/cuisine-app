@@ -59,16 +59,16 @@ test('courses : bouillon de la soupe facultatif et recalculé, additionné à ce
 })
 test('courses combinées : une seule ligne d’huile, total juste', () => {
   const toutes = (portions) => RECETTES.map(({ id }) => ({ id, portions }))
-  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75 + 15 + 30 + 30 + 30 + 75, puis le double. Neutre : 30 + 30 + 20 + 30, puis le double.
-  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '510 ml + un filet pour servir', false], ['Huile neutre', '110 ml', false]])
-  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '1,02 l + un filet pour servir', false], ['Huile neutre', '220 ml', false]])
+  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75 + 15 + 30 + 30 + 30 + 75 + 30, puis le double. Neutre : 30 + 30 + 20 + 30 + 15 + 250, puis le double.
+  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '540 ml + un filet pour servir', false], ['Huile neutre', '375 ml', false]])
+  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '1,08 l + un filet pour servir', false], ['Huile neutre', '750 ml', false]])
 })
 test('courses combinées : œufs, farine, lait, citron et poireau sur une seule ligne', () => {
   const toutes = RECETTES.map(({ id }) => ({ id, portions: 4 }))
-  // Œufs : 12 + 2 (gâteau) + 1 (blanquette) + 6 + 3 + 3. Farine : 105 + 40 + 20 + 50 + 20 + 250. Lait : 300 + 200 + 600 + 100 + 500.
-  assert.deepEqual(article(toutes, 'Œufs'), [['Œufs', '27', false]])
-  assert.deepEqual(article(toutes, 'Farine'), [['Farine T55', '485 g + un peu pour le moule', false]])
-  assert.deepEqual(article(toutes, 'Lait e'), [['Lait entier', '1,7 l', false]])
+  // Œufs : 12 + 2 (gâteau) + 1 (blanquette) + 6 + 3 + 3 + 5 (carbonara) + 4 + 1. Farine : 105 + 40 + 20 + 50 + 20 + 250 + 15. Lait : 300 + 200 + 600 + 100 + 500 + 200.
+  assert.deepEqual(article(toutes, 'Œufs'), [['Œufs', '37', false]])
+  assert.deepEqual(article(toutes, 'Farine'), [['Farine T55', '500 g + un peu pour le moule', false]])
+  assert.deepEqual(article(toutes, 'Lait e'), [['Lait entier', '1,9 l', false]])
   assert.deepEqual(article(toutes, 'Citron'), [['Citron', '2', false]])
   assert.deepEqual(article(toutes, 'Poireau'), [['Poireau', '250 g', false]])
   assert.deepEqual(article(toutes, 'Eau'), [])

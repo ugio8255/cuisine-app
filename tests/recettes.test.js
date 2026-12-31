@@ -23,7 +23,8 @@ test('menu réel : exactement les recettes prévues', () => {
     'soupe-pois-casses', 'ratatouille', 'pates-tomate-basilic', 'omelette-nature-baveuse', 'riz-pilaf',
     'soupe-legumes', 'poulet-roti', 'gratin-dauphinois', 'salade-lentilles', 'curry-legumes-coco', 'gateau-yaourt',
     'chili-con-carne', 'blanquette-veau', 'saumon-four', 'croque-monsieur', 'sauce-tomate', 'mousse-chocolat',
-    'lasagnes-bolognaise', 'risotto-champignons', 'quiche-lorraine', 'boeuf-bourguignon', 'taboule-semoule', 'crepes-sucrees'])
+    'lasagnes-bolognaise', 'risotto-champignons', 'quiche-lorraine', 'boeuf-bourguignon', 'taboule-semoule', 'crepes-sucrees',
+    'spaghetti-carbonara', 'poulet-basquaise', 'soupe-oignon', 'puree-pommes-de-terre', 'tiramisu', 'mayonnaise'])
 })
 test('recettes réelles : complètes, sourcées, identifiants uniques', () => {
   for (const r of RECETTES) assert.deepEqual(defauts(r), [], r.id)
