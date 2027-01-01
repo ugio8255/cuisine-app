@@ -101,10 +101,11 @@ export async function verifierRecette(page, adresse, a) {
     assert.equal(await page.locator('.etape h2').textContent(), titre)
     assert.deepEqual(await lire('.etape .ligne'), ingredients, titre)
     assert.deepEqual(await page.locator('.chrono').allTextContents(), [chrono ?? []].flat(), titre)
+    // Tous ensemble, avant tout appui : un clic ferait défiler la page et cacherait le défaut.
+    const marges = await page.locator('.minuteur').evaluateAll((l) => l.map((m) => document.querySelector('.commandes').getBoundingClientRect().top - m.getBoundingClientRect().bottom))
+    assert.ok(marges.every((m) => m >= 0), `minuteurs visibles sans défiler : ${titre} (marges ${marges.map(Math.round)})`)
     for (const [k, depart] of [chrono ?? []].flat().entries()) {
       const minuteur = page.locator('.minuteur').nth(k)
-      const visible = await minuteur.evaluate((m) => m.getBoundingClientRect().bottom <= document.querySelector('.commandes').getBoundingClientRect().top)
-      assert.ok(visible, `minuteur visible sans défiler : ${titre}`)
       await minuteur.getByRole('button', { name: 'Démarrer' }).click()
       await page.waitForFunction(([i, t]) => document.querySelectorAll('.chrono')[i].textContent !== t, [k, depart])
       await minuteur.getByRole('button', { name: 'Remettre à zéro' }).click()

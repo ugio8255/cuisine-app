@@ -107,8 +107,15 @@ progress { appearance: none; width: 100%; height: 10px; border: 0; border-radius
 progress::-webkit-progress-bar { background: var(--trait); }
 progress::-webkit-progress-value { background: var(--accent); border-radius: 5px; }
 progress::-moz-progress-bar { background: var(--accent); border-radius: 5px; }
-.mode-cuisine h1 { font-size: 1.375rem; }
-.mode-cuisine main { padding-bottom: calc(env(safe-area-inset-bottom) + 100px); }
+.mode-cuisine h1 { font-size: 1.25rem; }
+/* Pas à pas : plus serré, pour que tous les minuteurs d'une étape restent visibles sur un petit téléphone. */
+.mode-cuisine header { padding-top: calc(env(safe-area-inset-top) + 14px); padding-bottom: 0; }
+.mode-cuisine main { padding-top: 6px; gap: 10px; padding-bottom: calc(env(safe-area-inset-bottom) + 100px); }
+.mode-cuisine main > .bouton { min-height: 44px; padding-block: 6px; font-size: 1.0625rem; }
+.mode-cuisine section { padding: 16px; gap: 12px; }
+.mode-cuisine .etape > h2 { line-height: 1.2; }
+.mode-cuisine .minuteur { padding: 8px 14px; }
+.mode-cuisine .minuteur .bouton { min-height: 46px; padding-block: 6px; }
 .etape { font-size: 1.125rem; }
 .etape h2 { font-size: 1.5rem; }
 .grand { font-size: 1.5rem; line-height: 1.4; }
