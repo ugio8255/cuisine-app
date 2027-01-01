@@ -12,6 +12,8 @@ Application de plats et recettes, pensée pour le téléphone, installable et ut
 | `SITE=https://…/ npm run test:site` | contrôle le site publié |
 | `npm run icones` | régénère les PNG depuis `public/icone.svg` |
 
+Aspect : les couleurs sont en tête de `src/styles.css`. `--accent` sert aux aplats et aux traits, `--lien` au petit texte. `tests/aspect.js` contrôle contraste, zones tactiles de 44 px et débordement, en clair et en sombre.
+
 Chaque envoi sur `master` lance les tests, puis publie sur GitHub Pages.
 
 ## Ajouter une catégorie

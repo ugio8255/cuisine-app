@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { CATEGORIES } from '../../src/donnees/categories.js'
 import { MENU } from '../../src/menu.js'
 import { MOBILE, ouvrirNavigateur, verifierMenu, verifierPwa, verifierEnsemble, verifierRecette } from '../outils.js'
+import { verifierAspect } from '../aspect.js'
 import { ATTENDUS } from '../attendus.js'
 
 test('site publié : version, menu, manifest, icônes, service worker et hors ligne', async (t) => {
@@ -27,6 +28,14 @@ test('site publié : version, menu, manifest, icônes, service worker et hors li
   await page.getByRole('heading', { name: 'Conservation' }).waitFor()
   assert.deepEqual(erreurs, [])
 })
+
+for (const [mode, nom] of [['light', 'clair'], ['dark', 'sombre']]) {
+  test(`site publié : aspect, mode ${nom}`, async (t) => {
+    const navigateur = await ouvrirNavigateur()
+    t.after(() => navigateur.close())
+    await verifierAspect(navigateur, process.env.SITE, MENU.map((r) => r.id), mode, 390)
+  })
+}
 
 describe('recettes', { concurrency: 4 }, () => {
   for (const attendu of ATTENDUS) {
