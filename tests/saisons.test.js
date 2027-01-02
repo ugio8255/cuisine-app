@@ -1,7 +1,7 @@
 // Saisons : valeurs écrites à la main, filtre avec un mois forcé.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { FRAIS, MOIS_PRODUITS } from '../src/donnees/saisons.js'
+import { FRAIS, MOIS_FIXES, MOIS_PRODUITS } from '../src/donnees/saisons.js'
 import { RECETTES } from '../src/donnees/recettes/index.js'
 import { SOURCES } from '../src/donnees/sources.js'
 import { MENU } from '../src/menu.js'
@@ -32,14 +32,22 @@ test('saison de chaque recette', () => {
   assert.equal(MENU.filter((r) => !touteLAnnee(r)).length, Object.keys(SAISONS).length)
 })
 
+test('mois de la mission : gardés seulement s\'ils diffèrent du calendrier', () => {
+  assert.deepEqual(Object.keys(MOIS_FIXES), ['soupe-butternut', 'gratin-chou-fleur', 'endives-jambon', 'veloute-celeri-rave', 'pot-au-feu'])
+  for (const [id, mois] of Object.entries(MOIS_FIXES)) {
+    const calcules = mois.filter((m) => FRAIS[id].every((p) => MOIS_PRODUITS[p].includes(m)))
+    assert.ok(calcules.length < mois.length, id)
+  }
+})
+
 test('filtre : les douze mois forcés', () => {
-  const attendus = { 1: 4, 2: 4, 3: 4, 4: 1, 5: 1, 6: 5, 7: 6, 8: 6, 9: 10, 10: 7, 11: 5, 12: 5 }
+  const attendus = { 1: 12, 2: 12, 3: 11, 4: 6, 5: 1, 6: 5, 7: 6, 8: 6, 9: 17, 10: 15, 11: 13, 12: 13 }
   const annee = MENU.filter(touteLAnnee).length
   for (const [mois, n] of Object.entries(attendus)) {
     assert.equal(ids(Number(mois)).length, n, `mois ${mois}`)
     assert.equal(filtrer(MENU, { saison: true, mois: Number(mois) }).length, annee + n)
   }
-  assert.deepEqual(ids(4), ['soupe-oignon'])
+  assert.deepEqual(ids(4), ['soupe-oignon', 'gratin-chou-fleur', 'poireaux-vinaigrette', 'endives-jambon', 'veloute-celeri-rave', 'cabillaud-poireaux'])
   assert.deepEqual(ids(5), ['saumon-four'])
   assert.equal(filtrer(MENU, { mois: 1 }).length, MENU.length) // sans le filtre, le mois ne change rien
 })
@@ -47,8 +55,8 @@ test('filtre : les douze mois forcés', () => {
 test('filtre combiné avec la recherche et une catégorie', () => {
   assert.deepEqual(ids(1, { recherche: 'aubergines' }), [])
   assert.deepEqual(ids(7, { recherche: 'aubergines' }), ['ratatouille'])
-  assert.deepEqual(ids(1, { categorie: 'soupes' }), ['soupe-pois-casses', 'soupe-oignon'])
-  assert.deepEqual(ids(10, { categorie: 'soupes', recherche: 'carottes' }), ['soupe-pois-casses', 'soupe-legumes'])
+  assert.deepEqual(ids(1, { categorie: 'soupes' }), ['soupe-pois-casses', 'soupe-oignon', 'soupe-butternut', 'veloute-celeri-rave', 'soupe-lentilles-carottes'])
+  assert.deepEqual(ids(10, { categorie: 'soupes', recherche: 'carottes' }), ['soupe-pois-casses', 'soupe-legumes', 'soupe-lentilles-carottes'])
 })
 
 test('écriture des mois et mois du téléphone', () => {

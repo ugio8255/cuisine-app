@@ -63,6 +63,7 @@ export default function Aide({ etat, maj }) {
           <li>Comptent : les légumes présents à 150 g au moins, et les herbes qui font le plat.</li>
           <li>Ne comptent pas : oignon, ail, échalote, citron et herbes qui parfument seulement.</li>
           <li>Un plat à plusieurs légumes est de saison quand ils le sont tous.</li>
+          <li>Cinq plats suivent des mois choisis pour la recette, qui s'écartent d'un à trois mois du calendrier de l'ADEME : soupe de butternut, gratin de chou-fleur, endives au jambon, velouté de céleri-rave et pot-au-feu.</li>
           <li>Ce sont des repères : la récolte varie selon la région, la variété et l'année. Les mois des herbes viennent de calendriers d'Auvergne-Rhône-Alpes.</li>
         </ul>
       </section>

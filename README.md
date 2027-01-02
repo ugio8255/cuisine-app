@@ -54,7 +54,7 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 
 ### Saison
 
-`FRAIS` donne les ingrédients frais principaux de chaque recette, `[]` pour « toute l'année » : une recette oubliée fait échouer `npm test`. Comptent les légumes présents à 150 g au moins et les herbes qui font le plat ; ni oignon, ni ail, ni citron, ni herbe qui parfume seulement. La saison est faite des mois communs à ces ingrédients. Les mois de `MOIS_PRODUITS` viennent de l'ADEME ou du ministère de l'Agriculture, jamais d'une estimation.
+`FRAIS` donne les ingrédients frais principaux de chaque recette, `[]` pour « toute l'année » : une recette oubliée fait échouer `npm test`. Comptent les légumes présents à 150 g au moins et les herbes qui font le plat ; ni oignon, ni ail, ni citron, ni herbe qui parfume seulement. La saison est faite des mois communs à ces ingrédients. Les mois de `MOIS_PRODUITS` viennent de l'ADEME ou du ministère de l'Agriculture, jamais d'une estimation. `MOIS_FIXES` garde les mois donnés par une mission quand ils s'en écartent.
 
 ### Ingrédient
 

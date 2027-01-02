@@ -59,18 +59,18 @@ test('courses : bouillon de la soupe facultatif et recalculé, additionné à ce
 })
 test('courses combinées : une seule ligne d’huile, total juste', () => {
   const toutes = (portions) => RECETTES.map(({ id }) => ({ id, portions }))
-  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75 + 15 + 30 + 30 + 30 + 75 + 30, puis le double. Neutre : 30 + 30 + 20 + 30 + 15 + 250, puis le double.
-  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '540 ml + un filet pour servir', false], ['Huile neutre', '375 ml', false]])
-  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '1,08 l + un filet pour servir', false], ['Huile neutre', '750 ml', false]])
+  // Olive : 60 + 45 + 30 + 60 + 45 + 15 + 75 + 15 + 30 + 30 + 30 + 75 + 30, puis le double, et 2 c. à soupe (lentilles). Neutre : 30 + 30 + 20 + 30 + 15 + 250, puis le double, et 6 c. à soupe (poireaux).
+  assert.deepEqual(article(toutes(4), 'Huile'), [["Huile d'olive", '540 ml + 2 c. à soupe + un filet pour servir', false], ['Huile neutre', '375 ml + 6 c. à soupe', false]])
+  assert.deepEqual(article(toutes(8), 'Huile'), [["Huile d'olive", '1,08 l + 4 c. à soupe + un filet pour servir', false], ['Huile neutre', '750 ml + 12 c. à soupe', false]])
 })
 test('courses combinées : œufs, farine, lait, citron et poireau sur une seule ligne', () => {
   const toutes = RECETTES.map(({ id }) => ({ id, portions: 4 }))
-  // Œufs : 12 + 2 (gâteau) + 1 (blanquette) + 6 + 3 + 3 + 5 (carbonara) + 4 + 1. Farine : 105 + 40 + 20 + 50 + 20 + 250 + 15. Lait : 300 + 200 + 600 + 100 + 500 + 200.
-  assert.deepEqual(article(toutes, 'Œufs'), [['Œufs', '37', false]])
-  assert.deepEqual(article(toutes, 'Farine'), [['Farine T55', '500 g + un peu pour le moule', false]])
-  assert.deepEqual(article(toutes, 'Lait e'), [['Lait entier', '1,9 l', false]])
-  assert.deepEqual(article(toutes, 'Citron'), [['Citron', '2', false]])
-  assert.deepEqual(article(toutes, 'Poireau'), [['Poireau', '250 g', false]])
+  // Œufs : 12 + 2 (gâteau) + 1 (blanquette) + 6 + 3 + 3 + 5 (carbonara) + 4 + 1 + 1 (poireaux). Farine : 105 + 40 + 20 + 50 + 20 + 250 + 15 + 40 + 40. Lait : 300 + 200 + 600 + 100 + 500 + 200 + 500 + 500. Poireau : 250 + 600 g, et 8 + 3 pièces.
+  assert.deepEqual(article(toutes, 'Œufs'), [['Œufs', '38', false]])
+  assert.deepEqual(article(toutes, 'Farine'), [['Farine T55', '580 g + un peu pour le moule', false]])
+  assert.deepEqual(article(toutes, 'Lait e'), [['Lait entier', '2,9 l', false]])
+  assert.deepEqual(article(toutes, 'Citron'), [['Citron', '2 ½', false]])
+  assert.deepEqual(article(toutes, 'Poireau'), [['Poireau', '850 g + 11', false]])
   assert.deepEqual(article(toutes, 'Eau'), [])
 })
 test('fournées : cuisson et total comptent chaque fournée', () => {

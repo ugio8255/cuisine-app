@@ -6,10 +6,16 @@ export const MOIS_PRODUITS = {
   // ADEME, Impact CO2
   aubergines: [6, 7, 8, 9],
   carottes: [1, 2, 3, 9, 10, 11, 12],
+  'celeri-rave': [1, 2, 3, 10, 11, 12],
+  'chou-fleur': [1, 2, 3, 9, 10, 11, 12],
   concombre: [5, 6, 7, 8, 9, 10],
+  courge: [1, 9, 10, 11, 12],
   courgettes: [5, 6, 7, 8, 9, 10],
+  endives: [1, 2, 3, 4, 5, 10],
+  navets: [1, 2, 3, 4, 5, 10, 11, 12],
   oignons: [1, 2, 3, 4, 9, 10, 11, 12],
   poireau: [1, 2, 3, 4, 9, 10, 11, 12],
+  poireaux: [1, 2, 3, 4, 9, 10, 11, 12],
   poivron: [6, 7, 8, 9],
   poivrons: [6, 7, 8, 9],
   tomates: [6, 7, 8, 9],
@@ -60,4 +66,21 @@ export const FRAIS = {
   'puree-pommes-de-terre': ['pommes-de-terre'],
   tiramisu: [],
   mayonnaise: [],
+  'soupe-butternut': ['courge'],
+  'gratin-chou-fleur': ['chou-fleur'],
+  'poireaux-vinaigrette': ['poireaux'],
+  'endives-jambon': ['endives'],
+  'veloute-celeri-rave': ['celeri-rave', 'pommes-de-terre'],
+  'pot-au-feu': ['carottes', 'poireaux', 'navets', 'pommes-de-terre'],
+  'soupe-lentilles-carottes': ['carottes'],
+  'cabillaud-poireaux': ['poireaux'],
+}
+
+/** Mois donnés par la mission quand ils diffèrent du calendrier de l'ADEME : ils l'emportent sur le calcul. */
+export const MOIS_FIXES = {
+  'soupe-butternut': [1, 2, 9, 10, 11, 12], // ADEME : septembre à janvier
+  'gratin-chou-fleur': [1, 2, 3, 4, 9, 10, 11, 12], // ADEME : septembre à mars
+  'endives-jambon': [1, 2, 3, 4, 10, 11, 12], // ADEME : janvier à mai, et octobre
+  'veloute-celeri-rave': [1, 2, 3, 4, 9, 10, 11, 12], // ADEME : octobre à mars
+  'pot-au-feu': [1, 2, 3, 9, 10, 11, 12], // ADEME : octobre à mars, à cause des navets
 }

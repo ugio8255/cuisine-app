@@ -31,5 +31,14 @@ import soupeOignon from './soupe-oignon.js'
 import pureePommesDeTerre from './puree-pommes-de-terre.js'
 import tiramisu from './tiramisu.js'
 import mayonnaise from './mayonnaise.js'
+import soupeButternut from './soupe-butternut.js'
+import gratinChouFleur from './gratin-chou-fleur.js'
+import poireauxVinaigrette from './poireaux-vinaigrette.js'
+import endivesJambon from './endives-jambon.js'
+import velouteCeleriRave from './veloute-celeri-rave.js'
+import potAuFeu from './pot-au-feu.js'
+import soupeLentillesCarottes from './soupe-lentilles-carottes.js'
+import cabillaudPoireaux from './cabillaud-poireaux.js'
 
-export const RECETTES = [haricotsBlancsTomate, poisChichesTomateEpices, soupePoisCasses, ratatouille, patesTomateBasilic, omeletteNatureBaveuse, rizPilaf, soupeLegumes, pouletRoti, gratinDauphinois, saladeLentilles, curryLegumesCoco, gateauYaourt, chiliConCarne, blanquetteVeau, saumonFour, croqueMonsieur, sauceTomate, mousseChocolat, lasagnesBolognaise, risottoChampignons, quicheLorraine, boeufBourguignon, tabouleSemoule, crepesSucrees, spaghettiCarbonara, pouletBasquaise, soupeOignon, pureePommesDeTerre, tiramisu, mayonnaise]
+export const RECETTES = [haricotsBlancsTomate, poisChichesTomateEpices, soupePoisCasses, ratatouille, patesTomateBasilic, omeletteNatureBaveuse, rizPilaf, soupeLegumes, pouletRoti, gratinDauphinois, saladeLentilles, curryLegumesCoco, gateauYaourt, chiliConCarne, blanquetteVeau, saumonFour, croqueMonsieur, sauceTomate, mousseChocolat, lasagnesBolognaise, risottoChampignons, quicheLorraine, boeufBourguignon, tabouleSemoule, crepesSucrees, spaghettiCarbonara, pouletBasquaise, soupeOignon, pureePommesDeTerre, tiramisu, mayonnaise,
+  soupeButternut, gratinChouFleur, poireauxVinaigrette, endivesJambon, velouteCeleriRave, potAuFeu, soupeLentillesCarottes, cabillaudPoireaux]

@@ -80,7 +80,7 @@ export async function verifierRecette(page, adresse, a) {
     assert.deepEqual(await temps(), a.temps, `temps pour ${portions}`)
     const main = net(await page.locator('main').innerText())
     for (const motif of a.affiche?.[portions] ?? []) assert.match(main, motif)
-    const liquides = Object.values(a.quantites).filter((q) => / à /.test(q[0])).length
+    const liquides = Object.values(a.quantites).filter((q) => /\d à \d/.test(q[0])).length
     assert.equal(main.split('pas proportionnel aux portions').length - 1, portions === ref ? 0 : liquides, 'liquides expliqués')
     const avis = page.locator('.avis', { hasText: 'Récipient et cuisson' })
     if (a.conseils?.[portions]) assert.match(net(await avis.innerText()), a.conseils[portions])
@@ -177,10 +177,11 @@ export async function verifierSaisons(navigateur, adresse, menu, saisons) {
   const page = await contexte.newPage()
   page.setDefaultTimeout(10000)
   const ids = () => page.locator('.cartes a').evaluateAll((l) => l.map((e) => e.getAttribute('href').split('/').at(-1)))
+  const hiver = ['soupe-butternut', 'gratin-chou-fleur', 'poireaux-vinaigrette', 'endives-jambon', 'veloute-celeri-rave', 'pot-au-feu', 'soupe-lentilles-carottes', 'cabillaud-poireaux']
   const duMois = {
-    1: ['soupe-pois-casses', 'blanquette-veau', 'boeuf-bourguignon', 'soupe-oignon'],
+    1: ['soupe-pois-casses', 'blanquette-veau', 'boeuf-bourguignon', 'soupe-oignon', ...hiver],
     7: ['ratatouille', 'pates-tomate-basilic', 'chili-con-carne', 'saumon-four', 'taboule-semoule', 'poulet-basquaise'],
-    10: ['soupe-pois-casses', 'soupe-legumes', 'curry-legumes-coco', 'blanquette-veau', 'saumon-four', 'boeuf-bourguignon', 'soupe-oignon'],
+    10: ['soupe-pois-casses', 'soupe-legumes', 'curry-legumes-coco', 'blanquette-veau', 'saumon-four', 'boeuf-bourguignon', 'soupe-oignon', ...hiver],
   }
   const annee = menu.map((r) => r.id).filter((id) => !saisons[id])
   const filtre = page.getByRole('checkbox', { name: 'De saison ce mois-ci', exact: true })
@@ -197,7 +198,7 @@ export async function verifierSaisons(navigateur, adresse, menu, saisons) {
   }
   await page.getByRole('searchbox').fill('carottes')
   await page.getByLabel('Catégorie').selectOption('Soupes')
-  assert.deepEqual(await ids(), ['soupe-pois-casses', 'soupe-legumes'])
+  assert.deepEqual(await ids(), ['soupe-pois-casses', 'soupe-legumes', 'soupe-lentilles-carottes'])
   await page.getByRole('searchbox').fill('aubergines')
   await page.getByText('Aucun plat ne correspond.').waitFor()
   await page.getByRole('button', { name: 'Effacer les filtres' }).click()

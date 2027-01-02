@@ -88,4 +88,13 @@ export const NOMS_COURSES = {
   'Eau ou bouillon de légumes': 'Bouillon de légumes (ou eau)',
   'Bouillon de légumes': 'Bouillon de légumes (ou eau)',
   'Eau ou bouillon de légumes peu salé': 'Bouillon de légumes (ou eau)',
+  Bouillon: 'Bouillon de légumes (ou eau)',
+  Oignon: 'Oignon jaune',
+  Poireaux: 'Poireau',
+  Œuf: 'Œufs',
+  'Crème liquide': 'Crème liquide entière',
+  'Fromage râpé': 'Emmental râpé',
+  Huile: 'Huile neutre',
+  Moutarde: 'Moutarde de Dijon',
+  'Vinaigre de vin': 'Vinaigre de vin rouge ou de cidre',
 }

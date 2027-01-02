@@ -30,7 +30,16 @@ const OIGNON = "Soupe à l'oignon gratinée"
 const PUREE = 'Purée de pommes de terre'
 const TIRAMISU = 'Tiramisu'
 const MAYONNAISE = 'Mayonnaise maison'
+const BUTTERNUT = 'Soupe de courge butternut'
+const CHOU_FLEUR = 'Gratin de chou-fleur'
+const POIREAUX = 'Poireaux vinaigrette'
+const ENDIVES = 'Endives au jambon'
+const CELERI = 'Velouté de céleri-rave'
+const POT_AU_FEU = 'Pot-au-feu'
+const SOUPE_LENTILLES = 'Soupe de lentilles et carottes'
+const CABILLAUD = 'Cabillaud au four, fondue de poireaux'
 const TOMATE = [HARICOTS, POIS_CHICHES, RATATOUILLE, PATES, CHILI, SAUCE, LASAGNES, BOURGUIGNON, TABOULE, BASQUAISE]
+const GOUT = ['au goût', 'au goût', 'au goût']
 const POIVRE = ['0,5 g', '1 g', '1,8 g']
 
 export const ATTENDUS = [
@@ -255,7 +264,7 @@ export const ATTENDUS = [
   },
   {
     id: 'soupe-legumes', nom: SOUPE_LEGUMES, categorie: 'Soupes',
-    recherches: { 'soupe de légumes': [SOUPE, SOUPE_LEGUMES, OIGNON], poireau: [SOUPE_LEGUMES, BLANQUETTE], carottes: [SOUPE, SOUPE_LEGUMES, LENTILLES, CURRY, BLANQUETTE, LASAGNES, BOURGUIGNON] },
+    recherches: { 'soupe de légumes': [SOUPE, SOUPE_LEGUMES, OIGNON, BUTTERNUT], poireau: [SOUPE_LEGUMES, BLANQUETTE, POIREAUX, POT_AU_FEU, CABILLAUD], carottes: [SOUPE, SOUPE_LEGUMES, LENTILLES, CURRY, BLANQUETTE, LASAGNES, BOURGUIGNON, POT_AU_FEU, SOUPE_LENTILLES] },
     quantites: {
       Carottes: ['100 g', '200 g', '400 g'],
       Poireau: ['75 g', '150 g', '300 g'],
@@ -314,7 +323,7 @@ export const ATTENDUS = [
   },
   {
     id: 'gratin-dauphinois', nom: GRATIN, categorie: 'Gratins et tartes salées',
-    recherches: { gratin: [GRATIN, OIGNON], 'pommes de terre': [SOUPE_LEGUMES, GRATIN, PUREE] },
+    recherches: { gratin: [GRATIN, OIGNON, CHOU_FLEUR, ENDIVES], 'pommes de terre': [SOUPE_LEGUMES, GRATIN, PUREE, CELERI, POT_AU_FEU] },
     quantites: {
       'Pommes de terre à chair fondante': ['400 g', '800 g', '1,6 kg'],
       'Lait entier': ['150 ml', '300 ml', '600 ml'],
@@ -340,7 +349,7 @@ export const ATTENDUS = [
   },
   {
     id: 'salade-lentilles', nom: LENTILLES, categorie: 'Entrées et salades', couvrir: 1,
-    recherches: { lentilles: [LENTILLES], echalote: [LENTILLES], legumineuses: [LENTILLES] },
+    recherches: { lentilles: [LENTILLES, SOUPE_LENTILLES], echalote: [LENTILLES], legumineuses: [LENTILLES, SOUPE_LENTILLES] },
     quantites: {
       'Lentilles vertes': ['125 g', '250 g', '500 g'],
       'Eau froide': ['0,5 à 0,65 l', '1 l', '1,7 à 2 l'],
@@ -540,7 +549,7 @@ export const ATTENDUS = [
   },
   {
     id: 'croque-monsieur', nom: CROQUE, categorie: 'Plats rapides',
-    recherches: { croque: [CROQUE], jambon: [CROQUE], emmental: [CROQUE, OIGNON] },
+    recherches: { croque: [CROQUE], jambon: [CROQUE, ENDIVES], emmental: [CROQUE, OIGNON] },
     quantites: {
       'Pain de mie': ['4 tranches', '8 tranches', '16 tranches'],
       'Jambon blanc': ['2 tranches', '4 tranches', '8 tranches'],
@@ -720,7 +729,7 @@ export const ATTENDUS = [
   },
   {
     id: 'boeuf-bourguignon', nom: BOURGUIGNON, categorie: 'Plats mijotés',
-    recherches: { bourguignon: [BOURGUIGNON], 'vin rouge': [LENTILLES, BOURGUIGNON], boeuf: [CHILI, LASAGNES, BOURGUIGNON, OIGNON] },
+    recherches: { bourguignon: [BOURGUIGNON], 'vin rouge': [LENTILLES, BOURGUIGNON], boeuf: [CHILI, LASAGNES, BOURGUIGNON, OIGNON, POT_AU_FEU] },
     quantites: {
       'Bœuf à mijoter': ['400 g', '800 g', '1,6 kg'],
       Lardons: ['50 g', '100 g', '200 g'],
@@ -863,7 +872,7 @@ export const ATTENDUS = [
   },
   {
     id: 'soupe-oignon', nom: OIGNON, categorie: 'Soupes',
-    recherches: { "soupe a l'oignon": [SOUPE, SOUPE_LEGUMES, OIGNON], gratinee: [OIGNON], gruyere: [OIGNON] },
+    recherches: { "soupe a l'oignon": [SOUPE, SOUPE_LEGUMES, OIGNON, BUTTERNUT, CELERI, SOUPE_LENTILLES], gratinee: [OIGNON], gruyere: [OIGNON] },
     quantites: {
       'Oignon jaune': ['400 g', '800 g', '1,6 kg'],
       Beurre: ['25 g', '50 g', '100 g'],
@@ -940,7 +949,7 @@ export const ATTENDUS = [
   },
   {
     id: 'mayonnaise', nom: MAYONNAISE, categorie: 'Bases et sauces',
-    recherches: { mayonnaise: [MAYONNAISE], moutarde: [LENTILLES, MAYONNAISE] },
+    recherches: { mayonnaise: [MAYONNAISE], moutarde: [LENTILLES, MAYONNAISE, POIREAUX] },
     quantites: {
       "Jaune d'œuf": ['1', '1', '2'],
       'Moutarde de Dijon': ['5 g', '10 g', '20 g'],
@@ -960,13 +969,212 @@ export const ATTENDUS = [
     ],
     courses: ['Œufs 1', 'Huile neutre 250 ml', 'Moutarde de Dijon 10 g', 'Poivre noir moulu 0,5 g', 'Sel fin 3 g', 'Vinaigre de vin blanc ou jus de citron 15 ml'],
   },
+  {
+    id: 'soupe-butternut', nom: BUTTERNUT, categorie: 'Soupes',
+    recherches: { butternut: [BUTTERNUT] },
+    quantites: {
+      'Courge butternut': ['400 g', '800 g', '1,6 kg'],
+      Oignon: ['½', '1', '2'],
+      Beurre: ['15 g', '30 g', '60 g'],
+      'Bouillon de légumes': ['400 à 520 ml', '800 ml', '1,35 à 1,6 l'],
+      'Crème liquide': ['50 ml', '100 ml', '200 ml'],
+      'Sel fin': GOUT, 'Poivre noir moulu': GOUT, 'Muscade râpée': GOUT,
+    },
+    temps: ['25 min'],
+    cuisson: [25, 25], textes: ['25 min', '40 min', 'Lait', 'septembre à février', 'elle pourrait trancher', '3 jours au plus', 'sans la crème, à ajouter'],
+    sources: ['https://lustensile.fr/recette/butternut-recette-soupe-veloute-onctueux-a-la-courge-butternut/', 'https://foodandcuisine.com/soupe-de-courge-butternut-recette-facile-et-rapide'],
+    etapes: [
+      ['Préparer les légumes', null, ['Courge butternut : 800 g', 'Oignon : 1']],
+      ["Faire suer l'oignon", null, ['Beurre : 30 g', 'Oignon : 1', 'Courge butternut : 800 g']],
+      ['Mouiller et cuire', '25:00', ['Bouillon de légumes : 800 ml']],
+      ['Mixer', null, []],
+      ['Ajouter la crème', null, ['Crème liquide : 100 ml', 'Sel fin : au goût', 'Poivre noir moulu : au goût', 'Muscade râpée : au goût']],
+    ],
+    courses: ['Courge butternut 800 g', 'Oignon jaune 1', 'Beurre 30 g', 'Crème liquide entière 100 ml', 'Bouillon de légumes (ou eau) 800 ml', 'Muscade râpée facultatif au goût', 'Poivre noir moulu au goût', 'Sel fin au goût'],
+  },
+  {
+    id: 'gratin-chou-fleur', nom: CHOU_FLEUR, categorie: 'Gratins et tartes salées',
+    recherches: { 'chou fleur': [CHOU_FLEUR], bechamel: [CHOU_FLEUR, ENDIVES] },
+    quantites: {
+      'Chou-fleur': ['0,5 kg', '1 kg', '2 kg'],
+      'Fromage râpé': ['40 g', '80 g', '160 g'],
+      Lait: ['250 ml', '500 ml', '1 l'],
+      Beurre: ['20 g', '40 g', '80 g'],
+      Farine: ['20 g', '40 g', '80 g'],
+      'Muscade râpée': GOUT, 'Sel fin': GOUT, 'Poivre noir moulu': GOUT,
+    },
+    conseils: { 2: /Plat à gratin/, 4: null, 8: /Plat à gratin/ },
+    temps: ['10 min', '20 min'],
+    cuisson: [30, 30], textes: ['30 min', '45 min', 'Gluten, Lait', 'septembre à avril', '200 °C', 'Bien égoutter', '48 heures en boîte fermée'],
+    sources: ['https://www.croq-kilos.com/actus/recette-du-gratin-de-chou-fleur', 'https://www.cuisineo.com/recettes/gratin-chou-fleur.html'],
+    etapes: [
+      ['Préparer le chou-fleur', null, ['Chou-fleur : 1 kg']],
+      ['Précuire', '10:00', ['Chou-fleur : 1 kg']],
+      ['Égoutter', null, []],
+      ['Faire la béchamel', null, ['Beurre : 40 g', 'Farine : 40 g', 'Lait : 500 ml', 'Muscade râpée : au goût', 'Sel fin : au goût', 'Poivre noir moulu : au goût']],
+      ['Monter le gratin', null, ['Fromage râpé : 80 g']],
+      ['Gratiner', '20:00', []],
+    ],
+    courses: ['Chou-fleur 1 kg', 'Beurre 40 g', 'Emmental râpé 80 g', 'Lait entier 500 ml', 'Farine T55 40 g', 'Muscade râpée au goût', 'Poivre noir moulu au goût', 'Sel fin au goût'],
+  },
+  {
+    id: 'poireaux-vinaigrette', nom: POIREAUX, categorie: 'Entrées et salades',
+    recherches: { vinaigrette: [POIREAUX] },
+    quantites: {
+      Poireaux: ['4', '8', '16'],
+      Œuf: ['1', '1', '2'],
+      Moutarde: ['½ c. à soupe', '1 c. à soupe', '2 c. à soupe'],
+      'Vinaigre de vin': ['1 c. à soupe', '2 c. à soupe', '4 c. à soupe'],
+      Huile: ['3 c. à soupe', '6 c. à soupe', '12 c. à soupe'],
+      'Sel fin': GOUT, 'Poivre noir moulu': GOUT,
+    },
+    temps: ['15 min à 20 min'],
+    cuisson: [15, 20], textes: ['15 min à 20 min', '30 min à 35 min', 'Œufs, Moutarde', 'septembre à avril', 'petits, ou moitié moins de gros', 'Assaisonner tiède', "2 jours en boîte fermée, sans l'œuf"],
+    sources: ['https://cequonmangecesoir.fr/recettes/poireaux-vinaigrette/', 'https://www.saq.com/fr/poireaux-vinaigrettes'],
+    etapes: [
+      ['Parer et laver', null, ['Poireaux : 8']],
+      ['Cuire poireaux et œuf', ['10:00', '15:00'], ['Poireaux : 8', 'Œuf : 1']],
+      ['Égoutter et presser', null, []],
+      ['Monter la vinaigrette', null, ['Moutarde : 1 c. à soupe', 'Vinaigre de vin : 2 c. à soupe', 'Huile : 6 c. à soupe', 'Sel fin : au goût', 'Poivre noir moulu : au goût']],
+      ['Assaisonner et servir', null, ['Œuf : 1']],
+    ],
+    courses: ['Poireau 8', 'Œufs 1', 'Huile neutre 6 c. à soupe', 'Moutarde de Dijon 1 c. à soupe', 'Poivre noir moulu au goût', 'Sel fin au goût', 'Vinaigre de vin rouge ou de cidre 2 c. à soupe'],
+  },
+  {
+    id: 'endives-jambon', nom: ENDIVES, categorie: 'Gratins et tartes salées',
+    recherches: { endives: [ENDIVES], jambon: [CROQUE, ENDIVES] },
+    quantites: {
+      Endives: ['4', '8', '16'],
+      'Jambon blanc': ['4 tranches', '8 tranches', '16 tranches'],
+      'Fromage râpé': ['30 g', '60 g', '120 g'],
+      Lait: ['250 ml', '500 ml', '1 l'],
+      Beurre: ['20 g', '40 g', '80 g'],
+      Farine: ['20 g', '40 g', '80 g'],
+      'Muscade râpée': GOUT, 'Sel fin': GOUT, 'Poivre noir moulu': GOUT,
+    },
+    conseils: { 2: /Plat à gratin/, 4: null, 8: /Plat à gratin/ },
+    temps: ['15 min', '25 min'],
+    cuisson: [40, 40], textes: ['40 min', '1 h', 'Gluten, Lait', 'octobre à avril', '200 °C', 'Bien presser les endives', '48 heures en boîte fermée'],
+    sources: ['https://cequonmangecesoir.fr/recettes/endives-au-jambon/', 'https://www.cuisineo.com/recettes/endives-jambon.html'],
+    etapes: [
+      ['Préparer les endives', null, ['Endives : 8']],
+      ['Précuire', '15:00', ['Endives : 8']],
+      ['Égoutter et presser', null, []],
+      ['Faire la béchamel', null, ['Beurre : 40 g', 'Farine : 40 g', 'Lait : 500 ml', 'Muscade râpée : au goût', 'Sel fin : au goût', 'Poivre noir moulu : au goût']],
+      ['Rouler et napper', null, ['Endives : 8', 'Jambon blanc : 8 tranches', 'Fromage râpé : 60 g']],
+      ['Gratiner', '25:00', []],
+    ],
+    courses: ['Endives 8', 'Jambon blanc 8 tranches', 'Beurre 40 g', 'Emmental râpé 60 g', 'Lait entier 500 ml', 'Farine T55 40 g', 'Muscade râpée au goût', 'Poivre noir moulu au goût', 'Sel fin au goût'],
+  },
+  {
+    id: 'veloute-celeri-rave', nom: CELERI, categorie: 'Soupes',
+    recherches: { 'celeri rave': [CELERI], veloute: [BUTTERNUT, CELERI] },
+    quantites: {
+      'Céleri-rave': ['300 g', '600 g', '1,2 kg'],
+      'Pommes de terre': ['150 g', '300 g', '600 g'],
+      Oignon: ['½', '1', '2'],
+      Beurre: ['15 g', '30 g', '60 g'],
+      Bouillon: ['400 à 520 ml', '800 ml', '1,35 à 1,6 l'],
+      'Crème liquide': ['50 ml', '100 ml', '200 ml'],
+      'Sel fin': GOUT, 'Poivre noir moulu': GOUT,
+    },
+    temps: ['25 min'],
+    cuisson: [25, 25], textes: ['25 min', '40 min', 'Lait, Céleri', 'septembre à avril', 'le bouillon est déjà salé', '2 à 3 jours en boîte fermée'],
+    sources: ['https://www.cuisine-facile.net/recette-de-Veloute-de-celeri-rave-51/', 'https://www.generositedelanature.com/veloute-de-celeri-recette-creme/'],
+    etapes: [
+      ['Préparer les légumes', null, ['Céleri-rave : 600 g', 'Pommes de terre : 300 g', 'Oignon : 1']],
+      ["Faire suer l'oignon", null, ['Beurre : 30 g', 'Oignon : 1']],
+      ['Mouiller et cuire', '25:00', ['Céleri-rave : 600 g', 'Pommes de terre : 300 g', 'Bouillon : 800 ml']],
+      ['Mixer', null, []],
+      ['Ajouter la crème', null, ['Crème liquide : 100 ml', 'Sel fin : au goût', 'Poivre noir moulu : au goût']],
+    ],
+    courses: ['Céleri-rave 600 g', 'Oignon jaune 1', 'Pommes de terre 300 g', 'Beurre 30 g', 'Crème liquide entière 100 ml', 'Bouillon de légumes (ou eau) 800 ml', 'Poivre noir moulu au goût', 'Sel fin au goût'],
+  },
+  {
+    id: 'pot-au-feu', nom: POT_AU_FEU, categorie: 'Plats mijotés',
+    recherches: { 'pot au feu': [POT_AU_FEU], navets: [POT_AU_FEU] },
+    quantites: {
+      'Bœuf à mijoter': ['400 g', '800 g', '1,6 kg'],
+      Oignon: ['1', '1', '2'],
+      'Clous de girofle': ['quelques-uns', 'quelques-uns', 'quelques-uns'],
+      'Bouquet garni': ['1', '1', '2'],
+      Carottes: ['2', '4', '8'],
+      Navets: ['1 ½', '3', '6'],
+      Poireaux: ['1 ½', '3', '6'],
+      'Pommes de terre': ['2', '4', '8'],
+      'Sel fin': GOUT, 'Poivre en grains': GOUT,
+    },
+    conseils: { 2: null, 4: null, 8: /marmite plus grande/ },
+    temps: ['1 h 30', '20 min', '15 min', '25 min'],
+    cuisson: [150, 150], textes: ['2 h 30', '3 h', 'septembre à mars', 'clouté de clous de girofle', 'Garder un frémissement très doux', 'viande, légumes et bouillon séparés'],
+    sources: ['https://www.cuisineo.com/recettes/pot-au-feu.html', 'https://www.meilleurduchef.com/fr/recette/pot-au-feu.html'],
+    etapes: [
+      ["Démarrer à l'eau froide", null, ['Bœuf à mijoter : 800 g']],
+      ['Mijoter la viande', '1:30:00', ['Oignon : 1', 'Clous de girofle : quelques-uns', 'Bouquet garni : 1', 'Poivre en grains : au goût']],
+      ['Ajouter carottes et navets', '20:00', ['Carottes : 4', 'Navets : 3']],
+      ['Ajouter les poireaux', '15:00', ['Poireaux : 3']],
+      ['Ajouter les pommes de terre', '25:00', ['Pommes de terre : 4', 'Sel fin : au goût']],
+      ['Servir', null, []],
+    ],
+    courses: ['Bouquet garni 1', 'Carottes 4', 'Navets 3', 'Oignon jaune 1', 'Poireau 3', 'Pommes de terre 4', 'Bœuf à mijoter 800 g', 'Clous de girofle quelques-uns', 'Poivre en grains au goût', 'Sel fin au goût'],
+  },
+  {
+    id: 'soupe-lentilles-carottes', nom: SOUPE_LENTILLES, categorie: 'Soupes',
+    recherches: { 'soupe de lentilles': [SOUPE_LENTILLES], 'lentilles vertes': [LENTILLES, SOUPE_LENTILLES] },
+    quantites: {
+      'Lentilles vertes': ['125 g', '250 g', '500 g'],
+      Carottes: ['1 ½', '3', '6'],
+      Oignon: ['½', '1', '2'],
+      Ail: ['1 gousse', '1 gousse', '2 gousses'],
+      "Huile d'olive": ['1 c. à soupe', '2 c. à soupe', '4 c. à soupe'],
+      Eau: ['0,6 à 0,78 l', '1,2 l', '2,05 à 2,4 l'],
+      Laurier: GOUT, 'Sel fin': GOUT, 'Poivre noir moulu': GOUT,
+    },
+    temps: ['30 min'],
+    cuisson: [30, 30], textes: ['30 min', '45 min', 'septembre à mars', 'Aucun trempage', 'végétalien', 'les lentilles éclatent', '3 mois, en portions'],
+    sources: ['https://cequonmangecesoir.fr/recettes/soupe-de-lentilles/', 'https://www.unvergerdansmacuisine.fr/recette-soupe-de-lentilles-vertes-la-recette-maison-facile-et-reconfortante/'],
+    etapes: [
+      ['Trier et rincer', null, ['Lentilles vertes : 250 g']],
+      ['Faire suer les légumes', null, ["Huile d'olive : 2 c. à soupe", 'Oignon : 1', 'Carottes : 3', 'Ail : 1 gousse']],
+      ['Mouiller et cuire', '30:00', ['Lentilles vertes : 250 g', 'Eau : 1,2 l', 'Laurier : au goût']],
+      ['Assaisonner', null, ['Sel fin : au goût', 'Poivre noir moulu : au goût']],
+    ],
+    courses: ['Ail 1 gousse', 'Carottes 3', 'Oignon jaune 1', "Huile d'olive 2 c. à soupe", 'Lentilles vertes 250 g', 'Laurier au goût', 'Poivre noir moulu au goût', 'Sel fin au goût'],
+  },
+  {
+    id: 'cabillaud-poireaux', nom: CABILLAUD, categorie: 'Poissons',
+    recherches: { cabillaud: [CABILLAUD] },
+    quantites: {
+      'Dos de cabillaud': ['2', '4', '8'],
+      Citron: ['¼', '½', '1'],
+      Poireaux: ['300 g', '600 g', '1,2 kg'],
+      Beurre: ['15 g', '30 g', '60 g'],
+      'Crème liquide': ['50 ml', '100 ml', '200 ml'],
+      'Sel fin': GOUT, 'Poivre noir moulu': GOUT,
+    },
+    conseils: { 2: null, 4: null, 8: /plat plus grand/ },
+    temps: ['15 min', '12 min à 15 min'],
+    cuisson: [27, 30], textes: ['27 min à 30 min', '42 min à 45 min', 'Poissons, Lait', 'septembre à avril', '150 g chacun', '180 °C', '63 °C', '24 heures en boîte fermée'],
+    sources: ['https://nicelandseafood.fr/blogs/recipes/dos-de-cabillaud-au-four-a-la-creme', 'https://basilicetmirabelle.fr/fondue-de-poireaux-et-son-cabillaud/'],
+    etapes: [
+      ['Préparer', null, ['Poireaux : 600 g', 'Dos de cabillaud : 4']],
+      ['Fondre les poireaux', '15:00', ['Beurre : 30 g', 'Poireaux : 600 g']],
+      ['Ajouter la crème', null, ['Crème liquide : 100 ml', 'Sel fin : au goût', 'Poivre noir moulu : au goût']],
+      ['Cuire au four', '12:00', ['Dos de cabillaud : 4']],
+      ['Finir et servir', null, ['Citron : ½']],
+    ],
+    courses: ['Citron ½', 'Poireau 600 g', 'Dos de cabillaud 4', 'Beurre 30 g', 'Crème liquide entière 100 ml', 'Poivre noir moulu au goût', 'Sel fin au goût'],
+  },
 ]
 
-/** Plats saisonniers, d'après les calendriers de l'ADEME et du ministère. Tous les autres : « Toute l'année ». */
+/** Plats saisonniers, d'après les calendriers de l'ADEME et du ministère, ou la mission pour les huit derniers. Tous les autres : « Toute l'année ». */
 export const SAISONS = {
   'soupe-pois-casses': 'septembre à mars', 'blanquette-veau': 'septembre à mars', 'boeuf-bourguignon': 'septembre à mars',
   ratatouille: 'juin à septembre', 'chili-con-carne': 'juin à septembre', 'poulet-basquaise': 'juin à septembre',
   'pates-tomate-basilic': 'juillet et août', 'taboule-semoule': 'juin à août',
   'soupe-legumes': 'septembre et octobre', 'curry-legumes-coco': 'septembre et octobre',
   'saumon-four': 'mai à décembre', 'soupe-oignon': 'septembre à avril',
+  'soupe-butternut': 'septembre à février', 'gratin-chou-fleur': 'septembre à avril', 'poireaux-vinaigrette': 'septembre à avril',
+  'endives-jambon': 'octobre à avril', 'veloute-celeri-rave': 'septembre à avril', 'pot-au-feu': 'septembre à mars',
+  'soupe-lentilles-carottes': 'septembre à mars', 'cabillaud-poireaux': 'septembre à avril',
 }
