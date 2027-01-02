@@ -961,3 +961,12 @@ export const ATTENDUS = [
     courses: ['Œufs 1', 'Huile neutre 250 ml', 'Moutarde de Dijon 10 g', 'Poivre noir moulu 0,5 g', 'Sel fin 3 g', 'Vinaigre de vin blanc ou jus de citron 15 ml'],
   },
 ]
+
+/** Plats saisonniers, d'après les calendriers de l'ADEME et du ministère. Tous les autres : « Toute l'année ». */
+export const SAISONS = {
+  'soupe-pois-casses': 'septembre à mars', 'blanquette-veau': 'septembre à mars', 'boeuf-bourguignon': 'septembre à mars',
+  ratatouille: 'juin à septembre', 'chili-con-carne': 'juin à septembre', 'poulet-basquaise': 'juin à septembre',
+  'pates-tomate-basilic': 'juillet et août', 'taboule-semoule': 'juin à août',
+  'soupe-legumes': 'septembre et octobre', 'curry-legumes-coco': 'septembre et octobre',
+  'saumon-four': 'mai à décembre', 'soupe-oignon': 'septembre à avril',
+}

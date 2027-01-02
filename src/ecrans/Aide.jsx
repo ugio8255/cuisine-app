@@ -56,6 +56,17 @@ export default function Aide({ etat, maj }) {
         <p className="aide">Les pourcentages ci-dessus sont des choix de prudence de l'application, pas des mesures.</p>
       </section>
       <section>
+        <h2>Saison</h2>
+        <p>Les mois sont ceux des ingrédients frais principaux, en France métropolitaine. Le filtre « De saison ce mois-ci » suit la date du téléphone.</p>
+        <ul className="puces">
+          <li>Placard, crèmerie, viande, poisson et conserves ne comptent pas. Un plat sans ingrédient frais de saison est faisable toute l'année : le filtre le montre à part, après ceux du mois.</li>
+          <li>Comptent : les légumes présents à 150 g au moins, et les herbes qui font le plat.</li>
+          <li>Ne comptent pas : oignon, ail, échalote, citron et herbes qui parfument seulement.</li>
+          <li>Un plat à plusieurs légumes est de saison quand ils le sont tous.</li>
+          <li>Ce sont des repères : la récolte varie selon la région, la variété et l'année. Les mois des herbes viennent de calendriers d'Auvergne-Rhône-Alpes.</li>
+        </ul>
+      </section>
+      <section>
         <h2>Conversions</h2>
         <table>
           <tbody>

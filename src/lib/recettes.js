@@ -2,6 +2,7 @@
 import { CATEGORIES } from '../donnees/categories.js'
 import { ALLERGENES, DIFFICULTES, RAYONS, REGIMES, UNITES } from '../donnees/referentiels.js'
 import { REGLES, fournees } from './recalcul.js'
+import { deSaison } from './saisons.js'
 
 const texte = (x) => typeof x === 'string' && x.trim() !== ''
 const positif = (x) => Number.isFinite(x) && x > 0
@@ -129,9 +130,10 @@ export const tempsTotal = (r) => plageTotale(r)[1]
 export const normaliser = (s) => s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
 
-export const FILTRES = { categorie: '', temps: 0, difficulte: '', regimes: [], sans: [], favoris: false }
+export const FILTRES = { categorie: '', temps: 0, difficulte: '', regimes: [], sans: [], favoris: false, saison: false }
 
-export function filtrer(menu, { recherche = '', favorisIds = [], ...choix } = {}) {
+/** mois (1 à 12) : lu par le filtre de saison seulement. */
+export function filtrer(menu, { recherche = '', favorisIds = [], mois, ...choix } = {}) {
   const f = { ...FILTRES, ...choix }
   const mots = normaliser(recherche).split(' ').filter(Boolean)
   return menu.filter((r) => {
@@ -144,5 +146,6 @@ export function filtrer(menu, { recherche = '', favorisIds = [], ...choix } = {}
       && f.regimes.every((k) => r.regimes[k])
       && !f.sans.some((a) => presents.includes(a))
       && (!f.favoris || favorisIds.includes(r.id))
+      && (!f.saison || deSaison(r, mois))
   })
 }

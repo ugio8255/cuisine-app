@@ -5,6 +5,7 @@ import { PORTIONS } from '../lib/etat.js'
 import { fmtPlage, fmtQuantite } from '../lib/format.js'
 import { avertissements, dureeEtape, fournees, parFournee, recalculer, repereMoule, texteEtape, ustensilesPour } from '../lib/recalcul.js'
 import { CHAMPS_LEGUMES_SECS, allergenes, allergenesFacultatifs, allergenesPossibles, tempsPour } from '../lib/recettes.js'
+import { ecrireMois, saisonDe } from '../lib/saisons.js'
 import { Etoile } from './Plats.jsx'
 
 const nomDe = (liste, id) => liste.find((x) => x.id === id)?.nom
@@ -81,6 +82,7 @@ export default function Fiche({ r, etat, maj }) {
           <p>{noms(CATEGORIES, r.categories)}</p>
           <Etoile r={r} etat={etat} maj={maj} />
         </div>
+        <p><b>Saison :</b> {ecrireMois(saisonDe(r))}</p>
         <Definitions paires={[
           ['Préparation', fmtPlage(r.temps.preparation)], ['Cuisson', moule
             ? `à surveiller dans un moule de ${moule.conseille} cm (repère : ${fmtPlage(r.temps.cuisson)} pour ${moule.repere} cm)`

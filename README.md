@@ -23,7 +23,8 @@ Une ligne dans `src/donnees/categories.js`. Rayons, unités et allergènes : `sr
 ## Ajouter une recette
 
 1. Créer `src/donnees/recettes/<identifiant>.js` et l'ajouter à `RECETTES` dans `index.js` du même dossier.
-2. Lancer `npm test` : chaque défaut est nommé.
+2. Lui donner une ligne dans `FRAIS` (`src/donnees/saisons.js`) : voir « Saison ».
+3. Lancer `npm test` : chaque défaut est nommé.
 
 Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au moins une source et si le contrôle ne trouve aucun défaut. Un défaut dans une recette fait aussi échouer les tests, donc la publication.
 
@@ -50,6 +51,10 @@ Une recette entre au menu seulement si `statut` vaut `'validee'`, si elle a au m
 | `legumesSecs` | `{ variete, trempage, rincage, cuisson, sel, acides, signes }`, tous remplis si présent |
 | `sources` | `{ titre, auteur, url }` en https, ou `reference` pour un livre |
 | `statut` | `a-valider` ou `validee` |
+
+### Saison
+
+`FRAIS` donne les ingrédients frais principaux de chaque recette, `[]` pour « toute l'année » : une recette oubliée fait échouer `npm test`. Comptent les légumes présents à 150 g au moins et les herbes qui font le plat ; ni oignon, ni ail, ni citron, ni herbe qui parfume seulement. La saison est faite des mois communs à ces ingrédients. Les mois de `MOIS_PRODUITS` viennent de l'ADEME ou du ministère de l'Agriculture, jamais d'une estimation.
 
 ### Ingrédient
 

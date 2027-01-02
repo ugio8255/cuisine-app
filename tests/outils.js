@@ -170,3 +170,42 @@ export async function verifierEnsemble(page, adresse) {
   assert.deepEqual(await lignes('Bouillon'), ['Bouillon de légumes (ou eau) 2,63 l'])
   assert.deepEqual(await lignes(/^Eau/), [])
 }
+
+/** Date du téléphone forcée : filtre de saison, recherche, catégorie, puis la ligne « Saison » de chaque fiche. */
+export async function verifierSaisons(navigateur, adresse, menu, saisons) {
+  const contexte = await navigateur.newContext(MOBILE)
+  const page = await contexte.newPage()
+  page.setDefaultTimeout(10000)
+  const ids = () => page.locator('.cartes a').evaluateAll((l) => l.map((e) => e.getAttribute('href').split('/').at(-1)))
+  const duMois = {
+    1: ['soupe-pois-casses', 'blanquette-veau', 'boeuf-bourguignon', 'soupe-oignon'],
+    7: ['ratatouille', 'pates-tomate-basilic', 'chili-con-carne', 'saumon-four', 'taboule-semoule', 'poulet-basquaise'],
+    10: ['soupe-pois-casses', 'soupe-legumes', 'curry-legumes-coco', 'blanquette-veau', 'saumon-four', 'boeuf-bourguignon', 'soupe-oignon'],
+  }
+  const annee = menu.map((r) => r.id).filter((id) => !saisons[id])
+  const filtre = page.getByRole('checkbox', { name: 'De saison ce mois-ci', exact: true })
+  for (const [mois, nom] of [[1, 'janvier'], [7, 'juillet'], [10, 'octobre']]) {
+    await page.clock.setFixedTime(new Date(2027, mois - 1, 15, 12))
+    await page.goto('about:blank')
+    await page.goto(`${adresse}#/plats`)
+    await page.getByText(`Saison : ${nom}`, { exact: true }).waitFor()
+    await filtre.check()
+    assert.deepEqual(await page.locator('main h2').allTextContents(), [`De saison en ${nom}`, 'Toute l\'année'])
+    assert.deepEqual(await ids(), [...duMois[mois], ...annee], nom)
+    assert.ok((await page.locator('.pastilles span', { hasText: 'De saison' }).boundingBox()).height >= 44)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0)
+  }
+  await page.getByRole('searchbox').fill('carottes')
+  await page.getByLabel('Catégorie').selectOption('Soupes')
+  assert.deepEqual(await ids(), ['soupe-pois-casses', 'soupe-legumes'])
+  await page.getByRole('searchbox').fill('aubergines')
+  await page.getByText('Aucun plat ne correspond.').waitFor()
+  await page.getByRole('button', { name: 'Effacer les filtres' }).click()
+  assert.equal(await filtre.isChecked(), false)
+  for (const { id, nom } of menu) {
+    await page.evaluate((x) => { location.hash = `#/recette/${x}` }, id)
+    await page.getByRole('heading', { level: 1, name: nom, exact: true }).waitFor()
+    await page.getByText(`Saison : ${saisons[id] ?? 'Toute l\'année'}`, { exact: true }).waitFor()
+  }
+  await contexte.close()
+}

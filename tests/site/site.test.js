@@ -4,9 +4,9 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { CATEGORIES } from '../../src/donnees/categories.js'
 import { MENU } from '../../src/menu.js'
-import { MOBILE, ouvrirNavigateur, verifierMenu, verifierPwa, verifierEnsemble, verifierRecette } from '../outils.js'
+import { MOBILE, ouvrirNavigateur, verifierMenu, verifierPwa, verifierEnsemble, verifierRecette, verifierSaisons } from '../outils.js'
 import { verifierAspect } from '../aspect.js'
-import { ATTENDUS } from '../attendus.js'
+import { ATTENDUS, SAISONS } from '../attendus.js'
 
 test('site publié : version, menu, manifest, icônes, service worker et hors ligne', async (t) => {
   const site = process.env.SITE
@@ -27,6 +27,12 @@ test('site publié : version, menu, manifest, icônes, service worker et hors li
   await page.getByRole('link', { name: 'Aide et sources' }).click()
   await page.getByRole('heading', { name: 'Conservation' }).waitFor()
   assert.deepEqual(erreurs, [])
+})
+
+test('site publié : saisons, filtre avec le mois forcé, ligne sur chaque fiche', async (t) => {
+  const navigateur = await ouvrirNavigateur()
+  t.after(() => navigateur.close())
+  await verifierSaisons(navigateur, process.env.SITE, MENU, SAISONS)
 })
 
 for (const [mode, nom] of [['light', 'clair'], ['dark', 'sombre']]) {
